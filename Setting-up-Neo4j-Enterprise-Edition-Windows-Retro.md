@@ -25,8 +25,6 @@ Now, six scripts need to be put in the scripts folder. You can download these fr
 * [start.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/start.ps1)
 * [environment.bat](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/environment.bat)
 
-If you are unable to download them, the content can be found in the Appendix. Please create them yourself and put them in the above created scripts folder.
-
 ```
 C:\Users\<youruser>\Documents\neo4j>dir scripts
 Directory of C:\Users\<youruser>\Documents\neo4j\scripts
@@ -56,7 +54,7 @@ APOC library | [install/apoc-3.5.0.13-all.jar](https://github.com/neo4j-contrib/
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-3.5.0.13.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.13/apoc-mongodb-dependencies-3.5.0.13.jar)
 GDS library | [install/neo4j-graph-data-science-1.1.3-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.1.3-standalone.zip)
 
-The instructions below will use a simple script (using powershell commands) to accomplish this. In the **Appendix** to this document you will find the content of the script.
+The instructions below will use a simple script (using powershell commands) to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
 ```
 C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\download.ps1
@@ -77,7 +75,7 @@ Next up … unpacking the softwares …
 
 ## Three - Unpacking the softwares
 
-In this step both the java and and the neo4j softwares are unpacked and the apoc jar file is put in the correct location. As in the previous step a small script (content in the **Appendix**) will be used to do that.
+In this step both the java and and the neo4j softwares are unpacked and the apoc jar file is put in the correct location. As in the previous step a small script (that you downloaded earlier) will be used to do that.
 
 ```
 C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\unpack.ps1
@@ -107,3 +105,67 @@ C:\Users\<youruser>\Documents\neo4j>dir neo4j-enterprise-3.5.20\plugins
 ...      2.256 README.txt
 ```
 With that done, it’s time for some basic customization …
+
+## Four - Settings
+
+Most of the default settings of Neo4j are fine for the purposes of a training or experimentation, but not all. The script below (that you downloaded earlier) fixes what needs fixing and also sets the initial password for the database to **trinity**. Alternatively you can also modify the **neo4j.conf** file manually, the statement shows all the changes you need to make.
+
+```
+C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\settings.ps1
+Changing Settings...
+Setting the versions ...
+Versions set
+Adding config to  C:\Users\Tom Geudens\Documents\neo4j\neo4j-enterprise-3.5.20\conf\neo4j.conf
+         * metrics.enabled=false
+         * dbms.security.procedures.unrestricted=apoc.*,gds.*
+         * dbms.connectors.default_listen_address=0.0.0.0
+         * dbms.memory.heap.initial_size=1024m
+         * dbms.memory.heap.max_size=1024m
+         * dbms.memory.pagecache.size=1g
+         * dbms.udc.enabled=false
+         * dbms.tx_log.rotation.retention_policy=1G size
+Changed password for user 'neo4j'.
+0
+All Done!
+```
+Ready to start now …
+
+## Five - Starting
+
+We are going to be running the database in **console** mode. That means that the command we are going to issue will continue running in the foreground (so do **not** close that terminal window unless you want to bring down the database). Normally speaking you don’t need a script for that. However, you do need to have the correct Java (**8** for Neo4j 3.5.x) set up, so while the alternative manual commands are shown below, there’s still a script (that you downloaded earlier) available to do it …
+
+```
+C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\start.ps1
+Starting Neo4j!
+Setting the versions ...
+Versions set
+2020-07-23 09:23:38.279+0000 INFO  ======= Neo4j 3.5.20 =======
+2020-07-23 09:23:38.279+0000 INFO  Starting...
+2020-07-23 09:23:39.205+0000 INFO  Initiating metrics...
+2020-07-23 09:23:39.205+0000 WARN  Exporting tool have been configured to report values to but no metrics were enabled. Disabling kernel metrics extension.
+2020-07-23 09:23:45.587+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2020-07-23 09:23:47.838+0000 INFO  Started.
+2020-07-23 09:23:47.901+0000 INFO  Mounted REST API at: /db/manage
+2020-07-23 09:23:48.444+0000 INFO  Remote interface available at http://localhost:7474/
+```
+**Enjoy!**
+
+**Alternative - 1**
+```
+C:\Users\<youruser>\Documents\neo4j>set JAVA_HOME=%CD%\zulu8.48.0.51-ca-jre8.0.262-win_x64
+C:\Users\<youruser>\Documents\neo4j>set PATH=%JAVA_HOME%\bin;%PATH%
+C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-3.5.20\bin\neo4j.bat console
+2020-07-14 07:37:01.939+0000 INFO  ======= Neo4j 3.5.20 =======
+2020-07-14 07:37:01.955+0000 INFO  Starting...
+...
+```
+
+**Alternative - 2**
+``` 
+C:\Users\<youruser>\Documents\neo4j>scripts\environment.bat
+C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-3.5.20\bin\neo4j.bat console
+2020-07-14 07:37:01.939+0000 INFO  ======= Neo4j 3.5.20 =======
+2020-07-14 07:37:01.955+0000 INFO  Starting...
+...
+```
+
