@@ -10,12 +10,12 @@
 
 This document will assume everything (software, installation, database) is going to happen in a single **neo4j** folder (which is created below). This folder must reside in a location that is writable for the user with which you are logged on. No elevated rights will be needed (and try to avoid using an Administrator user). The **C:\users\<your user>\Documents** folder is perfect.
 
-<pre>
-C:\Users\<youruser>\Documents><b>mkdir neo4j<\b>
+```
+C:\Users\<youruser>\Documents>mkdir neo4j
 C:\Users\<youruser>\Documents>mkdir neo4j\scripts
 C:\Users\<youruser>\Documents>cd neo4j
 C:\Users\<youruser>\Documents\neo4j>
-<\pre>
+```
 
 Now, six scripts need to be put in the scripts folder. You can download these from here :
 * [version.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/version.ps1)
