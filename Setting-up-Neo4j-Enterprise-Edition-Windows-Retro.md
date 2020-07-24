@@ -74,3 +74,36 @@ All Done!
 
 Again, yes that means that you need to be able to execute powershell scripts/commands. That’s a prerequisite anyway, no way around it.
 Next up … unpacking the softwares …
+
+## Three - Unpacking the softwares
+
+In this step both the java and and the neo4j softwares are unpacked and the apoc jar file is put in the correct location. As in the previous step a small script (content in the **Appendix**) will be used to do that.
+
+```
+C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\unpack.ps1
+Unpacking the downloads...
+Setting the versions ...
+Versions set
+That's Neo4j done
+JRE as well
+GDS too
+APOC is now in place
+APOC MongoDB dependencies are now in place
+GDS is now in place
+All Done!
+
+C:\Users\<youruser>\Documents\neo4j>dir
+…  <DIR>  .
+…  <DIR>  ..
+…  <DIR>  install
+…  <DIR>  neo4j-enterprise-3.5.20
+…  <DIR>  scripts
+…  <DIR>  zulu8.48.0.51-ca-jre8.0.262-win_x64
+
+C:\Users\<youruser>\Documents\neo4j>dir neo4j-enterprise-3.5.20\plugins
+... 15.950.564 apoc-3.5.0.13-all.jar
+...  1.483.697 apoc-mongodb-dependencies-3.5.0.13.jar
+...  5.011.219 neo4j-graph-data-science-1.1.3-standalone.jar
+...      2.256 README.txt
+```
+With that done, it’s time for some basic customization …
