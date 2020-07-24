@@ -26,3 +26,22 @@ Now, six scripts need to be put in the scripts folder. You can download these fr
 
 If you are unable to download them, the content can be found in the Appendix. Please create them yourself and put them in the above created scripts folder.
 
+```
+C:\Users\<youruser>\Documents\neo4j>dir scripts
+Directory of C:\Users\<youruser>\Documents\neo4j\scripts
+... 2.042 download.ps1
+...   216 environment.bat
+... 1.337 settings.ps1
+...   599 start.ps1
+... 1.954 unpack.ps1
+...   190 version.ps1
+6 File(s)   6.338 bytes
+```
+
+**Yes** it is possible to do things completely manual, however :
+* This is quite error-prone and may eat up a great deal of time in a training or experiment
+* If you can not run the scripts (because of limitations on your laptop) it’s unlikely that you’ll be able to run Neo4j anyway … (the Desktop installation will very likely also fail to start a database).
+
+So with the scripts in place we are ready for the next step …
+
+
