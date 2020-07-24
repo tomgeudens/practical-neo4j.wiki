@@ -46,13 +46,11 @@ Directory of C:\Users\<youruser>\Documents\neo4j\scripts
 So with the scripts in place we are ready for the next step …
 
 ## Two - Downloading the softwares
-In this step a subfolder install will be created and the following softwares will be put into it :
+In this step a subfolder **install** will be created and the following softwares will be put into it :
 
 What | Where
 ---- | -----
-
-# Java JRE
-https://cdn.azul.com/zulu/bin/zulu8.48.0.51-ca-jre8.0.262-win_x64.zip → install/zulu8.48.0.51-ca-jre8.0.262-win_x64.zip
+Java JRE | [install/zulu8.48.0.51-ca-jre8.0.262-win_x64.zip](https://cdn.azul.com/zulu/bin/zulu8.48.0.51-ca-jre8.0.262-win_x64.zip)
 
 # Neo4j Enterprise Server 
 https://neo4j.com/artifact.php?name=neo4j-enterprise-3.5.20-windows.zip → install/neo4j-enterprise-3.5.20-windows.zip
