@@ -45,4 +45,23 @@ Directory of C:\Users\<youruser>\Documents\neo4j\scripts
 
 So with the scripts in place we are ready for the next step …
 
+## Two - Downloading the softwares
+In this step a subfolder install will be created and the following softwares will be put into it :
 
+What | Where
+---- | -----
+
+# Java JRE
+https://cdn.azul.com/zulu/bin/zulu8.48.0.51-ca-jre8.0.262-win_x64.zip → install/zulu8.48.0.51-ca-jre8.0.262-win_x64.zip
+
+# Neo4j Enterprise Server 
+https://neo4j.com/artifact.php?name=neo4j-enterprise-3.5.20-windows.zip → install/neo4j-enterprise-3.5.20-windows.zip
+
+# APOC library
+https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.13/apoc-3.5.0.13-all.jar → install/apoc-3.5.0.13-all.jar
+
+# APOC MongoDB dependencies
+https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.13/apoc-mongodb-dependencies-3.5.0.13.jar → install/apoc-mongodb-dependencies-3.5.0.13.jar
+
+# GDS library
+https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.1.3-standalone.zip → install/neo4j-graph-data-science-1.1.3-standalone.zip
