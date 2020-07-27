@@ -124,6 +124,8 @@ Adding config to  C:\Users\Tom Geudens\Documents\neo4j\neo4j-enterprise-3.5.20\c
          * dbms.memory.pagecache.size=1g
          * dbms.udc.enabled=false
          * dbms.tx_log.rotation.retention_policy=1G size
+         * apoc.import.file.enabled=true
+         * apoc.export.file.enabled=true
 Changed password for user 'neo4j'.
 0
 All Done!
