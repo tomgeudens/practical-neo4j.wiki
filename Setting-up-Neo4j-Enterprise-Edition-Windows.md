@@ -117,3 +117,67 @@ C:\Users\<youruser>\Documents\neo4j>dir neo4j-enterprise-4.1.1\plugins
 ...       2.266 README.txt
 ```
 With that done, it’s time for some basic customization ...
+
+## Four - Settings
+
+Most of the default settings of Neo4j are fine for the purposes of a training or experimentation, but not all. The script below (that you downloaded earlier) fixes what needs fixing and also sets the initial password for the database to **trinity**. Alternatively you can also modify the **neo4j.conf** and **apoc.conf** files manually, the statement shows all the changes you need to make.
+
+```
+C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\settings.ps1
+Changing Settings...
+Setting the versions ...
+Versions set
+Adding config to  C:\Users\<youruser>\Documents\neo4j\neo4j-enterprise-4.1.1\conf\neo4j.conf
+         * metrics.enabled=false
+         * dbms.security.procedures.unrestricted=apoc.*,gds.*
+         * dbms.logs.query.enabled=off
+         * dbms.default_listen_address=0.0.0.0
+         * dbms.memory.heap.initial_size=2048m
+         * dbms.memory.heap.max_size=2048m
+         * dbms.memory.pagecache.size=1g
+         * dbms.tx_log.rotation.retention_policy=1G size
+Adding config to  C:\Users\<youruser>\Documents\neo4j\neo4j-enterprise-4.1.1\conf\apoc.conf
+         * apoc.export.file.enabled=true
+         * apoc.import.file.enabled=true
+Changed password for user 'neo4j'.
+0
+All Done!
+```
+Ready to start now ...
+
+## Five - Starting
+
+We are going to be running the database in **console** mode. That means that the command we are going to issue will continue running in the foreground (so do **not** close that terminal window unless you want to bring down the database). Normally speaking you don’t need a script for that. However, you do need to have the correct Java (**11** for Neo4j 4.x) set up, so while the alternative manual commands are shown below, there’s still a script (that you downloaded earlier) available to do it ...
+
+```
+C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\start.ps1
+Starting Neo4j!
+Setting the versions ...
+Versions set
+APOC couln't set a URLStreamHandlerFactory since some other tool already did this (e.g. tomcat). This means you cannot use s3:// or hdfs:// style URLs in APOC. This is caused by a limitation of the JVM which we cannot fix.
+2020-07-31 07:53:18.497+0000 INFO  Starting...
+2020-07-31 07:53:20.871+0000 INFO  ======== Neo4j 4.1.1 ========
+2020-07-31 07:53:30.281+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2020-07-31 07:53:30.550+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2020-07-31 07:53:31.067+0000 INFO  Remote interface available at http://localhost:7474/
+2020-07-31 07:53:31.083+0000 INFO  Started.
+```
+
+Yes, that's quite an ugly message from APOC there. It's a known 4.1.x issue and it's being worked on. You can ignore it for the time being, all relevant functionality does work.
+
+**Enjoy!**
+
+**Alternative - 1**
+```
+C:\Users\<youruser>\Documents\neo4j>set JAVA_HOME=%CD%\zulu11.41.23-ca-jre11.0.8-win_x64
+C:\Users\<youruser>\Documents\neo4j>set PATH=%JAVA_HOME%\bin;%PATH%
+C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-4.1.1\bin\neo4j.bat console
+...
+```
+
+**Alternative - 2**
+``` 
+C:\Users\<youruser>\Documents\neo4j>scripts\environment.bat
+C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-4.1.1\bin\neo4j.bat console
+...
+```
