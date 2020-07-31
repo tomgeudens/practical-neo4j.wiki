@@ -217,7 +217,7 @@ powershell -ExecutionPolicy Bypass -File scripts\settings.ps1
 
 **Running**
 
-Whereas **Setup** and **Installation** are only executed once, this one is repeated every time you want to start the database. The assumption is made that you are in a cmd window and have positioned yourself inside the **neo4j** folder.
+Whereas **Setup** and **Installation** are only executed once, this one is repeated every time you want to start the database. The assumption is made that you are in a cmd window and have positioned yourself inside the **neo4j** folder (created in **Setup**).
 ```
 powershell -ExecutionPolicy Bypass -File scripts\start.ps1
 ```
