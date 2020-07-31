@@ -172,6 +172,9 @@ Yes, that's quite an ugly message from APOC there. It's a known 4.1.x issue and 
 C:\Users\<youruser>\Documents\neo4j>set JAVA_HOME=%CD%\zulu11.41.23-ca-jre11.0.8-win_x64
 C:\Users\<youruser>\Documents\neo4j>set PATH=%JAVA_HOME%\bin;%PATH%
 C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-4.1.1\bin\neo4j.bat console
+APOC couln't set a URLStreamHandlerFactory since some other tool already did this (e.g. tomcat). This means you cannot use s3:// or hdfs:// style URLs in APOC. This is caused by a limitation of the JVM which we cannot fix.
+2020-07-31 10:43:33.701+0000 INFO  Starting...
+2020-07-31 10:43:36.123+0000 INFO  ======== Neo4j 4.1.1 ========
 ...
 ```
 
@@ -179,5 +182,40 @@ C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-4.1.1\bin\neo4j.bat console
 ``` 
 C:\Users\<youruser>\Documents\neo4j>scripts\environment.bat
 C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-4.1.1\bin\neo4j.bat console
+APOC couln't set a URLStreamHandlerFactory since some other tool already did this (e.g. tomcat). This means you cannot use s3:// or hdfs:// style URLs in APOC. This is caused by a limitation of the JVM which we cannot fix.
+2020-07-31 10:43:33.701+0000 INFO  Starting...
+2020-07-31 10:43:36.123+0000 INFO  ======== Neo4j 4.1.1 ========
 ...
+```
+
+## Six - Just the commands
+
+The observation has been made that it can be hard to correctly cut-and-paste the commands from in between the output and the explanation. Below you'll therefore find just the necessary commands.
+
+**Setup**
+The assumption is made that you are in a cmd window and have positioned yourself in the location where the self-contained setup needs to go
+```
+mkdir neo4j
+mkdir neo4j\scripts
+cd neo4j
+powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/version.ps1', 'scripts\version.ps1') }"
+powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/download.ps1', 'scripts\download.ps1') }"
+powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/unpack.ps1', 'scripts\unpack.ps1') }"
+powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/settings.ps1', 'scripts\settings.ps1') }"
+powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/start.ps1', 'scripts\start.ps1') }"
+powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/environment.bat', 'scripts\environment.bat') }"
+```
+
+**Installation**
+The assumption is made that you are in a cmd window and have positioned yourself inside the **neo4j** folder (created in **Setup**).
+```
+powershell -ExecutionPolicy Bypass -File scripts\download.ps1
+powershell -ExecutionPolicy Bypass -File scripts\unpack.ps1
+powershell -ExecutionPolicy Bypass -File scripts\settings.ps1
+```
+
+**Running**
+Whereas **Setup** and **Installation** are only executed once, this one is repeated every time you want to start the database. The assumption is made that you are in a cmd window and have positioned yourself inside the **neo4j** folder.
+```
+powershell -ExecutionPolicy Bypass -File scripts\start.ps1
 ```
