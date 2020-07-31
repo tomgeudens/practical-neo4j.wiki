@@ -26,8 +26,27 @@ Now, six scripts need to be put in the scripts folder. You can download these fr
 * [environment.bat](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/environment.bat)
 
 ```
+C:\Users\<youruser>\Documents\neo4j>powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/version.ps1', 'scripts\version.ps1') }"
+C:\Users\<youruser>\Documents\neo4j>powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/download.ps1', 'scripts\download.ps1') }"
+C:\Users\<youruser>\Documents\neo4j>powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/unpack.ps1', 'scripts\unpack.ps1') }"
+C:\Users\<youruser>\Documents\neo4j>powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/settings.ps1', 'scripts\settings.ps1') }"
+C:\Users\<youruser>\Documents\neo4j>powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/start.ps1', 'scripts\start.ps1') }"
+C:\Users\<youruser>\Documents\neo4j>powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/environment.bat', 'scripts\environment.bat') }"
+```
+Do verify the sizes match up ...
+
+```
 C:\Users\<youruser>\Documents\neo4j>dir scripts
 Directory of C:\Users\<youruser>\Documents\neo4j\scripts
+
+...       2.449 download.ps1
+...         212 environment.bat
+...       1.674 settings.ps1
+...         599 start.ps1
+...       2.343 unpack.ps1
+...         186 version.ps1
+
+6 File(s) 7.463 bytes
 ```
 
 **Yes** it is possible to do things completely manual, however :
