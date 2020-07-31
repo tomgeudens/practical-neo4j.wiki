@@ -193,6 +193,7 @@ APOC couln't set a URLStreamHandlerFactory since some other tool already did thi
 The observation has been made that it can be hard to correctly cut-and-paste the commands from in between the output and the explanation. Below you'll therefore find just the necessary commands.
 
 **Setup**
+
 The assumption is made that you are in a cmd window and have positioned yourself in the location where the self-contained setup needs to go
 ```
 mkdir neo4j
@@ -207,6 +208,7 @@ powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.gi
 ```
 
 **Installation**
+
 The assumption is made that you are in a cmd window and have positioned yourself inside the **neo4j** folder (created in **Setup**).
 ```
 powershell -ExecutionPolicy Bypass -File scripts\download.ps1
@@ -215,6 +217,7 @@ powershell -ExecutionPolicy Bypass -File scripts\settings.ps1
 ```
 
 **Running**
+
 Whereas **Setup** and **Installation** are only executed once, this one is repeated every time you want to start the database. The assumption is made that you are in a cmd window and have positioned yourself inside the **neo4j** folder.
 ```
 powershell -ExecutionPolicy Bypass -File scripts\start.ps1
