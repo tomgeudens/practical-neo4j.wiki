@@ -26,6 +26,15 @@ Now, six scripts need to be put in the scripts folder. You can download these fr
 * [environment.bat](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/environment.bat)
 
 ```
+C:\Users\<youruser>\Documents\neo4j>powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/version.ps1', 'scripts\version.ps1') }"
+C:\Users\<youruser>\Documents\neo4j>powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/download.ps1', 'scripts\download.ps1') }"
+C:\Users\<youruser>\Documents\neo4j>powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/unpack.ps1', 'scripts\unpack.ps1') }"
+C:\Users\<youruser>\Documents\neo4j>powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/settings.ps1', 'scripts\settings.ps1') }"
+C:\Users\<youruser>\Documents\neo4j>powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/start.ps1', 'scripts\start.ps1') }"
+C:\Users\<youruser>\Documents\neo4j>powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/environment.bat', 'scripts\environment.bat') }"
+```
+Do verify the sizes match up ...
+```
 C:\Users\<youruser>\Documents\neo4j>dir scripts
 Directory of C:\Users\<youruser>\Documents\neo4j\scripts
 ... 2.042 download.ps1
@@ -115,7 +124,7 @@ C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scr
 Changing Settings...
 Setting the versions ...
 Versions set
-Adding config to  C:\Users\Tom Geudens\Documents\neo4j\neo4j-enterprise-3.5.20\conf\neo4j.conf
+Adding config to  C:\Users\<youruser>\Documents\neo4j\neo4j-enterprise-3.5.20\conf\neo4j.conf
          * metrics.enabled=false
          * dbms.security.procedures.unrestricted=apoc.*,gds.*
          * dbms.connectors.default_listen_address=0.0.0.0
@@ -171,3 +180,37 @@ C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-3.5.20\bin\neo4j.bat consol
 ...
 ```
 
+## Appendix - Just the commands
+
+The observation has been made that it can be hard to correctly cut-and-paste the commands from in between the output and the explanation. Below you'll therefore find just the necessary commands.
+
+**Setup**
+
+The assumption is made that you are in a cmd window and have positioned yourself in the location where the self-contained setup needs to go
+```
+mkdir neo4j
+mkdir neo4j\scripts
+cd neo4j
+powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/version.ps1', 'scripts\version.ps1') }"
+powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/download.ps1', 'scripts\download.ps1') }"
+powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/unpack.ps1', 'scripts\unpack.ps1') }"
+powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/settings.ps1', 'scripts\settings.ps1') }"
+powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/start.ps1', 'scripts\start.ps1') }"
+powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/environment.bat', 'scripts\environment.bat') }"
+```
+
+**Installation**
+
+The assumption is made that you are in a cmd window and have positioned yourself inside the **neo4j** folder (created in **Setup**).
+```
+powershell -ExecutionPolicy Bypass -File scripts\download.ps1
+powershell -ExecutionPolicy Bypass -File scripts\unpack.ps1
+powershell -ExecutionPolicy Bypass -File scripts\settings.ps1
+```
+
+**Running**
+
+Whereas **Setup** and **Installation** are only executed once, this one is repeated every time you want to start the database. The assumption is made that you are in a cmd window and have positioned yourself inside the **neo4j** folder.
+```
+powershell -ExecutionPolicy Bypass -File scripts\start.ps1
+```

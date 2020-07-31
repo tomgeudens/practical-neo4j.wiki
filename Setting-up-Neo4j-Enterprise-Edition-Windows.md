@@ -34,7 +34,6 @@ C:\Users\<youruser>\Documents\neo4j>powershell -command "& { (New-Object Net.Web
 C:\Users\<youruser>\Documents\neo4j>powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/environment.bat', 'scripts\environment.bat') }"
 ```
 Do verify the sizes match up ...
-
 ```
 C:\Users\<youruser>\Documents\neo4j>dir scripts
 ...       2.449 download.ps1
@@ -188,7 +187,7 @@ APOC couln't set a URLStreamHandlerFactory since some other tool already did thi
 ...
 ```
 
-## Six - Just the commands
+## Appendix - Just the commands
 
 The observation has been made that it can be hard to correctly cut-and-paste the commands from in between the output and the explanation. Below you'll therefore find just the necessary commands.
 
