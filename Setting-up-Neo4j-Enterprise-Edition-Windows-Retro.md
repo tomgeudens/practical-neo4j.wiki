@@ -1,4 +1,4 @@
-**Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose … **it does** !
+**Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
 **Version**: this document is current for version **3.5.20**
 
@@ -39,9 +39,9 @@ Directory of C:\Users\<youruser>\Documents\neo4j\scripts
 
 **Yes** it is possible to do things completely manual, however :
 * This is quite error-prone and may eat up a great deal of time in a training or experiment
-* If you can not run the scripts (because of limitations on your laptop) it’s unlikely that you’ll be able to run Neo4j anyway … (the Desktop installation will very likely also fail to start a database).
+* If you can not run the scripts (because of limitations on your laptop) it’s unlikely that you’ll be able to run Neo4j anyway ... (the Desktop installation will very likely also fail to start a database).
 
-So with the scripts in place we are ready for the next step …
+So with the scripts in place we are ready for the next step ...
 
 ## Two - Downloading the softwares
 In this step a subfolder **install** will be created and the following softwares will be put into it :
@@ -71,7 +71,7 @@ All Done!
 ```
 
 Again, yes that means that you need to be able to execute powershell scripts/commands. That’s a prerequisite anyway, no way around it.
-Next up … unpacking the softwares …
+Next up ... unpacking the softwares ...
 
 ## Three - Unpacking the softwares
 
@@ -91,12 +91,12 @@ GDS is now in place
 All Done!
 
 C:\Users\<youruser>\Documents\neo4j>dir
-…  <DIR>  .
-…  <DIR>  ..
-…  <DIR>  install
-…  <DIR>  neo4j-enterprise-3.5.20
-…  <DIR>  scripts
-…  <DIR>  zulu8.48.0.51-ca-jre8.0.262-win_x64
+...  <DIR>  .
+...  <DIR>  ..
+...  <DIR>  install
+...  <DIR>  neo4j-enterprise-3.5.20
+...  <DIR>  scripts
+...  <DIR>  zulu8.48.0.51-ca-jre8.0.262-win_x64
 
 C:\Users\<youruser>\Documents\neo4j>dir neo4j-enterprise-3.5.20\plugins
 ... 15.950.564 apoc-3.5.0.13-all.jar
@@ -104,7 +104,7 @@ C:\Users\<youruser>\Documents\neo4j>dir neo4j-enterprise-3.5.20\plugins
 ...  5.011.219 neo4j-graph-data-science-1.1.3-standalone.jar
 ...      2.256 README.txt
 ```
-With that done, it’s time for some basic customization …
+With that done, it’s time for some basic customization ...
 
 ## Four - Settings
 
@@ -130,11 +130,11 @@ Changed password for user 'neo4j'.
 0
 All Done!
 ```
-Ready to start now …
+Ready to start now ...
 
 ## Five - Starting
 
-We are going to be running the database in **console** mode. That means that the command we are going to issue will continue running in the foreground (so do **not** close that terminal window unless you want to bring down the database). Normally speaking you don’t need a script for that. However, you do need to have the correct Java (**8** for Neo4j 3.5.x) set up, so while the alternative manual commands are shown below, there’s still a script (that you downloaded earlier) available to do it …
+We are going to be running the database in **console** mode. That means that the command we are going to issue will continue running in the foreground (so do **not** close that terminal window unless you want to bring down the database). Normally speaking you don’t need a script for that. However, you do need to have the correct Java (**8** for Neo4j 3.5.x) set up, so while the alternative manual commands are shown below, there’s still a script (that you downloaded earlier) available to do it ...
 
 ```
 C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\start.ps1
