@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **4.1.1**
 
-**Last Update**: 2020/07/23 - APOC update
+**Last Update**: 2020/08/10 - GDS update
 
 **Important**: All of the below is executed in a commandline window (cmd)  !
 
@@ -62,7 +62,7 @@ Neo4j Enterprise Server | [install/neo4j-enterprise-4.1.1-windows.zip](https://n
 APOC library | [install/apoc-4.1.0.1-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.1/apoc-4.1.0.1-all.jar)
 APOC NLP dependencies | [install/apoc-nlp-dependencies-4.1.0.1.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.1/apoc-nlp-dependencies-4.1.0.1.jar)
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.1.0.1.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.1/apoc-mongodb-dependencies-4.1.0.1.jar)
-GDS library | [install/neo4j-graph-data-science-1.3.0-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.3.0-standalone.zip)
+GDS library | [install/neo4j-graph-data-science-1.3.1-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.3.1-standalone.zip)
 
 The instructions below will use a simple script (using powershell commands) to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -77,7 +77,7 @@ JRE to:  C:\Users\<youruser>\Documents\neo4j\install\zulu11.41.23-ca-jre11.0.8-w
 APOC to:  C:\Users\<youruser>\Documents\neo4j\install\apoc-4.1.0.1-all.jar
 APOC NLP Dependencies to:  C:\Users\<youruser>\Documents\neo4j\install\apoc-nlp-dependencies-4.1.0.1.jar
 APOC MongoDB Dependencies to:  C:\Users\<youruser>\Documents\neo4j\install\apoc-mongodb-dependencies-4.1.0.1.jar
-GDS to:  C:\Users\<youruser>\Documents\neo4j\install\neo4j-graph-data-science-1.3.0-standalone.zip
+GDS to:  C:\Users\<youruser>\Documents\neo4j\install\neo4j-graph-data-science-1.3.1-standalone.zip
 All Done!
 ```
 
@@ -112,7 +112,7 @@ C:\Users\<youruser>\Documents\neo4j>dir neo4j-enterprise-4.1.1\plugins
 ...  18.506.139 apoc-4.1.0.1-all.jar
 ...   1.483.695 apoc-mongodb-dependencies-4.1.0.1.jar
 ...  10.848.418 apoc-nlp-dependencies-4.1.0.1.jar
-...   7.343.836 neo4j-graph-data-science-1.3.0-standalone.jar
+...   7.348.439 neo4j-graph-data-science-1.3.1-standalone.jar
 ...       2.266 README.txt
 ```
 With that done, it’s time for some basic customization ...
