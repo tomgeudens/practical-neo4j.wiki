@@ -155,6 +155,7 @@ Yes, that's quite an ugly message from APOC there. It's a known 4.1.x issue and 
 The observation has been made that it can be hard to correctly cut-and-paste the commands from in between the output and the explanation. Below you'll therefore find just the necessary commands.
 
 **Setup**
+
 The assumption is that you have positioned yourself in the location where the self-contained setup needs to go
 
 ```
@@ -169,6 +170,7 @@ wget -O "scripts/environment.sh" https://raw.githubusercontent.com/tomgeudens/pr
 ```
 
 **Installation**
+
 The assumption is that you have positioned yourself in the **neo4j** folder (created in **Setup**)
 ```
 sh -x scripts/download.sh
@@ -177,6 +179,7 @@ sh -x scripts/settings.sh
 ```
 
 **Running**
+
 Whereas **Setup** and **Installation** are only executed once, this one is repeated every time you want to start the database. The assumption is that you have positioned yourself in the **neo4j** folder (created in **Setup**)
 
 ```
