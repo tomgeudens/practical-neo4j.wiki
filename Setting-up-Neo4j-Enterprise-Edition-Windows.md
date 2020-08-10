@@ -17,6 +17,8 @@ C:\Users\<youruser>\Documents>cd neo4j
 C:\Users\<youruser>\Documents\neo4j>
 ```
 
+Everything that follows will assume that you are positioned in the neo4j folder !
+
 Now, six scripts need to be put in the scripts folder. You can download these from here :
 * [version.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/version.ps1)
 * [download.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/download.ps1)
