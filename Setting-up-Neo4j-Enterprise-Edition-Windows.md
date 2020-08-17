@@ -234,5 +234,5 @@ mkdir neo4j
 mkdir neo4j\scripts
 cd neo4j
 powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/DoAllUpToStart.ps1', 'scripts\DoAllUpToStart.ps1') }"
-powershell -ExecutionPolicy Bypass -File scripts\DoAllUpToStart.ps1 -password yourpassword
+powershell -ExecutionPolicy Bypass -File scripts\DoAllUpToStart.ps1 -password trinity
 ```
