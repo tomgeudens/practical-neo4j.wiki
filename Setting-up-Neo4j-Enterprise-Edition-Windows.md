@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **4.1.1**
 
-**Last Update**: 2020/08/10 - GDS update
+**Last Update**: 2020/08/12 - Review scripts by Chris Skardon, APOC release
 
 **Important**: All of the below is executed in a commandline window (cmd)  !
 
@@ -38,14 +38,14 @@ C:\Users\<youruser>\Documents\neo4j>powershell -command "& { (New-Object Net.Web
 Do verify the sizes match up ...
 ```
 C:\Users\<youruser>\Documents\neo4j>dir scripts
-...       2.449 download.ps1
+...       3.820 download.ps1
 ...         212 environment.bat
-...       1.674 settings.ps1
+...       2.145 settings.ps1
 ...         599 start.ps1
-...       2.343 unpack.ps1
-...         186 version.ps1
+...       3.395 unpack.ps1
+...         215 version.ps1
 
-6 File(s) 7.463 bytes
+6 File(s) 10.386 bytes
 ```
 
 **Yes** it is possible to do things completely manual, however :
@@ -61,9 +61,9 @@ What | Location
 ---- | --------
 Java JRE | [install/zulu11.41.23-ca-jre11.0.8-win_x64.zip](https://cdn.azul.com/zulu/bin/zulu11.41.23-ca-jre11.0.8-win_x64.zip)
 Neo4j Enterprise Server | [install/neo4j-enterprise-4.1.1-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.1.1-windows.zip)
-APOC library | [install/apoc-4.1.0.1-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.1/apoc-4.1.0.1-all.jar)
-APOC NLP dependencies | [install/apoc-nlp-dependencies-4.1.0.1.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.1/apoc-nlp-dependencies-4.1.0.1.jar)
-APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.1.0.1.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.1/apoc-mongodb-dependencies-4.1.0.1.jar)
+APOC library | [install/apoc-4.1.0.2-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.2/apoc-4.1.0.2-all.jar)
+APOC NLP dependencies | [install/apoc-nlp-dependencies-4.1.0.2.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.2/apoc-nlp-dependencies-4.1.0.2.jar)
+APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.1.0.2.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.2/apoc-mongodb-dependencies-4.1.0.2.jar)
 GDS library | [install/neo4j-graph-data-science-1.3.1-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.3.1-standalone.zip)
 
 The instructions below will use a simple script (using powershell commands) to accomplish this. Note that this is one of the scripts you downloaded earlier.
@@ -71,16 +71,16 @@ The instructions below will use a simple script (using powershell commands) to a
 ```
 C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\download.ps1
 Downloading - there is no progress indicator! Please be patient!
-Creating 'install' folder
-Setting the versions ...
-Versions set
-Neo4j to:  C:\Users\<youruser>\Documents\neo4j\install\neo4j-enterprise-4.1.1-windows.zip
-JRE to:  C:\Users\<youruser>\Documents\neo4j\install\zulu11.41.23-ca-jre11.0.8-win_x64.zip
-APOC to:  C:\Users\<youruser>\Documents\neo4j\install\apoc-4.1.0.1-all.jar
-APOC NLP Dependencies to:  C:\Users\<youruser>\Documents\neo4j\install\apoc-nlp-dependencies-4.1.0.1.jar
-APOC MongoDB Dependencies to:  C:\Users\<youruser>\Documents\neo4j\install\apoc-mongodb-dependencies-4.1.0.1.jar
-GDS to:  C:\Users\<youruser>\Documents\neo4j\install\neo4j-graph-data-science-1.3.1-standalone.zip
-All Done!
+Creating 'install' folder ... Done!
+Setting the versions ... Done!
+Neo4j to:  C:\Users\Tom Geudens\Documents\neo4j\install\neo4j-enterprise-4.1.1-windows.zip  ... Done!
+JRE to:  C:\Users\Tom Geudens\Documents\neo4j\install\zulu11.41.23-ca-jre11.0.8-win_x64.zip  ... Done!
+APOC to:  C:\Users\Tom Geudens\Documents\neo4j\install\apoc-4.1.0.2-all.jar  ... Done!
+APOC NLP Dependencies to:  C:\Users\Tom Geudens\Documents\neo4j\install\apoc-nlp-dependencies-4.1.0.2.jar  ... Done!
+APOC MongoDB Dependencies to:  C:\Users\Tom Geudens\Documents\neo4j\install\apoc-mongodb-dependencies-4.1.0.2.jar  ... Done!
+GDS to:  C:\Users\Tom Geudens\Documents\neo4j\install\neo4j-graph-data-science-1.3.1-standalone.zip  ... Done!
+
+Downloading Complete
 ```
 
 Again, yes that means that you need to be able to execute powershell scripts/commands. That’s a prerequisite anyway, no way around it.
@@ -93,16 +93,16 @@ In this step both the java and and the neo4j softwares are unpacked and the apoc
 ```
 C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\unpack.ps1
 Unpacking the downloads...
-Setting the versions ...
-Versions set
-That's Neo4j done
-JRE as well
-GDS too
-APOC is now in place
-APOC NLP dependencies are now in place
-APOC MongoDB dependencies are now in place
-GDS is now in place
-All Done!
+Setting the versions ... Done!
+Unpacking Neo4j ... Done!
+Unpacking JRE ... Done!
+Unpacking GDS ... Done!
+Moving APOC ... Done!
+Moving APOC NLP Dependencies ... Done!
+Moving APOC MongoDB Dependencies ... Done!
+Moving GDS ... Done!
+
+Unpacking Complete
 
 C:\Users\<youruser>\Documents\neo4j>dir
 ...  <DIR>  install
@@ -111,9 +111,9 @@ C:\Users\<youruser>\Documents\neo4j>dir
 ...  <DIR>  zulu11.41.23-ca-jre11.0.8-win_x64
 
 C:\Users\<youruser>\Documents\neo4j>dir neo4j-enterprise-4.1.1\plugins
-...  18.506.139 apoc-4.1.0.1-all.jar
-...   1.483.695 apoc-mongodb-dependencies-4.1.0.1.jar
-...  10.848.418 apoc-nlp-dependencies-4.1.0.1.jar
+...  18.509.757 apoc-4.1.0.2-all.jar
+...   1.483.695 apoc-mongodb-dependencies-4.1.0.2.jar
+...  10.848.418 apoc-nlp-dependencies-4.1.0.2.jar
 ...   7.348.439 neo4j-graph-data-science-1.3.1-standalone.jar
 ...       2.266 README.txt
 ```
@@ -121,13 +121,12 @@ With that done, it’s time for some basic customization ...
 
 ## Four - Settings
 
-Most of the default settings of Neo4j are fine for the purposes of a training or experimentation, but not all. The script below (that you downloaded earlier) fixes what needs fixing and also sets the initial password for the database to **trinity**. Alternatively you can also modify the **neo4j.conf** and **apoc.conf** files manually, the statement shows all the changes you need to make.
+Most of the default settings of Neo4j are fine for the purposes of a training or experimentation, but not all. The script below (that you downloaded earlier) fixes what needs fixing. It also sets an initial password for the database. Default is **trinity** but you can pass your own on as an argument. Alternatively you can also modify the **neo4j.conf** and **apoc.conf** files manually, the statement shows all the changes you need to make.
 
 ```
-C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\settings.ps1
+C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\settings.ps1 trinity
 Changing Settings...
-Setting the versions ...
-Versions set
+Setting the versions ... Done!
 Adding config to  C:\Users\<youruser>\Documents\neo4j\neo4j-enterprise-4.1.1\conf\neo4j.conf
          * metrics.enabled=false
          * dbms.security.procedures.unrestricted=apoc.*,gds.*
@@ -137,12 +136,16 @@ Adding config to  C:\Users\<youruser>\Documents\neo4j\neo4j-enterprise-4.1.1\con
          * dbms.memory.heap.max_size=2048m
          * dbms.memory.pagecache.size=1g
          * dbms.tx_log.rotation.retention_policy=1G size
+Done!
 Adding config to  C:\Users\<youruser>\Documents\neo4j\neo4j-enterprise-4.1.1\conf\apoc.conf
          * apoc.export.file.enabled=true
          * apoc.import.file.enabled=true
-Changed password for user 'neo4j'.
+Done!
+Setting JAVA_HOME Environment Variable for this session ... Done!
+Importing Neo4j Modules ... Done!
+Setting neo4j initial password ... Changed password for user 'neo4j'.
 0
-All Done!
+Done!
 ```
 Ready to start now ...
 
@@ -153,15 +156,14 @@ We are going to be running the database in **console** mode. That means that the
 ```
 C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\start.ps1
 Starting Neo4j!
-Setting the versions ...
-Versions set
+Setting the versions ... Done!
 APOC couln't set a URLStreamHandlerFactory since some other tool already did this (e.g. tomcat). This means you cannot use s3:// or hdfs:// style URLs in APOC. This is caused by a limitation of the JVM which we cannot fix.
-2020-07-31 07:53:18.497+0000 INFO  Starting...
-2020-07-31 07:53:20.871+0000 INFO  ======== Neo4j 4.1.1 ========
-2020-07-31 07:53:30.281+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2020-07-31 07:53:30.550+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2020-07-31 07:53:31.067+0000 INFO  Remote interface available at http://localhost:7474/
-2020-07-31 07:53:31.083+0000 INFO  Started.
+2020-08-17 04:05:08.590+0000 INFO  Starting...
+2020-08-17 04:05:10.980+0000 INFO  ======== Neo4j 4.1.1 ========
+2020-08-17 04:05:13.983+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2020-08-17 04:05:18.588+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2020-08-17 04:05:19.105+0000 INFO  Remote interface available at http://localhost:7474/
+2020-08-17 04:05:19.105+0000 INFO  Started.
 ```
 
 Yes, that's quite an ugly message from APOC there. It's a known 4.1.x issue and it's being worked on. You can ignore it for the time being, all relevant functionality does work.
@@ -174,8 +176,8 @@ C:\Users\<youruser>\Documents\neo4j>set JAVA_HOME=%CD%\zulu11.41.23-ca-jre11.0.8
 C:\Users\<youruser>\Documents\neo4j>set PATH=%JAVA_HOME%\bin;%PATH%
 C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-4.1.1\bin\neo4j.bat console
 APOC couln't set a URLStreamHandlerFactory since some other tool already did this (e.g. tomcat). This means you cannot use s3:// or hdfs:// style URLs in APOC. This is caused by a limitation of the JVM which we cannot fix.
-2020-07-31 10:43:33.701+0000 INFO  Starting...
-2020-07-31 10:43:36.123+0000 INFO  ======== Neo4j 4.1.1 ========
+2020-08-17 04:05:08.590+0000 INFO  Starting...
+2020-08-17 04:05:10.980+0000 INFO  ======== Neo4j 4.1.1 ========
 ...
 ```
 
@@ -184,8 +186,8 @@ APOC couln't set a URLStreamHandlerFactory since some other tool already did thi
 C:\Users\<youruser>\Documents\neo4j>scripts\environment.bat
 C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-4.1.1\bin\neo4j.bat console
 APOC couln't set a URLStreamHandlerFactory since some other tool already did this (e.g. tomcat). This means you cannot use s3:// or hdfs:// style URLs in APOC. This is caused by a limitation of the JVM which we cannot fix.
-2020-07-31 10:43:33.701+0000 INFO  Starting...
-2020-07-31 10:43:36.123+0000 INFO  ======== Neo4j 4.1.1 ========
+2020-08-17 04:05:08.590+0000 INFO  Starting...
+2020-08-17 04:05:10.980+0000 INFO  ======== Neo4j 4.1.1 ========
 ...
 ```
 
@@ -214,7 +216,7 @@ The assumption is made that you are in a cmd window and have positioned yourself
 ```
 powershell -ExecutionPolicy Bypass -File scripts\download.ps1
 powershell -ExecutionPolicy Bypass -File scripts\unpack.ps1
-powershell -ExecutionPolicy Bypass -File scripts\settings.ps1
+powershell -ExecutionPolicy Bypass -File scripts\settings.ps1 trinity
 ```
 
 **Running**
@@ -222,4 +224,15 @@ powershell -ExecutionPolicy Bypass -File scripts\settings.ps1
 Whereas **Setup** and **Installation** are only executed once, this one is repeated every time you want to start the database. The assumption is made that you are in a cmd window and have positioned yourself inside the **neo4j** folder (created in **Setup**).
 ```
 powershell -ExecutionPolicy Bypass -File scripts\start.ps1
+```
+
+**Alternative Setup + Installation**
+
+On doing the review of the scripts, **Chris Skardon** also provided a script that does the whole setup and installation in one go.
+```
+mkdir neo4j
+mkdir neo4j\scripts
+cd neo4j
+powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/DoAllUpToStart.ps1', 'scripts\DoAllUpToStart.ps1') }"
+powershell -ExecutionPolicy Bypass -File scripts\DoAllUpToStart.ps1 -password yourpassword
 ```
