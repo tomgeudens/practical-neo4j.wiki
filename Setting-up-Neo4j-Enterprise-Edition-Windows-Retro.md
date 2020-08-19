@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **3.5.20**
 
-**Last Update**: 2020/08/10 - GDS update
+**Last Update**: 2020/08/12 - APOC update
 
 **Important**: All of the below is executed in a commandline window (cmd)  !
 
@@ -37,13 +37,13 @@ Do verify the sizes match up ...
 ```
 C:\Users\<youruser>\Documents\neo4j>dir scripts
 Directory of C:\Users\<youruser>\Documents\neo4j\scripts
-... 2.042 download.ps1
+... 3.825 download.ps1
 ...   216 environment.bat
-... 1.337 settings.ps1
+... 1.840 settings.ps1
 ...   599 start.ps1
-... 1.954 unpack.ps1
+... 3.401 unpack.ps1
 ...   190 version.ps1
-6 File(s)   6.338 bytes
+6 File(s)   10.100 bytes
 ```
 
 **Yes** it is possible to do things completely manual, however :
@@ -59,8 +59,8 @@ What | Location
 ---- | --------
 Java JRE | [install/zulu8.48.0.51-ca-jre8.0.262-win_x64.zip](https://cdn.azul.com/zulu/bin/zulu8.48.0.51-ca-jre8.0.262-win_x64.zip)
 Neo4j Enterprise Server | [install/neo4j-enterprise-3.5.20-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-3.5.20-windows.zip)
-APOC library | [install/apoc-3.5.0.13-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.13/apoc-3.5.0.13-all.jar)
-APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-3.5.0.13.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.13/apoc-mongodb-dependencies-3.5.0.13.jar)
+APOC library | [install/apoc-3.5.0.14-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.14/apoc-3.5.0.14-all.jar)
+APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-3.5.0.14.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.14/apoc-mongodb-dependencies-3.5.0.14.jar)
 GDS library | [install/neo4j-graph-data-science-1.1.4-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.1.4-standalone.zip)
 
 The instructions below will use a simple script (using powershell commands) to accomplish this. Note that this is one of the scripts you downloaded earlier.
@@ -68,15 +68,15 @@ The instructions below will use a simple script (using powershell commands) to a
 ```
 C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\download.ps1
 Downloading - there is no progress indicator! Please be patient!
-Creating 'install' folder
-Setting the versions ...
-Versions set
-Neo4j to:  C:\Users\<youruser>\Documents\neo4j\install\neo4j-enterprise-3.5.20-windows.zip
-JRE to:  C:\Users\<youruser>\Documents\neo4j\install\zulu8.48.0.51-ca-jre8.0.262-win_x64.zip
-APOC to:  C:\Users\<youruser>\Documents\neo4j\install\apoc-3.5.0.13-all.jar
-APOC MongoDB Dependencies to:  C:\Users\<youruser>\Documents\neo4j\install\apoc-mongodb-dependencies-3.5.0.13.jar
-GDS to:  C:\Users\<youruser>\Documents\neo4j\install\neo4j-graph-data-science-1.1.4-standalone.zip
-All Done!
+Creating 'install' folder ... Done!
+Setting the versions ... Done!
+Neo4j to:  C:\Users\<youruser>\Documents\neo4j\install\neo4j-enterprise-3.5.20-windows.zip  ... Done!
+JRE to:  C:\Users\<youruser>\Documents\neo4j\install\zulu8.48.0.51-ca-jre8.0.262-win_x64.zip  ... Done!
+APOC to:  C:\Users\<youruser>\Documents\neo4j\install\apoc-3.5.0.14-all.jar  ... Done!
+APOC MongoDB Dependencies to:  C:\Users\<youruser>\Documents\neo4j\install\apoc-mongodb-dependencies-3.5.0.14.jar  ... Done!
+GDS to:  C:\Users\<youruser>\Documents\neo4j\install\neo4j-graph-data-science-1.1.4-standalone.zip  ... Done!
+
+Downloading Complete
 ```
 
 Again, yes that means that you need to be able to execute powershell scripts/commands. That’s a prerequisite anyway, no way around it.
@@ -89,15 +89,15 @@ In this step both the java and and the neo4j softwares are unpacked and the apoc
 ```
 C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\unpack.ps1
 Unpacking the downloads...
-Setting the versions ...
-Versions set
-That's Neo4j done
-JRE as well
-GDS too
-APOC is now in place
-APOC MongoDB dependencies are now in place
-GDS is now in place
-All Done!
+Setting the versions ... Done!
+Unpacking Neo4j ... Done!
+Unpacking JRE ... Done!
+Unpacking GDS ... Done!
+Moving APOC ... Done!
+Moving APOC MongoDB Dependencies ... Done!
+Moving GDS ... Done!
+
+Unpacking Complete
 
 C:\Users\<youruser>\Documents\neo4j>dir
 ...  <DIR>  .
@@ -108,8 +108,8 @@ C:\Users\<youruser>\Documents\neo4j>dir
 ...  <DIR>  zulu8.48.0.51-ca-jre8.0.262-win_x64
 
 C:\Users\<youruser>\Documents\neo4j>dir neo4j-enterprise-3.5.20\plugins
-... 15.950.564 apoc-3.5.0.13-all.jar
-...  1.483.697 apoc-mongodb-dependencies-3.5.0.13.jar
+... 15.950.562 apoc-3.5.0.14-all.jar
+...  1.483.697 apoc-mongodb-dependencies-3.5.0.14.jar
 ...  5.010.032 neo4j-graph-data-science-1.1.4-standalone.jar
 ...      2.256 README.txt
 ```
@@ -122,8 +122,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 ```
 C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\settings.ps1
 Changing Settings...
-Setting the versions ...
-Versions set
+Setting the versions ... Done!
 Adding config to  C:\Users\<youruser>\Documents\neo4j\neo4j-enterprise-3.5.20\conf\neo4j.conf
          * metrics.enabled=false
          * dbms.security.procedures.unrestricted=apoc.*,gds.*
@@ -133,11 +132,16 @@ Adding config to  C:\Users\<youruser>\Documents\neo4j\neo4j-enterprise-3.5.20\co
          * dbms.memory.pagecache.size=1g
          * dbms.udc.enabled=false
          * dbms.tx_log.rotation.retention_policy=1G size
-         * apoc.import.file.enabled=true
          * apoc.export.file.enabled=true
-Changed password for user 'neo4j'.
+         * apoc.import.file.enabled=true
+Done!
+Setting JAVA_HOME Environment Variable for this session ... Done!
+Importing Neo4j Modules ... Done!
+Setting neo4j initial password ... Changed password for user 'neo4j'.
 0
-All Done!
+Done!
+
+Settings Complete
 ```
 Ready to start now ...
 
@@ -148,16 +152,15 @@ We are going to be running the database in **console** mode. That means that the
 ```
 C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\start.ps1
 Starting Neo4j!
-Setting the versions ...
-Versions set
-2020-07-23 09:23:38.279+0000 INFO  ======= Neo4j 3.5.20 =======
-2020-07-23 09:23:38.279+0000 INFO  Starting...
-2020-07-23 09:23:39.205+0000 INFO  Initiating metrics...
-2020-07-23 09:23:39.205+0000 WARN  Exporting tool have been configured to report values to but no metrics were enabled. Disabling kernel metrics extension.
-2020-07-23 09:23:45.587+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2020-07-23 09:23:47.838+0000 INFO  Started.
-2020-07-23 09:23:47.901+0000 INFO  Mounted REST API at: /db/manage
-2020-07-23 09:23:48.444+0000 INFO  Remote interface available at http://localhost:7474/
+Setting the versions ... Done!
+2020-08-19 11:14:46.109+0000 INFO  ======== Neo4j 3.5.20 ========
+2020-08-19 11:14:46.114+0000 INFO  Starting...
+2020-08-19 11:14:47.043+0000 INFO  Initiating metrics...
+2020-08-19 11:14:47.045+0000 WARN  Exporting tool have been configured to report values to but no metrics were enabled. Disabling kernel metrics extension.
+2020-08-19 11:14:53.715+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2020-08-19 11:15:22.119+0000 INFO  Started.
+2020-08-19 11:15:22.179+0000 INFO  Mounted REST API at: /db/manage
+2020-08-19 11:15:22.698+0000 INFO  Remote interface available at http://localhost:7474/
 ```
 **Enjoy!**
 
@@ -215,7 +218,7 @@ On doing the review of the scripts, **Chris Skardon** also provided a script tha
 mkdir neo4j
 mkdir neo4j\scripts
 cd neo4j
-powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/DoAllUpToStart.ps1', 'scripts\DoAllUpToStart.ps1') }"
+powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/DoAllUpToStart.ps1', 'scripts\DoAllUpToStart.ps1') }"
 powershell -ExecutionPolicy Bypass -File scripts\DoAllUpToStart.ps1 -password trinity
 ```
 
