@@ -208,6 +208,17 @@ powershell -ExecutionPolicy Bypass -File scripts\unpack.ps1
 powershell -ExecutionPolicy Bypass -File scripts\settings.ps1
 ```
 
+**Alternative Setup + Installation**
+
+On doing the review of the scripts, **Chris Skardon** also provided a script that does the whole setup and installation in one go.
+```
+mkdir neo4j
+mkdir neo4j\scripts
+cd neo4j
+powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/DoAllUpToStart.ps1', 'scripts\DoAllUpToStart.ps1') }"
+powershell -ExecutionPolicy Bypass -File scripts\DoAllUpToStart.ps1 -password trinity
+```
+
 **Running**
 
 Whereas **Setup** and **Installation** are only executed once, this one is repeated every time you want to start the database. The assumption is made that you are in a cmd window and have positioned yourself inside the **neo4j** folder (created in **Setup**).
