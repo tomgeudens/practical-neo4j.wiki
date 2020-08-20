@@ -57,7 +57,7 @@ The instructions below will use a simple script to accomplish this. Note that th
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/download.sh
 <user>@<machine>:~/neo4j$ ls -l install/
-...  15950564 ... apoc-3.5.0.14-all.jar
+...  15950562 ... apoc-3.5.0.14-all.jar
 ...   1483697 ... apoc-mongodb-dependencies-3.5.0.14.jar
 ... 170103065 ... neo4j-enterprise-3.5.20-unix.tar.gz
 ...   4535739 ... neo4j-graph-data-science-1.1.4-standalone.zip
@@ -86,7 +86,7 @@ In this step both the java and and the neo4j softwares are unpacked and the apoc
 ... zulu8.48.0.51-ca-jre8.0.262-linux_x64
 
 <user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-3.5.20/plugins/
-... 15950564 ... apoc-3.5.0.14-all.jar
+... 15950562 ... apoc-3.5.0.14-all.jar
 ...  1483697 ... apoc-mongodb-dependencies-3.5.0.14.jar
 ...  5010032 ... neo4j-graph-data-science-1.1.4-standalone.jar
 ...     2207 ... README.txt
@@ -129,14 +129,14 @@ We are going to be running the database in console mode. That means that the com
 <user>@<machine>:~/neo4j$ neo4j-enterprise-3.5.20/bin/neo4j console
 Starting Neo4j.
 WARNING: Max 1024 open files allowed, minimum of 40000 recommended. See the Neo4j manual.
-2020-08-11 12:08:22.714+0000 INFO  ======== Neo4j 3.5.20 ========
-2020-08-11 12:08:22.731+0000 INFO  Starting...
-2020-08-11 12:08:24.344+0000 INFO  Initiating metrics...
-2020-08-11 12:08:24.345+0000 WARN  Exporting tool have been configured to report values to but no metrics were enabled. Disabling kernel metrics extension.
-2020-08-11 12:08:37.105+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2020-08-11 12:08:39.272+0000 INFO  Started.
-2020-08-11 12:08:39.384+0000 INFO  Mounted REST API at: /db/manage
-2020-08-11 12:08:40.822+0000 INFO  Remote interface available at http://localhost:7474/
+2020-08-20 08:36:15.953+0000 INFO  ======== Neo4j 3.5.20 ========
+2020-08-20 08:36:15.972+0000 INFO  Starting...
+2020-08-20 08:36:17.532+0000 INFO  Initiating metrics...
+2020-08-20 08:36:17.532+0000 WARN  Exporting tool have been configured to report values to but no metrics were enabled. Disabling kernel metrics extension.
+2020-08-20 08:36:29.513+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2020-08-20 08:36:31.843+0000 INFO  Started.
+2020-08-20 08:36:31.985+0000 INFO  Mounted REST API at: /db/manage
+2020-08-20 08:36:33.441+0000 INFO  Remote interface available at http://localhost:7474/
 ```
 
 As before, you can safely ignore the **open files** warning in this setting (don't ignore it in production though).
