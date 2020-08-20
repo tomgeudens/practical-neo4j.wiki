@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **4.1.1**
 
-**Last Update**: 2020/08/10 - GDS update
+**Last Update**: 2020/08/12 - APOC update
 
 ## One - Location Location Location
 
@@ -48,9 +48,9 @@ What | Location
 ---- | --------
 Java JRE | [install/zulu11.41.23-ca-jre11.0.8-linux_x64.tar.gz](https://cdn.azul.com/zulu/bin/zulu11.41.23-ca-jre11.0.8-linux_x64.tar.gz)
 Neo4j Enterprise Server | [install/neo4j-enterprise-4.1.1-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.1.1-unix.tar.gz)
-APOC library | [install/apoc-4.1.0.1-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.1/apoc-4.1.0.1-all.jar)
-APOC NLP dependencies | [install/apoc-nlp-dependencies-4.1.0.1.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.1/apoc-nlp-dependencies-4.1.0.1.jar)
-APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.1.0.1.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.1/apoc-mongodb-dependencies-4.1.0.1.jar)
+APOC library | [install/apoc-4.1.0.2-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.2/apoc-4.1.0.2-all.jar)
+APOC NLP dependencies | [install/apoc-nlp-dependencies-4.1.0.2.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.2/apoc-nlp-dependencies-4.1.0.2.jar)
+APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.1.0.2.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.2/apoc-mongodb-dependencies-4.1.0.2.jar)
 GDS library | [install/neo4j-graph-data-science-1.3.1-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.3.1-standalone.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
@@ -58,9 +58,9 @@ The instructions below will use a simple script to accomplish this. Note that th
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/download.sh
 <user>@<machine>:~/neo4j$ ls -l install/
-...  18506139 ... apoc-4.1.0.1-all.jar
-...   1483695 ... apoc-mongodb-dependencies-4.1.0.1.jar
-...  10848418 ... apoc-nlp-dependencies-4.1.0.1.jar
+...  18509757 ... apoc-4.1.0.2-all.jar
+...   1483695 ... apoc-mongodb-dependencies-4.1.0.2.jar
+...  10848418 ... apoc-nlp-dependencies-4.1.0.2.jar
 ... 149301066 ... neo4j-enterprise-4.1.1-unix.tar.gz
 ...   6704185 ... neo4j-graph-data-science-1.3.1-standalone.zip
 ...  42932682 ... zulu11.41.23-ca-jre11.0.8-linux_x64.tar.gz
@@ -77,23 +77,21 @@ In this step both the java and and the neo4j softwares are unpacked and the apoc
 + tar -xzf install/zulu11.41.23-ca-jre11.0.8-linux_x64.tar.gz
 + tar -xzf install/neo4j-enterprise-4.1.1-unix.tar.gz
 + unzip -q install/neo4j-graph-data-science-1.3.1-standalone.zip -d install
-+ mv install/apoc-4.1.0.1-all.jar neo4j-enterprise-4.1.1/plugins
-+ mv install/apoc-mongodb-dependencies-4.1.0.1.jar neo4j-enterprise-4.1.1/plugins
-+ mv install/apoc-nlp-dependencies-4.1.0.1.jar neo4j-enterprise-4.1.1/plugins
++ mv install/apoc-4.1.0.2-all.jar neo4j-enterprise-4.1.1/plugins
++ mv install/apoc-mongodb-dependencies-4.1.0.2.jar neo4j-enterprise-4.1.1/plugins
++ mv install/apoc-nlp-dependencies-4.1.0.2.jar neo4j-enterprise-4.1.1/plugins
 + mv install/neo4j-graph-data-science-1.3.1-standalone.jar neo4j-enterprise-4.1.1/plugins
 
 <user>@<machine>:~/neo4j$ ls -l
-total 16
 ... install
 ... neo4j-enterprise-4.1.1
 ... scripts
 ... zulu11.41.23-ca-jre11.0.8-linux_x64
 
 <user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-4.1.1/plugins/
-total 37308
-... 18506139 ... apoc-4.1.0.1-all.jar
-...  1483695 ... apoc-mongodb-dependencies-4.1.0.1.jar
-... 10848418 ... apoc-nlp-dependencies-4.1.0.1.jar
+... 18509757 ... apoc-4.1.0.2-all.jar
+...  1483695 ... apoc-mongodb-dependencies-4.1.0.2.jar
+... 10848418 ... apoc-nlp-dependencies-4.1.0.2.jar
 ...  7348439 ... neo4j-graph-data-science-1.3.1-standalone.jar
 ...     2217 ... README.txt
 ```
@@ -138,12 +136,12 @@ We are going to be running the database in console mode. That means that the com
 Starting Neo4j.
 WARNING: Max 1024 open files allowed, minimum of 40000 recommended. See the Neo4j manual.
 APOC couln't set a URLStreamHandlerFactory since some other tool already did this (e.g. tomcat). This means you cannot use s3:// or hdfs:// style URLs in APOC. This is caused by a limitation of the JVM which we cannot fix. 
-2020-08-10 13:53:21.814+0000 INFO  Starting...
-2020-08-10 13:53:26.460+0000 INFO  ======== Neo4j 4.1.1 ========
-2020-08-10 13:53:46.483+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2020-08-10 13:53:46.920+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2020-08-10 13:53:48.561+0000 INFO  Remote interface available at http://localhost:7474/
-2020-08-10 13:53:48.561+0000 INFO  Started.
+2020-08-20 09:11:32.837+0000 INFO  Starting...
+2020-08-20 09:11:37.578+0000 INFO  ======== Neo4j 4.1.1 ========
+2020-08-20 09:11:58.494+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2020-08-20 09:11:58.877+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2020-08-20 09:12:00.775+0000 INFO  Remote interface available at http://localhost:7474/
+2020-08-20 09:12:00.775+0000 INFO  Started.
 ```
 
 Yes, that's quite an ugly message from APOC there. It's a known 4.1.x issue and it's being worked on. You can ignore it for the time being, all relevant functionality does work.
