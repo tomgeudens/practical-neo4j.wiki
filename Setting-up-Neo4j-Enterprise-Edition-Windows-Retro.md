@@ -1,8 +1,8 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **3.5.20**
+**Version**: this document is current for version **3.5.21**
 
-**Last Update**: 2020/08/12 - APOC update
+**Last Update**: 2020/08/24 - Update to Neo4j Server 3.5.21 and Zulu Java patch
 
 **Important**: All of the below is executed in a commandline window (cmd)  !
 
@@ -57,8 +57,8 @@ In this step a subfolder **install** will be created and the following softwares
 
 What | Location
 ---- | --------
-Java JRE | [install/zulu8.48.0.51-ca-jre8.0.262-win_x64.zip](https://cdn.azul.com/zulu/bin/zulu8.48.0.51-ca-jre8.0.262-win_x64.zip)
-Neo4j Enterprise Server | [install/neo4j-enterprise-3.5.20-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-3.5.20-windows.zip)
+Java JRE | [install/zulu8.48.0.53-ca-jre8.0.265-win_x64.zip](https://cdn.azul.com/zulu/bin/zulu8.48.0.53-ca-jre8.0.265-win_x64.zip)
+Neo4j Enterprise Server | [install/neo4j-enterprise-3.5.21-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-3.5.21-windows.zip)
 APOC library | [install/apoc-3.5.0.14-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.14/apoc-3.5.0.14-all.jar)
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-3.5.0.14.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.14/apoc-mongodb-dependencies-3.5.0.14.jar)
 GDS library | [install/neo4j-graph-data-science-1.1.4-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.1.4-standalone.zip)
@@ -70,16 +70,27 @@ C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scr
 Downloading - there is no progress indicator! Please be patient!
 Creating 'install' folder ... Done!
 Setting the versions ... Done!
-Neo4j to:  C:\Users\<youruser>\Documents\neo4j\install\neo4j-enterprise-3.5.20-windows.zip  ... Done!
-JRE to:  C:\Users\<youruser>\Documents\neo4j\install\zulu8.48.0.51-ca-jre8.0.262-win_x64.zip  ... Done!
-APOC to:  C:\Users\<youruser>\Documents\neo4j\install\apoc-3.5.0.14-all.jar  ... Done!
-APOC MongoDB Dependencies to:  C:\Users\<youruser>\Documents\neo4j\install\apoc-mongodb-dependencies-3.5.0.14.jar  ... Done!
-GDS to:  C:\Users\<youruser>\Documents\neo4j\install\neo4j-graph-data-science-1.1.4-standalone.zip  ... Done!
+Neo4j to:  C:\Users\Tom Geudens\Documents\neo4j\install\neo4j-enterprise-3.5.21-windows.zip  ... Done!
+JRE to:  C:\Users\Tom Geudens\Documents\neo4j\install\zulu8.48.0.53-ca-jre8.0.265-win_x64.zip  ... Done!
+APOC to:  C:\Users\Tom Geudens\Documents\neo4j\install\apoc-3.5.0.14-all.jar  ... Done!
+APOC MongoDB Dependencies to:  C:\Users\Tom Geudens\Documents\neo4j\install\apoc-mongodb-dependencies-3.5.0.14.jar  ... Done!
+GDS to:  C:\Users\Tom Geudens\Documents\neo4j\install\neo4j-graph-data-science-1.1.4-standalone.zip  ... Done!
 
 Downloading Complete
 ```
 
-Again, yes that means that you need to be able to execute powershell scripts/commands. That’s a prerequisite anyway, no way around it.
+Again, yes that means that you need to be able to execute powershell scripts/commands. That is a prerequisite anyway, no way around it. 
+
+Do check that the sizes match with yours !
+```
+C:\Users\<youruser>\Documents\neo4j>dir install
+...  15.950.562 apoc-3.5.0.14-all.jar
+...   1.483.697 apoc-mongodb-dependencies-3.5.0.14.jar
+... 170.720.325 neo4j-enterprise-3.5.21-windows.zip
+...   4.535.739 neo4j-graph-data-science-1.1.4-standalone.zip
+...  40.183.305 zulu8.48.0.53-ca-jre8.0.265-win_x64.zip
+```
+
 Next up ... unpacking the softwares ...
 
 ## Three - Unpacking the softwares
@@ -103,11 +114,11 @@ C:\Users\<youruser>\Documents\neo4j>dir
 ...  <DIR>  .
 ...  <DIR>  ..
 ...  <DIR>  install
-...  <DIR>  neo4j-enterprise-3.5.20
+...  <DIR>  neo4j-enterprise-3.5.21
 ...  <DIR>  scripts
-...  <DIR>  zulu8.48.0.51-ca-jre8.0.262-win_x64
+...  <DIR>  zulu8.48.0.53-ca-jre8.0.265-win_x64
 
-C:\Users\<youruser>\Documents\neo4j>dir neo4j-enterprise-3.5.20\plugins
+C:\Users\<youruser>\Documents\neo4j>dir neo4j-enterprise-3.5.21\plugins
 ... 15.950.562 apoc-3.5.0.14-all.jar
 ...  1.483.697 apoc-mongodb-dependencies-3.5.0.14.jar
 ...  5.010.032 neo4j-graph-data-science-1.1.4-standalone.jar
@@ -123,7 +134,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\settings.ps1
 Changing Settings...
 Setting the versions ... Done!
-Adding config to  C:\Users\<youruser>\Documents\neo4j\neo4j-enterprise-3.5.20\conf\neo4j.conf
+Adding config to  C:\Users\<youruser>\Documents\neo4j\neo4j-enterprise-3.5.21\conf\neo4j.conf
          * metrics.enabled=false
          * dbms.security.procedures.unrestricted=apoc.*,gds.*
          * dbms.connectors.default_listen_address=0.0.0.0
@@ -153,33 +164,33 @@ We are going to be running the database in **console** mode. That means that the
 C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\start.ps1
 Starting Neo4j!
 Setting the versions ... Done!
-2020-08-19 11:14:46.109+0000 INFO  ======== Neo4j 3.5.20 ========
-2020-08-19 11:14:46.114+0000 INFO  Starting...
-2020-08-19 11:14:47.043+0000 INFO  Initiating metrics...
-2020-08-19 11:14:47.045+0000 WARN  Exporting tool have been configured to report values to but no metrics were enabled. Disabling kernel metrics extension.
-2020-08-19 11:14:53.715+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2020-08-19 11:15:22.119+0000 INFO  Started.
-2020-08-19 11:15:22.179+0000 INFO  Mounted REST API at: /db/manage
-2020-08-19 11:15:22.698+0000 INFO  Remote interface available at http://localhost:7474/
+2020-08-24 09:45:00.170+0000 INFO  ======== Neo4j 3.5.21 ========
+2020-08-24 09:45:00.175+0000 INFO  Starting...
+2020-08-24 09:45:01.098+0000 INFO  Initiating metrics...
+2020-08-24 09:45:01.100+0000 WARN  Exporting tool have been configured to report values to but no metrics were enabled. Disabling kernel metrics extension.
+2020-08-24 09:45:07.551+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2020-08-24 09:45:08.551+0000 INFO  Started.
+2020-08-24 09:45:08.613+0000 INFO  Mounted REST API at: /db/manage
+2020-08-24 09:45:09.143+0000 INFO  Remote interface available at http://localhost:7474/
 ```
 **Enjoy!**
 
 **Alternative - 1**
 ```
-C:\Users\<youruser>\Documents\neo4j>set JAVA_HOME=%CD%\zulu8.48.0.51-ca-jre8.0.262-win_x64
+C:\Users\<youruser>\Documents\neo4j>set JAVA_HOME=%CD%\zulu8.48.0.53-ca-jre8.0.265-win_x64
 C:\Users\<youruser>\Documents\neo4j>set PATH=%JAVA_HOME%\bin;%PATH%
-C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-3.5.20\bin\neo4j.bat console
-2020-07-14 07:37:01.939+0000 INFO  ======= Neo4j 3.5.20 =======
-2020-07-14 07:37:01.955+0000 INFO  Starting...
+C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-3.5.21\bin\neo4j.bat console
+2020-08-24 09:45:00.170+0000 INFO  ======== Neo4j 3.5.21 ========
+2020-08-24 09:45:00.175+0000 INFO  Starting...
 ...
 ```
 
 **Alternative - 2**
 ``` 
 C:\Users\<youruser>\Documents\neo4j>scripts\environment.bat
-C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-3.5.20\bin\neo4j.bat console
-2020-07-14 07:37:01.939+0000 INFO  ======= Neo4j 3.5.20 =======
-2020-07-14 07:37:01.955+0000 INFO  Starting...
+C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-3.5.21\bin\neo4j.bat console
+2020-08-24 09:45:00.170+0000 INFO  ======== Neo4j 3.5.21 ========
+2020-08-24 09:45:00.175+0000 INFO  Starting...
 ...
 ```
 
