@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **3.5.21**
 
-**Last Update**: 2020/08/24 - Update to Neo4j Server 3.5.21 and Zulu Java patch
+**Last Update**: 2020/08/24 - Update for GDS 1.1.5
 
 ## One - Location Location Location
 
@@ -50,7 +50,7 @@ Java JRE | [install/zulu8.48.0.53-ca-jre8.0.265-linux_x64.tar.gz](https://cdn.az
 Neo4j Enterprise Server | [install/neo4j-enterprise-3.5.21-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-3.5.21-unix.tar.gz)
 APOC library | [install/apoc-3.5.0.14-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.14/apoc-3.5.0.14-all.jar)
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-3.5.0.14.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.14/apoc-mongodb-dependencies-3.5.0.14.jar)
-GDS library | [install/neo4j-graph-data-science-1.1.4-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.1.4-standalone.zip)
+GDS library | [install/neo4j-graph-data-science-1.1.5-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.1.5-standalone.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -60,7 +60,7 @@ The instructions below will use a simple script to accomplish this. Note that th
 ...  15950562 ... apoc-3.5.0.14-all.jar
 ...   1483697 ... apoc-mongodb-dependencies-3.5.0.14.jar
 ... 170116332 ... neo4j-enterprise-3.5.21-unix.tar.gz
-...   4535739 ... neo4j-graph-data-science-1.1.4-standalone.zip
+...   4535619 ... neo4j-graph-data-science-1.1.5-standalone.zip
 ...  43310572 ... zulu8.48.0.53-ca-jre8.0.265-linux_x64.tar.gz
 ```
 
@@ -74,10 +74,10 @@ In this step both the java and and the neo4j softwares are unpacked and the apoc
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
 + tar -xzf install/zulu8.48.0.53-ca-jre8.0.265-linux_x64.tar.gz
 + tar -xzf install/neo4j-enterprise-3.5.21-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-1.1.4-standalone.zip -d install
++ unzip -q install/neo4j-graph-data-science-1.1.5-standalone.zip -d install
 + mv install/apoc-3.5.0.14-all.jar neo4j-enterprise-3.5.21/plugins
 + mv install/apoc-mongodb-dependencies-3.5.0.14.jar neo4j-enterprise-3.5.21/plugins
-+ mv install/neo4j-graph-data-science-1.1.4-standalone.jar neo4j-enterprise-3.5.21/plugins
++ mv install/neo4j-graph-data-science-1.1.5-standalone.jar neo4j-enterprise-3.5.21/plugins
 
 <user>@<machine>:~/neo4j$ ls -l
 ... install
@@ -88,7 +88,7 @@ In this step both the java and and the neo4j softwares are unpacked and the apoc
 <user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-3.5.21/plugins/
 ... 15950562 ... apoc-3.5.0.14-all.jar
 ...  1483697 ... apoc-mongodb-dependencies-3.5.0.14.jar
-...  5010032 ... neo4j-graph-data-science-1.1.4-standalone.jar
+...  5010014 ... neo4j-graph-data-science-1.1.5-standalone.jar
 ...     2207 ... README.txt
 ```
 

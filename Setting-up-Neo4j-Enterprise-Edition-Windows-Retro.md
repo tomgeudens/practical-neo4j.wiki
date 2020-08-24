@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **3.5.21**
 
-**Last Update**: 2020/08/24 - Update to Neo4j Server 3.5.21 and Zulu Java patch
+**Last Update**: 2020/08/24 - Update for GDS 1.1.5
 
 **Important**: All of the below is executed in a commandline window (cmd)  !
 
@@ -61,7 +61,7 @@ Java JRE | [install/zulu8.48.0.53-ca-jre8.0.265-win_x64.zip](https://cdn.azul.co
 Neo4j Enterprise Server | [install/neo4j-enterprise-3.5.21-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-3.5.21-windows.zip)
 APOC library | [install/apoc-3.5.0.14-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.14/apoc-3.5.0.14-all.jar)
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-3.5.0.14.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.14/apoc-mongodb-dependencies-3.5.0.14.jar)
-GDS library | [install/neo4j-graph-data-science-1.1.4-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.1.4-standalone.zip)
+GDS library | [install/neo4j-graph-data-science-1.1.5-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.1.5-standalone.zip)
 
 The instructions below will use a simple script (using powershell commands) to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -74,7 +74,7 @@ Neo4j to:  C:\Users\Tom Geudens\Documents\neo4j\install\neo4j-enterprise-3.5.21-
 JRE to:  C:\Users\Tom Geudens\Documents\neo4j\install\zulu8.48.0.53-ca-jre8.0.265-win_x64.zip  ... Done!
 APOC to:  C:\Users\Tom Geudens\Documents\neo4j\install\apoc-3.5.0.14-all.jar  ... Done!
 APOC MongoDB Dependencies to:  C:\Users\Tom Geudens\Documents\neo4j\install\apoc-mongodb-dependencies-3.5.0.14.jar  ... Done!
-GDS to:  C:\Users\Tom Geudens\Documents\neo4j\install\neo4j-graph-data-science-1.1.4-standalone.zip  ... Done!
+GDS to:  C:\Users\Tom Geudens\Documents\neo4j\install\neo4j-graph-data-science-1.1.5-standalone.zip  ... Done!
 
 Downloading Complete
 ```
@@ -87,7 +87,7 @@ C:\Users\<youruser>\Documents\neo4j>dir install
 ...  15.950.562 apoc-3.5.0.14-all.jar
 ...   1.483.697 apoc-mongodb-dependencies-3.5.0.14.jar
 ... 170.720.325 neo4j-enterprise-3.5.21-windows.zip
-...   4.535.739 neo4j-graph-data-science-1.1.4-standalone.zip
+...   4.535.619 neo4j-graph-data-science-1.1.5-standalone.zip
 ...  40.183.305 zulu8.48.0.53-ca-jre8.0.265-win_x64.zip
 ```
 
@@ -121,7 +121,7 @@ C:\Users\<youruser>\Documents\neo4j>dir
 C:\Users\<youruser>\Documents\neo4j>dir neo4j-enterprise-3.5.21\plugins
 ... 15.950.562 apoc-3.5.0.14-all.jar
 ...  1.483.697 apoc-mongodb-dependencies-3.5.0.14.jar
-...  5.010.032 neo4j-graph-data-science-1.1.4-standalone.jar
+...  5.010.014 neo4j-graph-data-science-1.1.5-standalone.jar
 ...      2.256 README.txt
 ```
 With that done, it’s time for some basic customization ...
