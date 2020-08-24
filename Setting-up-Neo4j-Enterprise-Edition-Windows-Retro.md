@@ -39,7 +39,7 @@ C:\Users\<youruser>\Documents\neo4j>dir scripts
 Directory of C:\Users\<youruser>\Documents\neo4j\scripts
 ... 3.825 download.ps1
 ...   216 environment.bat
-... 1.840 settings.ps1
+... 1.825 settings.ps1
 ...   599 start.ps1
 ... 3.401 unpack.ps1
 ...   190 version.ps1
