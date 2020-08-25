@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **4.1.1**
 
-**Last Update**: 2020/08/12 - Review scripts by Chris Skardon, APOC release
+**Last Update**: 2020/08/24 - GDS update
 
 **Important**: All of the below is executed in a commandline window (cmd)  !
 
@@ -40,7 +40,7 @@ Do verify the sizes match up ...
 C:\Users\<youruser>\Documents\neo4j>dir scripts
 ...       3.820 download.ps1
 ...         212 environment.bat
-...       2.145 settings.ps1
+...       2.130 settings.ps1
 ...         599 start.ps1
 ...       3.395 unpack.ps1
 ...         215 version.ps1
@@ -64,7 +64,7 @@ Neo4j Enterprise Server | [install/neo4j-enterprise-4.1.1-windows.zip](https://n
 APOC library | [install/apoc-4.1.0.2-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.2/apoc-4.1.0.2-all.jar)
 APOC NLP dependencies | [install/apoc-nlp-dependencies-4.1.0.2.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.2/apoc-nlp-dependencies-4.1.0.2.jar)
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.1.0.2.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.2/apoc-mongodb-dependencies-4.1.0.2.jar)
-GDS library | [install/neo4j-graph-data-science-1.3.1-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.3.1-standalone.zip)
+GDS library | [install/neo4j-graph-data-science-1.3.2-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.3.2-standalone.zip)
 
 The instructions below will use a simple script (using powershell commands) to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -78,12 +78,24 @@ JRE to:  C:\Users\Tom Geudens\Documents\neo4j\install\zulu11.41.23-ca-jre11.0.8-
 APOC to:  C:\Users\Tom Geudens\Documents\neo4j\install\apoc-4.1.0.2-all.jar  ... Done!
 APOC NLP Dependencies to:  C:\Users\Tom Geudens\Documents\neo4j\install\apoc-nlp-dependencies-4.1.0.2.jar  ... Done!
 APOC MongoDB Dependencies to:  C:\Users\Tom Geudens\Documents\neo4j\install\apoc-mongodb-dependencies-4.1.0.2.jar  ... Done!
-GDS to:  C:\Users\Tom Geudens\Documents\neo4j\install\neo4j-graph-data-science-1.3.1-standalone.zip  ... Done!
+GDS to:  C:\Users\Tom Geudens\Documents\neo4j\install\neo4j-graph-data-science-1.3.2-standalone.zip  ... Done!
 
 Downloading Complete
 ```
 
-Again, yes that means that you need to be able to execute powershell scripts/commands. That’s a prerequisite anyway, no way around it.
+Again, yes that means that you need to be able to execute powershell scripts/commands. That is a prerequisite anyway, no way around it. 
+
+Do check that the sizes match with yours !
+```
+C:\Users\<youruser>\Documents\neo4j>dir install
+...  18.509.757 apoc-4.1.0.2-all.jar
+...   1.483.695 apoc-mongodb-dependencies-4.1.0.2.jar
+...  10.848.418 apoc-nlp-dependencies-4.1.0.2.jar
+... 149.820.321 neo4j-enterprise-4.1.1-windows.zip
+...   6.703.881 neo4j-graph-data-science-1.3.2-standalone.zip
+...  39.823.550 zulu11.41.23-ca-jre11.0.8-win_x64.zip
+```
+
 Next up ... unpacking the softwares ...
 
 ## Three - Unpacking the softwares
@@ -114,7 +126,7 @@ C:\Users\<youruser>\Documents\neo4j>dir neo4j-enterprise-4.1.1\plugins
 ...  18.509.757 apoc-4.1.0.2-all.jar
 ...   1.483.695 apoc-mongodb-dependencies-4.1.0.2.jar
 ...  10.848.418 apoc-nlp-dependencies-4.1.0.2.jar
-...   7.348.439 neo4j-graph-data-science-1.3.1-standalone.jar
+...   7.348.466 neo4j-graph-data-science-1.3.2-standalone.jar
 ...       2.266 README.txt
 ```
 With that done, it’s time for some basic customization ...
@@ -158,12 +170,12 @@ C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scr
 Starting Neo4j!
 Setting the versions ... Done!
 APOC couln't set a URLStreamHandlerFactory since some other tool already did this (e.g. tomcat). This means you cannot use s3:// or hdfs:// style URLs in APOC. This is caused by a limitation of the JVM which we cannot fix.
-2020-08-17 04:05:08.590+0000 INFO  Starting...
-2020-08-17 04:05:10.980+0000 INFO  ======== Neo4j 4.1.1 ========
-2020-08-17 04:05:13.983+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2020-08-17 04:05:18.588+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2020-08-17 04:05:19.105+0000 INFO  Remote interface available at http://localhost:7474/
-2020-08-17 04:05:19.105+0000 INFO  Started.
+2020-08-25 08:51:49.520+0000 INFO  Starting...
+2020-08-25 08:51:52.012+0000 INFO  ======== Neo4j 4.1.1 ========
+2020-08-25 08:52:01.666+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2020-08-25 08:52:01.919+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2020-08-25 08:52:02.449+0000 INFO  Remote interface available at http://localhost:7474/
+2020-08-25 08:52:02.449+0000 INFO  Started.
 ```
 
 Yes, that's quite an ugly message from APOC there. It's a known 4.1.x issue and it's being worked on. You can ignore it for the time being, all relevant functionality does work.
@@ -176,8 +188,8 @@ C:\Users\<youruser>\Documents\neo4j>set JAVA_HOME=%CD%\zulu11.41.23-ca-jre11.0.8
 C:\Users\<youruser>\Documents\neo4j>set PATH=%JAVA_HOME%\bin;%PATH%
 C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-4.1.1\bin\neo4j.bat console
 APOC couln't set a URLStreamHandlerFactory since some other tool already did this (e.g. tomcat). This means you cannot use s3:// or hdfs:// style URLs in APOC. This is caused by a limitation of the JVM which we cannot fix.
-2020-08-17 04:05:08.590+0000 INFO  Starting...
-2020-08-17 04:05:10.980+0000 INFO  ======== Neo4j 4.1.1 ========
+2020-08-25 08:51:49.520+0000 INFO  Starting...
+2020-08-25 08:51:52.012+0000 INFO  ======== Neo4j 4.1.1 ========
 ...
 ```
 
@@ -186,8 +198,8 @@ APOC couln't set a URLStreamHandlerFactory since some other tool already did thi
 C:\Users\<youruser>\Documents\neo4j>scripts\environment.bat
 C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-4.1.1\bin\neo4j.bat console
 APOC couln't set a URLStreamHandlerFactory since some other tool already did this (e.g. tomcat). This means you cannot use s3:// or hdfs:// style URLs in APOC. This is caused by a limitation of the JVM which we cannot fix.
-2020-08-17 04:05:08.590+0000 INFO  Starting...
-2020-08-17 04:05:10.980+0000 INFO  ======== Neo4j 4.1.1 ========
+2020-08-25 08:51:49.520+0000 INFO  Starting...
+2020-08-25 08:51:52.012+0000 INFO  ======== Neo4j 4.1.1 ========
 ...
 ```
 
