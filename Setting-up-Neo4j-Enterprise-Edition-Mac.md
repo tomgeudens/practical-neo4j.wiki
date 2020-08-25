@@ -10,11 +10,11 @@
 
 This document will assume everything (software, installation, database) is going to happen in a single **neo4j** folder (which is created below). This folder must reside in a location that is writable for the user with which you are logged on. No elevated rights will be needed (and try to avoid using root). The **/Users/<your user>** folder is perfect.
 ```
-<user>@<machine>:~$
-<user>@<machine>:~$ mkdir neo4j
-<user>@<machine>:~$ mkdir neo4j/scripts
-<user>@<machine>:~$ cd neo4j
-<user>@<machine>:~/neo4j$
+<machine>:~ <user>$
+<machine>:~ <user>$ mkdir neo4j
+<machine>:~ <user>$ mkdir neo4j/scripts
+<machine>:~ <user>$ cd neo4j
+<machine>:neo4j <user>$
 ```
 
 Everything that follows will assume that you are positioned in the neo4j folder !
@@ -27,15 +27,15 @@ Now, five scripts need to be put in the scripts folder. You can download these f
 * [environment.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/environment.sh)
 
 ```
-<user>@<machine>:~/neo4j$ curl -o "scripts/version.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/version.sh
-<user>@<machine>:~/neo4j$ curl -o "scripts/download.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/download.sh
-<user>@<machine>:~/neo4j$ curl -o "scripts/unpack.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/unpack.sh
-<user>@<machine>:~/neo4j$ curl -o "scripts/settings.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/settings.sh
-<user>@<machine>:~/neo4j$ curl -o "scripts/environment.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/environment.sh
+<machine>:neo4j <user>$ curl -o "scripts/version.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/version.sh
+<machine>:neo4j <user>$ curl -o "scripts/download.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/download.sh
+<machine>:neo4j <user>$ curl -o "scripts/unpack.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/unpack.sh
+<machine>:neo4j <user>$ curl -o "scripts/settings.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/settings.sh
+<machine>:neo4j <user>$ curl -o "scripts/environment.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/environment.sh
 ```
 Do verify the sizes match up ...
 ```
-<user>@<machine>:~/neo4j$ ls -l scripts/
+<machine>:neo4j <user>$ ls -l scripts/
 ... 1115 ... download.sh
 ...  131 ... environment.sh
 ... 1223 ... settings.sh
@@ -58,8 +58,8 @@ GDS library | [install/neo4j-graph-data-science-1.3.2-standalone.zip](https://s3
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
 ```
-<user>@<machine>:~/neo4j$ sh -x scripts/download.sh
-<user>@<machine>:~/neo4j$ ls -l install/
+<machine>:neo4j <user>$ sh -x scripts/download.sh
+<machine>:neo4j <user>$ ls -l install/
 ...  18509757 ... apoc-4.1.0.2-all.jar
 ...   1483695 ... apoc-mongodb-dependencies-4.1.0.2.jar
 ...  10848418 ... apoc-nlp-dependencies-4.1.0.2.jar
@@ -75,7 +75,7 @@ Do check that the sizes match with yours !
 In this step both the java and and the neo4j softwares are unpacked and the apoc jar file is put in the correct location. As in the previous step a small script (that you downloaded earlier) will be used to do that.
 
 ```
-<user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
+<machine>:neo4j <user>$ sh -x scripts/unpack.sh
 + unzip -q install/zulu11.41.23-ca-jre11.0.8-macosx_x64.zip
 + tar -xzf install/neo4j-enterprise-4.1.1-unix.tar.gz
 + unzip -q install/neo4j-graph-data-science-1.3.2-standalone.zip -d install
@@ -84,13 +84,13 @@ In this step both the java and and the neo4j softwares are unpacked and the apoc
 + mv install/apoc-nlp-dependencies-4.1.0.2.jar neo4j-enterprise-4.1.1/plugins
 + mv install/neo4j-graph-data-science-1.3.2-standalone.jar neo4j-enterprise-4.1.1/plugins
 
-<user>@<machine>:~/neo4j$ ls -l
+<machine>:neo4j <user>$ ls -l
 ... install
 ... neo4j-enterprise-4.1.1
 ... scripts
 ... zulu11.41.23-ca-jre11.0.8-macosx_x64
 
-<user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-4.1.1/plugins/
+<machine>:neo4j <user>$ ls -l neo4j-enterprise-4.1.1/plugins/
 ... 18509757 ... apoc-4.1.0.2-all.jar
 ...  1483695 ... apoc-mongodb-dependencies-4.1.0.2.jar
 ... 10848418 ... apoc-nlp-dependencies-4.1.0.2.jar
@@ -104,11 +104,11 @@ With that done, it’s time for some basic customization ...
 Most of the default settings of Neo4j are fine for the purposes of a training or experimentation, but not all. The script below (that you downloaded earlier) fixes what needs fixing and also sets the initial password for the database to **trinity**. Alternatively you can also modify the **neo4j.conf** and **apoc.conf** files manually, the statement shows all the changes you need to make.
 
 ```
-<user>@<machine>:~/neo4j$ sh -x scripts/settings.sh
+<machine>:neo4j <user>$ sh -x scripts/settings.sh
 WARNING: Max 1024 open files allowed, minimum of 40000 recommended. See the Neo4j manual.
 Changed password for user 'neo4j'.
 
-<user>@<machine>:~/neo4j$ cat neo4j-enterprise-4.1.1/conf/neo4j.conf | tail -n 8
+<machine>:neo4j <user>$ cat neo4j-enterprise-4.1.1/conf/neo4j.conf | tail -n 8
 metrics.enabled=false
 dbms.security.procedures.unrestricted=apoc.*,gds.*
 dbms.default_listen_address=0.0.0.0
@@ -118,7 +118,7 @@ dbms.memory.heap.max_size=2048m
 dbms.memory.pagecache.size=1g
 dbms.tx_log.rotation.retention_policy=1G size
 
-<user>@<machine>:~/neo4j$ cat neo4j-enterprise-4.1.1/conf/apoc.conf 
+<machine>:neo4j <user>$ cat neo4j-enterprise-4.1.1/conf/apoc.conf 
 apoc.export.file.enabled=true
 apoc.import.file.enabled=true
 ```
@@ -131,10 +131,10 @@ Ready to start now ...
 We are going to be running the database in console mode. That means that the command we are going to issue will continue running in the foreground (so do not close the shell unless you want to bring down the database). An important thing here is that you need to have the correct (11 for Neo4j 4.x.x) Java environment. And the final script you downloaded earlier does just that ...
 
 ```
-<user>@<machine>:~/neo4j$ . ./scripts/environment.sh
-<user>@<machine>:~/neo4j$ echo $JAVA_HOME
+<machine>:neo4j <user>$ . ./scripts/environment.sh
+<machine>:neo4j <user>$ echo $JAVA_HOME
 <yourlocation>/neo4j/zulu11.41.23-ca-jre11.0.8-macosx_x64
-<user>@<machine>:~/neo4j$ neo4j-enterprise-4.1.1/bin/neo4j console
+<machine>:neo4j <user>$ neo4j-enterprise-4.1.1/bin/neo4j console
 Starting Neo4j.
 WARNING: Max 1024 open files allowed, minimum of 40000 recommended. See the Neo4j manual.
 APOC couln't set a URLStreamHandlerFactory since some other tool already did this (e.g. tomcat). This means you cannot use s3:// or hdfs:// style URLs in APOC. This is caused by a limitation of the JVM which we cannot fix. 
