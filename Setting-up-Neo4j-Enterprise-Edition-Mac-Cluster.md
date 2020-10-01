@@ -7,6 +7,7 @@
 ## Zero - Prerequisite
 
 Install Neo4j Enterprise on your machine following this procedure. Do **not** start the instance at the end though!
+
 [Setup Neo4j Enterprise on Mac (4.1)](https://github.com/tomgeudens/practical-neo4j/wiki/Setting-up-Neo4j-Enterprise-Edition-Mac)
 
 ## One - Location Location Location
