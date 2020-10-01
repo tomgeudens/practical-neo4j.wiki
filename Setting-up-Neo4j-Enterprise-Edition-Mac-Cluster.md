@@ -14,11 +14,19 @@ Install Neo4j Enterprise on your machine following this procedure. Do **not** st
 
 Everything that follows will assume that you are positioned in the neo4j folder (where you should be if you did the above correctly).
 
-Now, two more scripts need to be put in the scripts folder. You can download these from here :
+Now, four more scripts need to be put in the scripts folder. You can download these from here :
 * [cluster_copy.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/cluster_copy.sh)
 * [cluster_settings.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/cluster_settings.sh)
+* [cluster_start.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/cluster_start.sh)
+* [cluster_stop.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/cluster_stop.sh)
+
 
 ```
 <machine>:neo4j <user>$ curl -o "scripts/cluster_copy.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/cluster_copy.sh
 <machine>:neo4j <user>$ curl -o "scripts/cluster_settings.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/cluster_settings.sh
-
+<machine>:neo4j <user>$ curl -o "scripts/cluster_start.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/cluster_start.sh
+<machine>:neo4j <user>$ curl -o "scripts/cluster_stop.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/cluster_stop.sh
+```
+Do verify the sizes match up ...
+```
+```
