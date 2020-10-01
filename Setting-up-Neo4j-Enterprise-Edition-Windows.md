@@ -238,8 +238,8 @@ On doing the review of the scripts, **Chris Skardon** also provided a script tha
 mkdir neo4j
 mkdir neo4j\scripts
 cd neo4j
-powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/DoAllUpToStart.ps1', 'scripts\DoAllUpToStart.ps1') }"
-powershell -ExecutionPolicy Bypass -File scripts\DoAllUpToStart.ps1 -password trinity
+powershell -command "& { (New-Object Net.WebClient).DownloadFile('https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/Setup-Windows-Single.ps1', 'scripts\Setup-Windows-Single.ps1') }"
+powershell -ExecutionPolicy Bypass -File scripts\Setup-Windows-Single.ps1 -password trinity
 ```
 
 **Running**
