@@ -4,4 +4,12 @@
 
 ## One - Location Location Location
 
-Everything that follows will assume that you are positioned in the neo4j folder !
+The installations mentioned above create a **neo4j** folder somewhere on your system and put the database and assorted (correct Java, plugins, ...) in there as well.
+
+If you have the database running in **console** mode (as those installations recommend), you should at this point open a **second** terminal window and in that one also position yourself in that folder. Everything that follows will go from that assumption!
+
+Verify you are in the right spot
+```
+<user>@<machine>:~/neo4j$ . ./scripts/environment.sh
+<user>@<machine>:~/neo4j$ ls -l $NEO4J_HOME/bin/tools/cypher-shell.jar
+```
