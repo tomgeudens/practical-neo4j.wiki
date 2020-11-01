@@ -35,7 +35,7 @@ Do verify the sizes match up ...
 ```
 <user>@<machine>:~/neo4j$ ls -l scripts/
 ... 1101 ... download.sh
-...  130 ... environment.sh
+...  188 ... environment.sh
 ... 1222 ... settings.sh
 ...  618 ... unpack.sh
 ...  140 ... version.sh

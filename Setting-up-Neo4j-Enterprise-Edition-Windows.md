@@ -39,13 +39,13 @@ Do verify the sizes match up ...
 ```
 C:\Users\<youruser>\Documents\neo4j>dir scripts
 ...       2.598 download.ps1
-...         212 environment.bat
+...         264 environment.bat
 ...       2.130 settings.ps1
 ...         599 start.ps1
 ...       3.395 unpack.ps1
 ...         215 version.ps1
 
-6 File(s) 9.149 bytes
+6 File(s) 9.201 bytes
 ```
 
 **Yes** it is possible to do things completely manual, however :
