@@ -14,6 +14,7 @@ Verify you are in the right spot
 <user>@<machine>:~/neo4j$ ls -l $NEO4J_HOME/bin/tools/cypher-shell.jar
 ```
 
+Everything that follows will **also** assume you executed the environment script and the **NEO4J_HOME** environment variable is set!
 
 ## Two - Connecting to an instance, connection to a database
 
@@ -49,3 +50,17 @@ Bye!
 <user>@<machine>:~/neo4j$
 ```
 
+## Three - Interactive querying
+
+Some things you can do without data in the database ...
+```
+<user>@<machine>:~/neo4j$ $NEO4J_HOME/bin/cypher-shell -u neo4j -p trinity
+Connected to Neo4j <version> at <connection url> as user neo4j.
+> RETURN apoc.version();
+> RETURN gds.version();
+> CALL apoc.help('load') YIELD name RETURN name;
+> :quit
+
+Bye!
+<user>@<machine>:~/neo4j$
+```
