@@ -13,3 +13,39 @@ Verify you are in the right spot
 <user>@<machine>:~/neo4j$ . ./scripts/environment.sh
 <user>@<machine>:~/neo4j$ ls -l $NEO4J_HOME/bin/tools/cypher-shell.jar
 ```
+
+
+## Two - Connecting to an instance, connection to a database
+
+As stated before, the Neo4j Cypher Shell is a standalone client tool and thus can be used to connect to **any** remote Neo4j instance that exposes it's **bolt** port. In this document however we are not going to bother with remote connections.
+
+A basic interactive connection to the default database on an instance
+```
+<user>@<machine>:~/neo4j$ $NEO4J_HOME/bin/cypher-shell -u neo4j -p trinity
+Connected to Neo4j <version> at <connection url> as user neo4j.
+> :quit
+
+Bye!
+<user>@<machine>:~/neo4j$
+```
+
+Note that there is a slight difference between connecting to a 3.x database and connecting to a 4.x database. The former did not have the concept of multiple database per instance and thus you get no indication of that. The latter does and with the above command you'd connect to the default database (most of the time neo4j) in the instance.
+
+A basic interactive connection to the system database on an instance (4.x) only
+```
+<user>@<machine>:~/neo4j$ $NEO4J_HOME/bin/cypher-shell -u neo4j -p trinity -d system
+Connected to Neo4j <version> at <connection url> as user neo4j.
+neo4j@system> SHOW DATABASES;
++------------------------------------------------------------------------------------------------+
+| name     | address          | role         | requestedStatus | currentStatus | error | default |
++------------------------------------------------------------------------------------------------+
+| "neo4j"  | "localhost:7687" | "standalone" | "online"        | "online"      | ""    | TRUE    |
+| "system" | "localhost:7687" | "standalone" | "online"        | "online"      | ""    | FALSE   |
++------------------------------------------------------------------------------------------------+
+
+neo4j@system> :quit
+
+Bye!
+<user>@<machine>:~/neo4j$
+```
+
