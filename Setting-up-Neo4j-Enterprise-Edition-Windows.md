@@ -177,8 +177,6 @@ Setting the versions ... Done!
 2020-11-20 16:31:19.016+0000 INFO  Started.
 ```
 
-Yes, that's quite an ugly message from APOC there. It's a known 4.1.x issue and it's being worked on. You can ignore it for the time being, all relevant functionality does work.
-
 **Enjoy!**
 
 **Alternative - 1**
