@@ -1,8 +1,8 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **4.1.3**
+**Version**: this document is current for version **4.1.4**
 
-**Last Update**: 2020/10/30 - GDS update and Neo4j Server update
+**Last Update**: 2020/11/23 - GDS update, Neo4j Server update, APOC update
 
 **Important** : All of the below is executed in the Terminal app !
 
