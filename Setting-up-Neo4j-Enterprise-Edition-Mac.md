@@ -40,7 +40,7 @@ Do verify the sizes match up ...
 ...  189 ... environment.sh
 ... 1223 ... settings.sh
 ...  616 ... unpack.sh
-...  140 ... version.sh
+...  142 ... version.sh
 ```
 
 ## Two - Downloading the softwares
@@ -48,24 +48,24 @@ In this step a subfolder **install** will be created and the following softwares
 
 What | Location
 ---- | --------
-Java JRE | [install/zulu11.41.23-ca-jre11.0.8-macosx_x64.zip](https://cdn.azul.com/zulu/bin/zulu11.41.23-ca-jre11.0.8-macosx_x64.zip)
-Neo4j Enterprise Server | [install/neo4j-enterprise-4.1.3-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.1.3-unix.tar.gz)
-APOC library | [install/apoc-4.1.0.2-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.2/apoc-4.1.0.2-all.jar)
-APOC NLP dependencies | [install/apoc-nlp-dependencies-4.1.0.2.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.2/apoc-nlp-dependencies-4.1.0.2.jar)
-APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.1.0.2.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.2/apoc-mongodb-dependencies-4.1.0.2.jar)
-GDS library | [install/neo4j-graph-data-science-1.3.4-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.3.4-standalone.zip)
+Java JRE | [install/zulu11.43.55-ca-jre11.0.9.1-macosx_x64.zip](https://cdn.azul.com/zulu/bin/zulu11.43.55-ca-jre11.0.9.1-macosx_x64.zip)
+Neo4j Enterprise Server | [install/neo4j-enterprise-4.1.4-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.1.4-unix.tar.gz)
+APOC library | [install/apoc-4.1.0.4-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.4/apoc-4.1.0.4-all.jar)
+APOC NLP dependencies | [install/apoc-nlp-dependencies-4.1.0.4.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.4/apoc-nlp-dependencies-4.1.0.4.jar)
+APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.1.0.4.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.4/apoc-mongodb-dependencies-4.1.0.4.jar)
+GDS library | [install/neo4j-graph-data-science-1.4.0-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.4.0-standalone.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
 ```
 <machine>:neo4j <user>$ sh -x scripts/download.sh
 <machine>:neo4j <user>$ ls -l install/
-...  18509757 ... apoc-4.1.0.2-all.jar
-...   1483695 ... apoc-mongodb-dependencies-4.1.0.2.jar
-...  10848418 ... apoc-nlp-dependencies-4.1.0.2.jar
-... 148352277 ... neo4j-enterprise-4.1.3-unix.tar.gz
-...   6707618 ... neo4j-graph-data-science-1.3.4-standalone.zip
-...  39365603 ... zulu11.41.23-ca-jre11.0.8-macosx_x64.zip
+...  18507705 ... apoc-4.1.0.4-all.jar
+...   1483695 ... apoc-mongodb-dependencies-4.1.0.4.jar
+...  10848418 ... apoc-nlp-dependencies-4.1.0.4.jar
+... 149400721 ... neo4j-enterprise-4.1.4-unix.tar.gz
+...   9136940 ... neo4j-graph-data-science-1.4.0-standalone.zip
+...  39716217 ... zulu11.43.55-ca-jre11.0.9.1-macosx_x64.zip
 ```
 
 Do check that the sizes match with yours !
@@ -76,25 +76,25 @@ In this step both the java and and the neo4j softwares are unpacked and the apoc
 
 ```
 <machine>:neo4j <user>$ sh -x scripts/unpack.sh
-+ unzip -q install/zulu11.41.23-ca-jre11.0.8-macosx_x64.zip
-+ tar -xzf install/neo4j-enterprise-4.1.3-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-1.3.4-standalone.zip -d install
-+ mv install/apoc-4.1.0.2-all.jar neo4j-enterprise-4.1.3/plugins
-+ mv install/apoc-mongodb-dependencies-4.1.0.2.jar neo4j-enterprise-4.1.3/plugins
-+ mv install/apoc-nlp-dependencies-4.1.0.2.jar neo4j-enterprise-4.1.3/plugins
-+ mv install/neo4j-graph-data-science-1.3.4-standalone.jar neo4j-enterprise-4.1.3/plugins
++ unzip -q install/zulu11.43.55-ca-jre11.0.9.1-macosx_x64.zip
++ tar -xzf install/neo4j-enterprise-4.1.4-unix.tar.gz
++ unzip -q install/neo4j-graph-data-science-1.4.0-standalone.zip -d install
++ mv install/apoc-4.1.0.4-all.jar neo4j-enterprise-4.1.4/plugins
++ mv install/apoc-mongodb-dependencies-4.1.0.4.jar neo4j-enterprise-4.1.4/plugins
++ mv install/apoc-nlp-dependencies-4.1.0.4.jar neo4j-enterprise-4.1.4/plugins
++ mv install/neo4j-graph-data-science-1.4.0-standalone.jar neo4j-enterprise-4.1.4/plugins
 
 <machine>:neo4j <user>$ ls -l
 ... install
-... neo4j-enterprise-4.1.3
+... neo4j-enterprise-4.1.4
 ... scripts
-... zulu11.41.23-ca-jre11.0.8-macosx_x64
+... zulu11.43.55-ca-jre11.0.9.1-macosx_x64
 
-<machine>:neo4j <user>$ ls -l neo4j-enterprise-4.1.3/plugins/
-... 18509757 ... apoc-4.1.0.2-all.jar
-...  1483695 ... apoc-mongodb-dependencies-4.1.0.2.jar
-... 10848418 ... apoc-nlp-dependencies-4.1.0.2.jar
-...  7352127 ... neo4j-graph-data-science-1.3.4-standalone.jar
+<machine>:neo4j <user>$ ls -l neo4j-enterprise-4.1.4/plugins/
+... 18507705 ... apoc-4.1.0.4-all.jar
+...  1483695 ... apoc-mongodb-dependencies-4.1.0.4.jar
+... 10848418 ... apoc-nlp-dependencies-4.1.0.4.jar
+...  9985742 ... neo4j-graph-data-science-1.4.0-standalone.jar
 ...     2217 ... README.txt
 ```
 
@@ -108,7 +108,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 WARNING: Max 1024 open files allowed, minimum of 40000 recommended. See the Neo4j manual.
 Changed password for user 'neo4j'.
 
-<machine>:neo4j <user>$ cat neo4j-enterprise-4.1.3/conf/neo4j.conf | tail -n 8
+<machine>:neo4j <user>$ cat neo4j-enterprise-4.1.4/conf/neo4j.conf | tail -n 8
 metrics.enabled=false
 dbms.security.procedures.unrestricted=apoc.*,gds.*
 dbms.default_listen_address=0.0.0.0
@@ -118,7 +118,7 @@ dbms.memory.heap.max_size=2048m
 dbms.memory.pagecache.size=1g
 dbms.tx_log.rotation.retention_policy=1G size
 
-<machine>:neo4j <user>$ cat neo4j-enterprise-4.1.3/conf/apoc.conf 
+<machine>:neo4j <user>$ cat neo4j-enterprise-4.1.4/conf/apoc.conf 
 apoc.export.file.enabled=true
 apoc.import.file.enabled=true
 ```
@@ -133,19 +133,16 @@ We are going to be running the database in console mode. That means that the com
 ```
 <machine>:neo4j <user>$ . ./scripts/environment.sh
 <machine>:neo4j <user>$ echo $JAVA_HOME
-<yourlocation>/neo4j/zulu11.41.23-ca-jre11.0.8-macosx_x64
-<machine>:neo4j <user>$ neo4j-enterprise-4.1.3/bin/neo4j console
+<yourlocation>/neo4j/zulu11.43.55-ca-jre11.0.9.1-macosx_x64
+<machine>:neo4j <user>$ neo4j-enterprise-4.1.4/bin/neo4j console
 Starting Neo4j.
-APOC couln't set a URLStreamHandlerFactory since some other tool already did this (e.g. tomcat). This means you cannot use s3:// or hdfs:// style URLs in APOC. This is caused by a limitation of the JVM which we cannot fix.
-2020-10-30 08:06:49.553+0000 INFO  Starting...
-2020-10-30 08:06:53.683+0000 INFO  ======== Neo4j 4.1.3 ========
-2020-10-30 08:07:16.097+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2020-10-30 08:07:16.419+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2020-10-30 08:07:18.015+0000 INFO  Remote interface available at http://localhost:7474/
-2020-10-30 08:07:18.016+0000 INFO  Started.
+2020-11-23 10:28:40.538+0000 INFO  Starting...
+2020-11-23 10:28:45.102+0000 INFO  ======== Neo4j 4.1.4 ========
+2020-11-23 10:29:09.109+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2020-11-23 10:29:09.464+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2020-11-23 10:29:11.169+0000 INFO  Remote interface available at http://localhost:7474/
+2020-11-23 10:29:11.171+0000 INFO  Started.
 ```
-
-Yes, that's quite an ugly message from APOC there. It's a known 4.1.x issue and it's being worked on. You can ignore it for the time being, all relevant functionality does work.
 
 **Enjoy!**
 
@@ -183,5 +180,5 @@ Whereas **Setup** and **Installation** are only executed once, this one is repea
 
 ```
 . ./scripts/environment.sh
-neo4j-enterprise-4.1.3/bin/neo4j console
+neo4j-enterprise-4.1.4/bin/neo4j console
 ```
