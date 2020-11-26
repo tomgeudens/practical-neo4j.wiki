@@ -13,5 +13,69 @@
 
 ```
 
-This is text
+## Nodes
 
+Step **one**
+
+```
+MATCH (p:Person {name: "Tom Hanks"})-[]->()
+RETURN p.name, count(*);
+```
+
+```
+CREATE ();
+```
+
+```
+MATCH (n) WHERE labels(n) = [] RETURN n;
+```
+
+Step **two**
+
+```
+MATCH (p:Person {name: "Tom Hanks"})-[]->(x)
+RETURN p.name, x.title;
+```
+
+```
+CREATE (x)
+DELETE x;
+```
+
+Step **three**
+
+```
+MATCH (p:Person {name: "Tom Hanks"})-[]->(:Movie)
+RETURN p.name, count(*);
+```
+
+```
+CREATE (:AtLeastICanFindIt);
+```
+
+Step **four**
+
+```
+MATCH (p:Person {name: "Tom Hanks"})-[]->(f:Movie)
+RETURN p.name, f.title;
+```
+
+```
+CREATE (f:AtLeastICanFindIt)
+RETURN labels(f);
+```
+
+Step **five**
+
+```
+CREATE (f:Movie:Person)
+RETURN labels(f);
+```
+
+```
+MATCH (f:Movie:Person) DELETE f;
+```
+
+## Relationships
+
+## Properties
