@@ -159,3 +159,29 @@ MATCH (m:Movie) WHERE m.title = "Something's Gotta Give" RETURN m;
 
 ### Relationships
 
+**ACTED_IN**
+Just did it once here, ignore the auto unless you're in the Neo4j Browser ...
+```
+:auto
+USING PERIODIC COMMIT
+LOAD CSV WITH HEADERS FROM 'file:///movies/actors.csv' AS row
+MATCH  (p:Person {name: row.person })
+MATCH  (m:Movie  {title: row.movie})
+MERGE (p)-[actedIn:ACTED_IN]->(m)
+ON CREATE SET actedIn.roles = split(row.roles,';');
+```
+
+**DIRECTED**
+```
+:auto
+USING PERIODIC COMMIT
+LOAD CSV WITH HEADERS FROM 'file:///movies/directors.csv' AS row
+MATCH  (p:Person {name: row.person })
+MATCH  (m:Movie  {title: row.movie})
+MERGE (p)-[:DIRECTED]->(m)
+```
+
+And verify
+```
+MATCH (p:Person {name: "Tom Hanks"})-[a:ACTED_IN]->(m:Movie) RETURN p,a,m;
+```
