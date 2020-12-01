@@ -180,7 +180,7 @@ Settings Complete
 
 It is important to note that if the changing of the password did not work, it's unlikely that the database start in the next step will.
 
-## Five - Starting
+## Six - Starting
 
 We are going to be running the database in **console** mode. That means that the command we are going to issue will continue running in the foreground (so do **not** close that terminal window unless you want to bring down the database).
 
