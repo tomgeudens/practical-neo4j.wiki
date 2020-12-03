@@ -1,8 +1,8 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **4.1.4**
+**Version**: this document is current for version **4.2.1**
 
-**Last Update**: 2020/10/21 - GDS update and Neo4j Server update
+**Last Update**: 2020/12/03 - Neo4j Server update, APOC update
 
 ## One - Location Location Location
 
@@ -47,10 +47,10 @@ In this step a subfolder **install** will be created and the following softwares
 What | Location
 ---- | --------
 Java JRE | [install/zulu11.43.55-ca-jre11.0.9.1-linux_x64.tar.gz](https://cdn.azul.com/zulu/bin/zulu11.43.55-ca-jre11.0.9.1-linux_x64.tar.gz)
-Neo4j Enterprise Server | [install/neo4j-enterprise-4.1.4-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.1.4-unix.tar.gz)
-APOC library | [install/apoc-4.1.0.4-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.4/apoc-4.1.0.4-all.jar)
-APOC NLP dependencies | [install/apoc-nlp-dependencies-4.1.0.4.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.4/apoc-nlp-dependencies-4.1.0.4.jar)
-APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.1.0.4.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.4/apoc-mongodb-dependencies-4.1.0.4.jar)
+Neo4j Enterprise Server | [install/neo4j-enterprise-4.2.1-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.2.1-unix.tar.gz)
+APOC library | [install/apoc-4.2.0.0-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-4.2.0.0-all.jar)
+APOC NLP dependencies | [install/apoc-nlp-dependencies-4.2.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-nlp-dependencies-4.2.0.0.jar)
+APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.2.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-mongodb-dependencies-4.2.0.0.jar)
 GDS library | [install/neo4j-graph-data-science-1.4.0-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.4.0-standalone.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
@@ -58,10 +58,10 @@ The instructions below will use a simple script to accomplish this. Note that th
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/download.sh
 <user>@<machine>:~/neo4j$ ls -l install/
-...  18507705 ... apoc-4.1.0.4-all.jar
-...   1483695 ... apoc-mongodb-dependencies-4.1.0.4.jar
-...  10848418 ... apoc-nlp-dependencies-4.1.0.4.jar
-... 149400721 ... neo4j-enterprise-4.1.4-unix.tar.gz
+...  18503746 ... apoc-4.2.0.0-all.jar
+...   1483694 ... apoc-mongodb-dependencies-4.2.0.0.jar
+...  10848417 ... apoc-nlp-dependencies-4.2.0.0.jar
+... 153923805 ... neo4j-enterprise-4.2.1-unix.tar.gz
 ...   9136940 ... neo4j-graph-data-science-1.4.0-standalone.zip
 ...  43488847 ... zulu11.43.55-ca-jre11.0.9.1-linux_x64.tar.gz
 ```
@@ -75,23 +75,23 @@ In this step both the java and and the neo4j softwares are unpacked and the apoc
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
 + tar -xzf install/zulu11.43.55-ca-jre11.0.9.1-linux_x64.tar.gz
-+ tar -xzf install/neo4j-enterprise-4.1.4-unix.tar.gz
++ tar -xzf install/neo4j-enterprise-4.2.1-unix.tar.gz
 + unzip -q install/neo4j-graph-data-science-1.4.0-standalone.zip -d install
-+ mv install/apoc-4.1.0.4-all.jar neo4j-enterprise-4.1.4/plugins
-+ mv install/apoc-mongodb-dependencies-4.1.0.4.jar neo4j-enterprise-4.1.4/plugins
-+ mv install/apoc-nlp-dependencies-4.1.0.4.jar neo4j-enterprise-4.1.4/plugins
-+ mv install/neo4j-graph-data-science-1.4.0-standalone.jar neo4j-enterprise-4.1.4/plugins
++ mv install/apoc-4.2.0.0-all.jar neo4j-enterprise-4.2.1/plugins
++ mv install/apoc-mongodb-dependencies-4.2.0.0.jar neo4j-enterprise-4.2.1/plugins
++ mv install/apoc-nlp-dependencies-4.2.0.0.jar neo4j-enterprise-4.2.1/plugins
++ mv install/neo4j-graph-data-science-1.4.0-standalone.jar neo4j-enterprise-4.2.1/plugins
 
 <user>@<machine>:~/neo4j$ ls -l
 ... install
-... neo4j-enterprise-4.1.4
+... neo4j-enterprise-4.2.1
 ... scripts
 ... zulu11.43.55-ca-jre11.0.9.1-linux_x64
 
-<user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-4.1.4/plugins/
-... 18507705 ... apoc-4.1.0.4-all.jar
-...  1483695 ... apoc-mongodb-dependencies-4.1.0.4.jar
-... 10848418 ... apoc-nlp-dependencies-4.1.0.4.jar
+<user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-4.2.1/plugins/
+... 18503746 ... apoc-4.2.0.0-all.jar
+...  1483694 ... apoc-mongodb-dependencies-4.2.0.0.jar
+... 10848417 ... apoc-nlp-dependencies-4.2.0.0.jar
 ...  9985742 ... neo4j-graph-data-science-1.4.0-standalone.jar
 ...     2217 ... README.txt
 ```
@@ -106,7 +106,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 WARNING: Max 1024 open files allowed, minimum of 40000 recommended. See the Neo4j manual.
 Changed password for user 'neo4j'.
 
-<user>@<machine>:~/neo4j$ cat neo4j-enterprise-4.1.4/conf/neo4j.conf | tail -n 8
+<user>@<machine>:~/neo4j$ cat neo4j-enterprise-4.2.1/conf/neo4j.conf | tail -n 8
 metrics.enabled=false
 dbms.security.procedures.unrestricted=apoc.*,gds.*
 dbms.default_listen_address=0.0.0.0
@@ -116,7 +116,7 @@ dbms.memory.heap.max_size=2048m
 dbms.memory.pagecache.size=1g
 dbms.tx_log.rotation.retention_policy=1G size
 
-<user>@<machine>:~/neo4j$ cat neo4j-enterprise-4.1.4/conf/apoc.conf 
+<user>@<machine>:~/neo4j$ cat neo4j-enterprise-4.2.1/conf/apoc.conf 
 apoc.export.file.enabled=true
 apoc.import.file.enabled=true
 ```
@@ -132,15 +132,15 @@ We are going to be running the database in console mode. That means that the com
 <user>@<machine>:~/neo4j$ . ./scripts/environment.sh
 <user>@<machine>:~/neo4j$ echo $JAVA_HOME
 <yourlocation>/neo4j/zulu11.43.55-ca-jre11.0.9.1-linux_x64
-<user>@<machine>:~/neo4j$ neo4j-enterprise-4.1.4/bin/neo4j console
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.1/bin/neo4j console
 Starting Neo4j.
 WARNING: Max 1024 open files allowed, minimum of 40000 recommended. See the Neo4j manual.
-2020-11-21 14:43:52.819+0000 INFO  Starting...
-2020-11-21 14:43:57.482+0000 INFO  ======== Neo4j 4.1.4 ========
-2020-11-21 14:44:18.758+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2020-11-21 14:44:19.205+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2020-11-21 14:44:20.856+0000 INFO  Remote interface available at http://localhost:7474/
-2020-11-21 14:44:20.857+0000 INFO  Started.
+2020-12-03 19:53:08.577+0000 INFO  Starting...
+2020-12-03 19:53:13.095+0000 INFO  ======== Neo4j 4.2.1 ========
+2020-12-03 19:53:34.323+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2020-12-03 19:53:34.798+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2020-12-03 19:53:36.653+0000 INFO  Remote interface available at http://localhost:7474/
+2020-12-03 19:53:36.654+0000 INFO  Started.
 ```
 
 **Enjoy!**
@@ -179,5 +179,5 @@ Whereas **Setup** and **Installation** are only executed once, this one is repea
 
 ```
 . ./scripts/environment.sh
-neo4j-enterprise-4.1.4/bin/neo4j console
+neo4j-enterprise-4.2.1/bin/neo4j console
 ```
