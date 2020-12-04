@@ -1,8 +1,8 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **4.1.4**
+**Version**: this document is current for version **4.2.1**
 
-**Last Update**: 2020/11/20 - GDS update, Neo4j Server update, APOC update
+**Last Update**: 2020/12/03 - Neo4j Server update, APOC update
 
 **Important**: All of the below is executed in a commandline window (cmd)  !
 
@@ -60,10 +60,10 @@ In this step a subfolder **install** will be created and the following softwares
 What | Location
 ---- | --------
 Java JRE | [install/zulu11.43.55-ca-jre11.0.9.1-win_x64.zip](https://cdn.azul.com/zulu/bin/zulu11.43.55-ca-jre11.0.9.1-win_x64.zip)
-Neo4j Enterprise Server | [install/neo4j-enterprise-4.1.4-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.1.4-windows.zip)
-APOC library | [install/apoc-4.1.0.4-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.4/apoc-4.1.0.4-all.jar)
-APOC NLP dependencies | [install/apoc-nlp-dependencies-4.1.0.4.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.4/apoc-nlp-dependencies-4.1.0.4.jar)
-APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.1.0.4.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.1.0.4/apoc-mongodb-dependencies-4.1.0.4.jar)
+Neo4j Enterprise Server | [install/neo4j-enterprise-4.2.1-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.2.1-windows.zip)
+APOC library | [install/apoc-4.2.0.0-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-4.2.0.0-all.jar)
+APOC NLP dependencies | [install/apoc-nlp-dependencies-4.2.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-nlp-dependencies-4.2.0.0.jar)
+APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.2.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-mongodb-dependencies-4.2.0.0.jar)
 GDS library | [install/neo4j-graph-data-science-1.4.0-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.4.0-standalone.zip)
 
 The instructions below will use a simple script (using powershell commands) to accomplish this. Note that this is one of the scripts you downloaded earlier.
@@ -73,11 +73,11 @@ C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scr
 Downloading - there is no progress indicator! Please be patient!
 Creating 'install' folder ... Done!
 Setting the versions ... Done!
-Neo4j to: C:\Users\<youruser>\Documents\neo4j\install\neo4j-enterprise-4.1.4-windows.zip  ... Done!
+Neo4j to: C:\Users\<youruser>\Documents\neo4j\install\neo4j-enterprise-4.2.1-windows.zip  ... Done!
 JRE to: C:\Users\<youruser>\Documents\neo4j\install\zulu11.43.55-ca-jre11.0.9.1-win_x64.zip  ... Done!
-APOC to: C:\Users\<youruser>\Documents\neo4j\install\apoc-4.1.0.4-all.jar  ... Done!
-APOC NLP Dependencies to: C:\Users\<youruser>\Documents\neo4j\install\apoc-nlp-dependencies-4.1.0.4.jar  ... Done!
-APOC MongoDB Dependencies to: C:\Users\<youruser>\Documents\neo4j\install\apoc-mongodb-dependencies-4.1.0.4.jar  ... Done!
+APOC to: C:\Users\<youruser>\Documents\neo4j\install\apoc-4.2.0.0-all.jar  ... Done!
+APOC NLP Dependencies to: C:\Users\<youruser>\Documents\neo4j\install\apoc-nlp-dependencies-4.2.0.0.jar  ... Done!
+APOC MongoDB Dependencies to: C:\Users\<youruser>\Documents\neo4j\install\apoc-mongodb-dependencies-4.2.0.0.jar  ... Done!
 GDS to: C:\Users\<youruser>\Documents\neo4j\install\neo4j-graph-data-science-1.4.0-standalone.zip  ... Done!
 
 Downloading Complete
@@ -88,10 +88,10 @@ Again, yes that means that you need to be able to execute powershell scripts/com
 Do check that the sizes match with yours !
 ```
 C:\Users\<youruser>\Documents\neo4j>dir install
-...  18.507.705 apoc-4.1.0.4-all.jar
-...   1.483.695 apoc-mongodb-dependencies-4.1.0.4.jar
-...  10.848.418 apoc-nlp-dependencies-4.1.0.4.jar
-... 149.917.706 neo4j-enterprise-4.1.4-windows.zip
+...  18.503.746 apoc-4.2.0.0-all.jar
+...   1.483.694 apoc-mongodb-dependencies-4.2.0.0.jar
+...  10.848.417 apoc-nlp-dependencies-4.2.0.0.jar
+... 154.307.344 neo4j-enterprise-4.2.1-windows.zip
 ...   9.136.940 neo4j-graph-data-science-1.4.0-standalone.zip
 ...  40.186.810 zulu11.43.55-ca-jre11.0.9.1-win_x64.zip
 ```
@@ -118,14 +118,14 @@ Unpacking Complete
 
 C:\Users\<youruser>\Documents\neo4j>dir
 ...  <DIR>  install
-...  <DIR>  neo4j-enterprise-4.1.4
+...  <DIR>  neo4j-enterprise-4.2.1
 ...  <DIR>  scripts
 ...  <DIR>  zulu11.43.55-ca-jre11.0.9.1-win_x64
 
-C:\Users\<youruser>\Documents\neo4j>dir neo4j-enterprise-4.1.4\plugins
-...  18.507.705 apoc-4.1.0.4-all.jar
-...   1.483.695 apoc-mongodb-dependencies-4.1.0.4.jar
-...  10.848.418 apoc-nlp-dependencies-4.1.0.4.jar
+C:\Users\<youruser>\Documents\neo4j>dir neo4j-enterprise-4.2.1\plugins
+...  18.507.705 apoc-4.2.0.0-all.jar
+...   1.483.695 apoc-mongodb-dependencies-4.2.0.0.jar
+...  10.848.418 apoc-nlp-dependencies-4.2.0.0.jar
 ...   9.985.742 neo4j-graph-data-science-1.4.0-standalone.jar
 ...       2.266 README.txt
 ```
@@ -139,7 +139,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\settings.ps1 trinity
 Changing Settings...
 Setting the versions ... Done!
-Adding config to  C:\Users\<youruser>\Documents\neo4j\neo4j-enterprise-4.1.4\conf\neo4j.conf
+Adding config to  C:\Users\<youruser>\Documents\neo4j\neo4j-enterprise-4.2.1\conf\neo4j.conf
          * metrics.enabled=false
          * dbms.security.procedures.unrestricted=apoc.*,gds.*
          * dbms.logs.query.enabled=off
@@ -149,7 +149,7 @@ Adding config to  C:\Users\<youruser>\Documents\neo4j\neo4j-enterprise-4.1.4\con
          * dbms.memory.pagecache.size=1g
          * dbms.tx_log.rotation.retention_policy=1G size
 Done!
-Adding config to  C:\Users\<youruser>\Documents\neo4j\neo4j-enterprise-4.1.4\conf\apoc.conf
+Adding config to  C:\Users\<youruser>\Documents\neo4j\neo4j-enterprise-4.2.1\conf\apoc.conf
          * apoc.export.file.enabled=true
          * apoc.import.file.enabled=true
 Done!
@@ -169,12 +169,12 @@ We are going to be running the database in **console** mode. That means that the
 C:\Users\<youruser>\Documents\neo4j>powershell -ExecutionPolicy Bypass -File scripts\start.ps1
 Starting Neo4j!
 Setting the versions ... Done!
-2020-11-20 16:31:05.940+0000 INFO  Starting...
-2020-11-20 16:31:08.043+0000 INFO  ======== Neo4j 4.1.4 ========
-2020-11-20 16:31:18.191+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2020-11-20 16:31:18.472+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2020-11-20 16:31:19.012+0000 INFO  Remote interface available at http://localhost:7474/
-2020-11-20 16:31:19.016+0000 INFO  Started.
+2020-12-04 04:06:16.179+0000 INFO  Starting...
+2020-12-04 04:06:18.269+0000 INFO  ======== Neo4j 4.2.1 ========
+2020-12-04 04:06:27.269+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2020-12-04 04:06:27.423+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2020-12-04 04:06:27.956+0000 INFO  Remote interface available at http://localhost:7474/
+2020-12-04 04:06:27.956+0000 INFO  Started.
 ```
 
 **Enjoy!**
@@ -183,25 +183,25 @@ Setting the versions ... Done!
 ```
 C:\Users\<youruser>\Documents\neo4j>set JAVA_HOME=%CD%\zulu11.43.55-ca-jre11.0.9.1-win_x64
 C:\Users\<youruser>\Documents\neo4j>set PATH=%JAVA_HOME%\bin;%PATH%
-C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-4.1.4\bin\neo4j.bat console
-2020-11-20 16:32:09.381+0000 INFO  Starting...
-2020-11-20 16:32:11.454+0000 INFO  ======== Neo4j 4.1.4 ========
-2020-11-20 16:32:14.286+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2020-11-20 16:32:20.927+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2020-11-20 16:32:21.458+0000 INFO  Remote interface available at http://localhost:7474/
-2020-11-20 16:32:21.462+0000 INFO  Started.
+C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-4.2.1\bin\neo4j.bat console
+2020-12-04 04:07:12.967+0000 INFO  Starting...
+2020-12-04 04:07:15.071+0000 INFO  ======== Neo4j 4.2.1 ========
+2020-12-04 04:07:17.408+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2020-12-04 04:07:23.705+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2020-12-04 04:07:24.238+0000 INFO  Remote interface available at http://localhost:7474/
+2020-12-04 04:07:24.238+0000 INFO  Started.
 ```
 
 **Alternative - 2**
 ``` 
 C:\Users\<youruser>\Documents\neo4j>scripts\environment.bat
-C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-4.1.4\bin\neo4j.bat console
-2020-11-20 16:32:54.170+0000 INFO  Starting...
-2020-11-20 16:32:56.262+0000 INFO  ======== Neo4j 4.1.4 ========
-2020-11-20 16:32:59.092+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2020-11-20 16:33:05.813+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2020-11-20 16:33:06.380+0000 INFO  Remote interface available at http://localhost:7474/
-2020-11-20 16:33:06.384+0000 INFO  Started.
+C:\Users\<youruser>\Documents\neo4j>neo4j-enterprise-4.2.1\bin\neo4j.bat console
+2020-12-04 04:08:05.156+0000 INFO  Starting...
+2020-12-04 04:08:07.264+0000 INFO  ======== Neo4j 4.2.1 ========
+2020-12-04 04:08:09.596+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2020-12-04 04:08:15.895+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2020-12-04 04:08:16.432+0000 INFO  Remote interface available at http://localhost:7474/
+2020-12-04 04:08:16.432+0000 INFO  Started.
 ```
 
 ## Appendix - Just the commands
