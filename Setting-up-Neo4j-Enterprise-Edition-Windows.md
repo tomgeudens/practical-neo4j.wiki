@@ -123,9 +123,9 @@ C:\Users\<youruser>\Documents\neo4j>dir
 ...  <DIR>  zulu11.43.55-ca-jre11.0.9.1-win_x64
 
 C:\Users\<youruser>\Documents\neo4j>dir neo4j-enterprise-4.2.1\plugins
-...  18.507.705 apoc-4.2.0.0-all.jar
-...   1.483.695 apoc-mongodb-dependencies-4.2.0.0.jar
-...  10.848.418 apoc-nlp-dependencies-4.2.0.0.jar
+...  18.503.746 apoc-4.2.0.0-all.jar
+...   1.483.694 apoc-mongodb-dependencies-4.2.0.0.jar
+...  10.848.417 apoc-nlp-dependencies-4.2.0.0.jar
 ...   9.985.742 neo4j-graph-data-science-1.4.0-standalone.jar
 ...       2.266 README.txt
 ```
