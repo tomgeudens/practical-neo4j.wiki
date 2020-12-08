@@ -25,19 +25,19 @@ CREATE DATABASE movies;
 How many lines in the files?
 
 ```
-LOAD CSV FROM 'file:///movies/movies.csv'
+LOAD CSV FROM 'http://data.neo4j.com/intro/movies/movies.csv'
 AS row
 RETURN count(*);
 
-LOAD CSV FROM 'file:///movies/people.csv'
+LOAD CSV FROM 'http://data.neo4j.com/intro/movies/people.csv'
 AS row
 RETURN count(*);
 
-LOAD CSV FROM 'file:///movies/actors.csv'
+LOAD CSV FROM 'http://data.neo4j.com/intro/movies/actors.csv'
 AS row
 RETURN count(*);
 
-LOAD CSV FROM 'file:///movies/directors.csv'
+LOAD CSV FROM 'http://data.neo4j.com/intro/movies/directors.csv'
 AS row
 RETURN count(*);
 ```
@@ -45,45 +45,45 @@ RETURN count(*);
 What is in the files?
 
 ```
-LOAD CSV FROM 'file:///movies/movies.csv'
+LOAD CSV FROM 'http://data.neo4j.com/intro/movies/movies.csv'
 AS row
 RETURN * LIMIT 5;
 
-LOAD CSV FROM 'file:///movies/people.csv'
+LOAD CSV FROM 'http://data.neo4j.com/intro/movies/people.csv'
 AS row
 RETURN * LIMIT 5;
 
-LOAD CSV FROM 'file:///movies/actors.csv'
+LOAD CSV FROM 'http://data.neo4j.com/intro/movies/actors.csv'
 AS row
 RETURN * LIMIT 5;
 
-LOAD CSV FROM 'file:///movies/directors.csv'
+LOAD CSV FROM 'http://data.neo4j.com/intro/movies/directors.csv'
 AS row
 RETURN * LIMIT 5;
 ```
 
 What is in the files (again)?
 ```
-LOAD CSV WITH HEADERS FROM 'file:///movies/movies.csv'
+LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/movies.csv'
 AS row
 RETURN row, keys(row) LIMIT 5;
 
-LOAD CSV WITH HEADERS FROM 'file:///movies/people.csv'
+LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/people.csv'
 AS row
 RETURN row, keys(row) LIMIT 5;
 
-LOAD CSV WITH HEADERS FROM 'file:///movies/actors.csv'
+LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/actors.csv'
 AS row
 RETURN row, keys(row) LIMIT 5;
 
-LOAD CSV WITH HEADERS FROM 'file:///movies/directors.csv'
+LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/directors.csv'
 AS row
 RETURN row, keys(row) LIMIT 5;
 ```
 
 I don't like strings
 ```
-LOAD CSV WITH HEADERS FROM 'file:///movies/movies.csv'
+LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/movies.csv'
 AS row
 RETURN row.title as title, toInteger(row.released) as released, row.tagline as tagline
 ORDER BY released DESC LIMIT 10;
@@ -99,7 +99,7 @@ Your new bedside companion ...
 
 So do **not** execute this ... unless you want to of course ...
 ```
-LOAD CSV WITH HEADERS FROM 'file:///movies/movies.csv' 
+LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/movies.csv' 
 AS row
 CREATE (m:Movie {title: row.title, released: toInteger(row.released), tagline: row.tagline})
 RETURN m;
@@ -122,7 +122,7 @@ CALL db.indexes();
 **Movie**
 ```
 USING PERIODIC COMMIT
-LOAD CSV WITH HEADERS FROM 'file:///movies/movies.csv' AS row
+LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/movies.csv' AS row
 CREATE (:Movie {title: row.title, released: toInteger(row.released), tagline: row.tagline});
 ```
 if that doesn't work then listen to the trainer **explain** it first, then do this (Neo4j Browser only)
@@ -130,14 +130,14 @@ if that doesn't work then listen to the trainer **explain** it first, then do th
 ```
 :auto
 USING PERIODIC COMMIT
-LOAD CSV WITH HEADERS FROM 'file:///movies/movies.csv' AS row
+LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/movies.csv' AS row
 CREATE (:Movie {title: row.title, released: toInteger(row.released), tagline: row.tagline});
 ```
 
 **Person**
 ```
 USING PERIODIC COMMIT
-LOAD CSV WITH HEADERS FROM 'file:///movies/people.csv' AS row
+LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/people.csv' AS row
 CREATE (:Person {name: row.name, born: toInteger(row.born)});
 ```
 or 
@@ -145,7 +145,7 @@ or
 ```
 :auto
 USING PERIODIC COMMIT
-LOAD CSV WITH HEADERS FROM 'file:///movies/people.csv' AS row
+LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/people.csv' AS row
 CREATE (:Person {name: row.name, born: toInteger(row.born)});
 ```
 
@@ -164,7 +164,7 @@ Just did it once here, ignore the auto unless you're in the Neo4j Browser ...
 ```
 :auto
 USING PERIODIC COMMIT
-LOAD CSV WITH HEADERS FROM 'file:///movies/actors.csv' AS row
+LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/actors.csv' AS row
 MATCH  (p:Person {name: row.person })
 MATCH  (m:Movie  {title: row.movie})
 MERGE (p)-[actedIn:ACTED_IN]->(m)
@@ -175,7 +175,7 @@ ON CREATE SET actedIn.roles = split(row.roles,';');
 ```
 :auto
 USING PERIODIC COMMIT
-LOAD CSV WITH HEADERS FROM 'file:///movies/directors.csv' AS row
+LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/directors.csv' AS row
 MATCH  (p:Person {name: row.person })
 MATCH  (m:Movie  {title: row.movie})
 MERGE (p)-[:DIRECTED]->(m)
