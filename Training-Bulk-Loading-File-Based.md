@@ -1,4 +1,4 @@
-**Context**: Cut-and-paste commands for the **Bulk Loading** training.
+**Context**: Cut-and-paste commands for the **Bulk Loading** training (file based edition).
 
 ## Prerequisites
 
