@@ -45,7 +45,8 @@ PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.gith
 Do verify the sizes match up ...
 
 ```
-PS C:\Users\Your User\Documents\neo4j> dir scripts
+PS C:\Users\Your User\Documents\neo4j> dir .\scripts\
+
 ... Length Name
 ... ------ ----
 ...   2396 download.ps1
@@ -92,9 +93,7 @@ Downloading Complete
 Do check that the sizes match with yours !
 
 ```
-PS C:\Users\Your User\Documents\neo4j> dir install
-
-    Directory: C:\Users\Your User\Documents\neo4j\install
+PS C:\Users\Your User\Documents\neo4j> dir .\install\
 
 ...     Length Name
 ...     ------ ----
@@ -139,7 +138,7 @@ Moving Complete
 Do check that the sizes match with yours !
 
 ```
-PS C:\Users\Your User\Documents\neo4j> dir neo4j-enterprise-3.5.25\plugins
+PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-3.5.25\plugins\
 
 ...     Length Name
 ...     ------ ----
