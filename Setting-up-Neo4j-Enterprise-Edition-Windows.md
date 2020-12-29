@@ -97,12 +97,12 @@ PS C:\Users\Your User\Documents\neo4j> .\scripts\download.ps1
 Downloading - there is no progress indicator! Please be patient!
 Setting the versions ... Done!
 Creating 'install' folder ... Done!
-neo4j to: C:\Users\Tom Geudens\Documents\neo4j\install\neo4j-enterprise-4.2.1-windows.zip  ... Done!
-jre to: C:\Users\Tom Geudens\Documents\neo4j\install\zulu11.43.55-ca-jre11.0.9.1-win_x64.zip  ... Done!
-gds to: C:\Users\Tom Geudens\Documents\neo4j\install\neo4j-graph-data-science-1.4.1-standalone.zip  ... Done!
-apoc to: C:\Users\Tom Geudens\Documents\neo4j\install\apoc-4.2.0.0-all.jar  ... Done!
-apocmongodb to: C:\Users\Tom Geudens\Documents\neo4j\install\apoc-mongodb-dependencies-4.2.0.0.jar  ... Done!
-apocnlp to: C:\Users\Tom Geudens\Documents\neo4j\install\apoc-nlp-dependencies-4.2.0.0.jar  ... Done!
+neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-4.2.1-windows.zip  ... Done!
+jre to: C:\Users\Your User\Documents\neo4j\install\zulu11.43.55-ca-jre11.0.9.1-win_x64.zip  ... Done!
+gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-1.4.1-standalone.zip  ... Done!
+apoc to: C:\Users\Your User\Documents\neo4j\install\apoc-4.2.0.0-all.jar  ... Done!
+apocmongodb to: C:\Users\Your User\Documents\neo4j\install\apoc-mongodb-dependencies-4.2.0.0.jar  ... Done!
+apocnlp to: C:\Users\Your User\Documents\neo4j\install\apoc-nlp-dependencies-4.2.0.0.jar  ... Done!
 
 Downloading Complete
 ```
@@ -134,9 +134,9 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 PS C:\Users\Your User\Documents\neo4j> .\scripts\unpack.ps1
 Unpacking the downloads...
 Setting the versions ... Done!
-Unpacking neo4j to: C:\Users\Tom Geudens\Documents\neo4j\  ... Done!
-Unpacking jre to: C:\Users\Tom Geudens\Documents\neo4j\  ... Done!
-Unpacking gds to: C:\Users\Tom Geudens\Documents\neo4j\install  ... Done!
+Unpacking neo4j to: C:\Users\Your User\Documents\neo4j\  ... Done!
+Unpacking jre to: C:\Users\Your User\Documents\neo4j\  ... Done!
+Unpacking gds to: C:\Users\Your User\Documents\neo4j\install  ... Done!
 
 Unpacking Complete
 ```
@@ -148,10 +148,10 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 PS C:\Users\Your User\Documents\neo4j> .\scripts\move.ps1
 Moving the plugins...
 Setting the versions ... Done!
-Moving gds to: C:\Users\Tom Geudens\Documents\neo4j\neo4j-enterprise-4.2.1\plugins  ... Done!
-Moving apoc to: C:\Users\Tom Geudens\Documents\neo4j\neo4j-enterprise-4.2.1\plugins  ... Done!
-Moving apocmongodb to: C:\Users\Tom Geudens\Documents\neo4j\neo4j-enterprise-4.2.1\plugins  ... Done!
-Moving apocnlp to: C:\Users\Tom Geudens\Documents\neo4j\neo4j-enterprise-4.2.1\plugins  ... Done!
+Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.1\plugins  ... Done!
+Moving apoc to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.1\plugins  ... Done!
+Moving apocmongodb to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.1\plugins  ... Done!
+Moving apocnlp to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.1\plugins  ... Done!
 
 Moving Complete
 ```
@@ -175,10 +175,10 @@ PS C:\Users\Your User\Documents\neo4j> dir neo4j-enterprise-4.2.1\plugins
 Most of the default settings of Neo4j are fine for the purposes of a training or experimentation, but not all. The script below fixes what needs fixing and also sets the initial password for the database to **trinity**. Alternatively you can also modify the **neo4j.conf** file manually, the statement shows all the changes you need to make.
 
 ```
-PS C:\Users\Tom Geudens\Documents\neo4j> .\scripts\settings.ps1
+PS C:\Users\Your User\Documents\neo4j> .\scripts\settings.ps1
 Changing Settings...
 Setting the versions ... Done!
-Adding config to  C:\Users\Tom Geudens\Documents\neo4j\neo4j-enterprise-4.2.1\conf\neo4j.conf
+Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.1\conf\neo4j.conf
          * metrics.enabled=true
          * metrics.csv.enabled=false
          * metrics.prometheus.enabled=false
@@ -192,7 +192,7 @@ Adding config to  C:\Users\Tom Geudens\Documents\neo4j\neo4j-enterprise-4.2.1\co
          * dbms.memory.pagecache.size=1g
          * dbms.tx_log.rotation.retention_policy=1G size
 Done!
-Adding config to  C:\Users\Tom Geudens\Documents\neo4j\neo4j-enterprise-4.2.1\conf\apoc.conf
+Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.1\conf\apoc.conf
          * apoc.export.file.enabled=true
          * apoc.import.file.enabled=true
 Done!
