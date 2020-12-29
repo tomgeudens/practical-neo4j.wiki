@@ -4,7 +4,7 @@
 
 **Last Update**: 2020/12/01 - Update for Neo4j Server 3.5.25, Zulu Java 8.0.275, moving to PowerShell only
 
-**Important**: All of the below is executed in a **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.1.0](https://github.com/PowerShell/PowerShell/releases/download/v7.1.0/PowerShell-7.1.0-win-x64.msi). It may work on the earlier proprietary versions too (but has not been tested on such).
+**Important**: All of the below is executed in a **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.1.0](https://github.com/PowerShell/PowerShell/releases/download/v7.1.0/PowerShell-7.1.0-win-x64.msi). It may work on the earlier proprietary versions too (that has not been tested but any powershell 3 and up is usually fine).
 
 ## One - Location Location Location
 
@@ -31,7 +31,6 @@ Right, so setting the execution policy will allow you to excute scripts (this is
 * [move.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/move.ps1)
 * [settings.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/settings.ps1)
 * [start.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/start.ps1)
-* [environment.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/threefive/windows/environment.ps1)
 
 ```
 PS C:\Users\Your User\Documents\neo4j> $WebClient = New-Object System.Net.WebClient
