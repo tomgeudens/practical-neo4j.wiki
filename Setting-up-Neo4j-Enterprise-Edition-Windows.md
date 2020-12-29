@@ -48,11 +48,11 @@ Do verify the sizes match up ...
 PS C:\Users\Your User\Documents\neo4j> dir scripts
 ... Length Name
 ... ------ ----
-...   2732 download.ps1
-...   1908 move.ps1
-...   2234 settings.ps1
-...    823 start.ps1
-...   1543 unpack.ps1
+...   2671 download.ps1
+...   1857 move.ps1
+...   2168 settings.ps1
+...    798 start.ps1
+...   1496 unpack.ps1
 ...    217 version.ps1
 ```
 
@@ -76,22 +76,6 @@ GDS library | [install/neo4j-graph-data-science-1.4.1-standalone.zip](https://s3
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
-
-## Two - Downloading the softwares
-
-In this step a subfolder **install** will be created and the following softwares will be put into it :
-
-What | Location
----- | --------
-Java JRE | [install/zulu11.43.55-ca-jre11.0.9.1-win_x64.zip](https://cdn.azul.com/zulu/bin/zulu11.43.55-ca-jre11.0.9.1-win_x64.zip)
-Neo4j Enterprise Server | [install/neo4j-enterprise-4.2.1-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.2.1-windows.zip)
-APOC library | [install/apoc-4.2.0.0-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-4.2.0.0-all.jar)
-APOC NLP dependencies | [install/apoc-nlp-dependencies-4.2.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-nlp-dependencies-4.2.0.0.jar)
-APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.2.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-mongodb-dependencies-4.2.0.0.jar)
-GDS library | [install/neo4j-graph-data-science-1.4.0-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.4.0-standalone.zip)
-
-The instructions below will use a simple script (using powershell commands) to accomplish this. Note that this is one of the scripts you downloaded earlier.
-
 ```
 PS C:\Users\Your User\Documents\neo4j> .\scripts\download.ps1
 Downloading - there is no progress indicator! Please be patient!
@@ -110,9 +94,7 @@ Downloading Complete
 Do check that the sizes match with yours !
 
 ```
-PS C:\Users\Your User\Documents\neo4j> dir install
-
-    Directory: C:\Users\Your User\Documents\neo4j\install
+PS C:\Users\Your User\Documents\neo4j> dir .\install
 
 ...    Length Name
 ...    ------ ----
@@ -159,7 +141,7 @@ Moving Complete
 Do check that the sizes match with yours !
 
 ```
-PS C:\Users\Your User\Documents\neo4j> dir neo4j-enterprise-4.2.1\plugins
+PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-4.2.1\plugins\
 
 ...   Length Name
 ...   ------ ----
