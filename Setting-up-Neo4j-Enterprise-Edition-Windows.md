@@ -4,7 +4,7 @@
 
 **Last Update**: 2020/12/29 - Moving to PowerShell only, Graph Data Science 1.4.1
 
-**Important**: All of the below is executed in a **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.1.0](https://github.com/PowerShell/PowerShell/releases/download/v7.1.0/PowerShell-7.1.0-win-x64.msi). It may work on the earlier proprietary versions too (that has not been tested but any powershell 3 and up is usually fine).
+**Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.1.0](https://github.com/PowerShell/PowerShell/releases/download/v7.1.0/PowerShell-7.1.0-win-x64.msi). It may work on the earlier proprietary versions too (that has not been tested but any powershell 3 and up is usually fine).
 
 ## One - Location Location Location
 

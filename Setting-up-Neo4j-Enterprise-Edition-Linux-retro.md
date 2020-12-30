@@ -95,7 +95,7 @@ In this step both the java and and the neo4j softwares are unpacked and the apoc
 With that done, it’s time for some basic customization ...
 
 ## Four - Settings
-Most of the default settings of Neo4j are fine for the purposes of a training or experimentation, but not all. The script below (that you downloaded earlier) fixes what needs fixing and also sets the initial password for the database to **trinity**. Alternatively you can also modify the **neo4j.conf** and **apoc.conf** files manually, the statement shows all the changes you need to make.
+Most of the default settings of Neo4j are fine for the purposes of a training or experimentation, but not all. The script below (that you downloaded earlier) fixes what needs fixing and also sets the initial password for the database to **trinity**. Alternatively you can also modify the **neo4j.conf** file manually, the statement shows all the changes you need to make.
 
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/settings.sh
@@ -120,7 +120,7 @@ You can safely ignore that WARNING (if you get it) for now. That does matter for
 Ready to start now ...
 
 ## Five - Starting
-We are going to be running the database in console mode. That means that the command we are going to issue will continue running in the foreground (so do not close the shell unless you want to bring down the database). An important thing here is that you need to have the correct (11 for Neo4j 4.x.x) Java environment. And the final script you downloaded earlier does just that ...
+We are going to be running the database in console mode. That means that the command we are going to issue will continue running in the foreground (so do not close the shell unless you want to bring down the database). An important thing here is that you need to have the correct (8 for Neo4j 3.5.x) Java environment. And the final script you downloaded earlier does just that ...
 
 ```
 <user>@<machine>:~/neo4j$ . ./scripts/environment.sh
