@@ -71,7 +71,7 @@ Do check that the sizes match with yours !
 
 ## Three - Unpacking the softwares
 
-In this step both the java and and the neo4j softwares are unpacked and the apoc jar file is put in the correct location. As in the previous step a small script (that you downloaded earlier) will be used to do that.
+In this step both the java and and the neo4j softwares are unpacked. As in the previous step a small script (that you downloaded earlier) will be used to do that.
 
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
