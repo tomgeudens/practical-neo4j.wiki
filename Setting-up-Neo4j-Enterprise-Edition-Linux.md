@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **4.2.1**
 
-**Last Update**: 2020/12/03 - Neo4j Server update, APOC update
+**Last Update**: 2021/01/05 - GDS update to 1.4.1
 
 ## One - Location Location Location
 
@@ -36,7 +36,7 @@ Do verify the sizes match up ...
 <user>@<machine>:~/neo4j$ ls -l scripts/
 ... 1101 ... download.sh
 ...  188 ... environment.sh
-... 1222 ... settings.sh
+... 1566 ... settings.sh
 ...  618 ... unpack.sh
 ...  142 ... version.sh
 ```
@@ -51,7 +51,7 @@ Neo4j Enterprise Server | [install/neo4j-enterprise-4.2.1-unix.tar.gz](https://n
 APOC library | [install/apoc-4.2.0.0-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-4.2.0.0-all.jar)
 APOC NLP dependencies | [install/apoc-nlp-dependencies-4.2.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-nlp-dependencies-4.2.0.0.jar)
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.2.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-mongodb-dependencies-4.2.0.0.jar)
-GDS library | [install/neo4j-graph-data-science-1.4.0-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.4.0-standalone.zip)
+GDS library | [install/neo4j-graph-data-science-1.4.1-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.4.1-standalone.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -62,7 +62,7 @@ The instructions below will use a simple script to accomplish this. Note that th
 ...   1483694 ... apoc-mongodb-dependencies-4.2.0.0.jar
 ...  10848417 ... apoc-nlp-dependencies-4.2.0.0.jar
 ... 153923805 ... neo4j-enterprise-4.2.1-unix.tar.gz
-...   9136940 ... neo4j-graph-data-science-1.4.0-standalone.zip
+...   9134784 ... neo4j-graph-data-science-1.4.1-standalone.zip
 ...  43488847 ... zulu11.43.55-ca-jre11.0.9.1-linux_x64.tar.gz
 ```
 
@@ -76,11 +76,11 @@ In this step both the java and and the neo4j softwares are unpacked and the apoc
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
 + tar -xzf install/zulu11.43.55-ca-jre11.0.9.1-linux_x64.tar.gz
 + tar -xzf install/neo4j-enterprise-4.2.1-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-1.4.0-standalone.zip -d install
++ unzip -q install/neo4j-graph-data-science-1.4.1-standalone.zip -d install
 + mv install/apoc-4.2.0.0-all.jar neo4j-enterprise-4.2.1/plugins
 + mv install/apoc-mongodb-dependencies-4.2.0.0.jar neo4j-enterprise-4.2.1/plugins
 + mv install/apoc-nlp-dependencies-4.2.0.0.jar neo4j-enterprise-4.2.1/plugins
-+ mv install/neo4j-graph-data-science-1.4.0-standalone.jar neo4j-enterprise-4.2.1/plugins
++ mv install/neo4j-graph-data-science-1.4.1-standalone.jar neo4j-enterprise-4.2.1/plugins
 
 <user>@<machine>:~/neo4j$ ls -l
 ... install
@@ -92,7 +92,7 @@ In this step both the java and and the neo4j softwares are unpacked and the apoc
 ... 18503746 ... apoc-4.2.0.0-all.jar
 ...  1483694 ... apoc-mongodb-dependencies-4.2.0.0.jar
 ... 10848417 ... apoc-nlp-dependencies-4.2.0.0.jar
-...  9985742 ... neo4j-graph-data-science-1.4.0-standalone.jar
+...  9984132 ... neo4j-graph-data-science-1.4.1-standalone.jar
 ...     2217 ... README.txt
 ```
 
@@ -106,13 +106,17 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 WARNING: Max 1024 open files allowed, minimum of 40000 recommended. See the Neo4j manual.
 Changed password for user 'neo4j'.
 
-<user>@<machine>:~/neo4j$ cat neo4j-enterprise-4.2.1/conf/neo4j.conf | tail -n 8
-metrics.enabled=false
+<user>@<machine>:~/neo4j$ tail -n 12 neo4j-enterprise-4.2.1/conf/neo4j.conf 
+metrics.enabled=true
+metrics.csv.enabled=false
+metrics.prometheus.enabled=false
+metrics.graphite.enabled=false
+metrics.jmx.enabled=true
 dbms.security.procedures.unrestricted=apoc.*,gds.*
 dbms.default_listen_address=0.0.0.0
 dbms.logs.query.enabled=off
-dbms.memory.heap.initial_size=2048m
-dbms.memory.heap.max_size=2048m
+dbms.memory.heap.initial_size=2g
+dbms.memory.heap.max_size=2g
 dbms.memory.pagecache.size=1g
 dbms.tx_log.rotation.retention_policy=1G size
 
@@ -135,12 +139,12 @@ We are going to be running the database in console mode. That means that the com
 <user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.1/bin/neo4j console
 Starting Neo4j.
 WARNING: Max 1024 open files allowed, minimum of 40000 recommended. See the Neo4j manual.
-2020-12-03 19:53:08.577+0000 INFO  Starting...
-2020-12-03 19:53:13.095+0000 INFO  ======== Neo4j 4.2.1 ========
-2020-12-03 19:53:34.323+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2020-12-03 19:53:34.798+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2020-12-03 19:53:36.653+0000 INFO  Remote interface available at http://localhost:7474/
-2020-12-03 19:53:36.654+0000 INFO  Started.
+2021-01-05 06:05:44.063+0000 INFO  Starting...
+2021-01-05 06:05:48.641+0000 INFO  ======== Neo4j 4.2.1 ========
+2021-01-05 06:06:09.796+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2021-01-05 06:06:10.272+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2021-01-05 06:06:11.918+0000 INFO  Remote interface available at http://localhost:7474/
+2021-01-05 06:06:11.918+0000 INFO  Started.
 ```
 
 **Enjoy!**

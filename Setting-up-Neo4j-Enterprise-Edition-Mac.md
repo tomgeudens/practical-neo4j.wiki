@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **4.2.1**
 
-**Last Update**: 2020/12/03 - Neo4j Server update, APOC update
+**Last Update**: 2021/01/05 - GDS update to 1.4.1
 
 **Important** : All of the below is executed in the Terminal app !
 
@@ -38,7 +38,7 @@ Do verify the sizes match up ...
 <machine>:neo4j <user>$ ls -l scripts/
 ... 1115 ... download.sh
 ...  189 ... environment.sh
-... 1223 ... settings.sh
+... 1567 ... settings.sh
 ...  616 ... unpack.sh
 ...  142 ... version.sh
 ```
@@ -53,7 +53,7 @@ Neo4j Enterprise Server | [install/neo4j-enterprise-4.2.1-unix.tar.gz](https://n
 APOC library | [install/apoc-4.2.0.0-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-4.2.0.0-all.jar)
 APOC NLP dependencies | [install/apoc-nlp-dependencies-4.2.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-nlp-dependencies-4.2.0.0.jar)
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.2.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-mongodb-dependencies-4.2.0.0.jar)
-GDS library | [install/neo4j-graph-data-science-1.4.0-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.4.0-standalone.zip)
+GDS library | [install/neo4j-graph-data-science-1.4.1-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.4.1-standalone.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -64,7 +64,7 @@ The instructions below will use a simple script to accomplish this. Note that th
 ...   1483694 ... apoc-mongodb-dependencies-4.2.0.0.jar
 ...  10848417 ... apoc-nlp-dependencies-4.2.0.0.jar
 ... 153923805 ... neo4j-enterprise-4.2.1-unix.tar.gz
-...   9136940 ... neo4j-graph-data-science-1.4.0-standalone.zip
+...   9134784 ... neo4j-graph-data-science-1.4.1-standalone.zip
 ...  39716217 ... zulu11.43.55-ca-jre11.0.9.1-macosx_x64.zip
 ```
 
@@ -78,11 +78,11 @@ In this step both the java and and the neo4j softwares are unpacked and the apoc
 <machine>:neo4j <user>$ sh -x scripts/unpack.sh
 + unzip -q install/zulu11.43.55-ca-jre11.0.9.1-macosx_x64.zip
 + tar -xzf install/neo4j-enterprise-4.2.1-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-1.4.0-standalone.zip -d install
++ unzip -q install/neo4j-graph-data-science-1.4.1-standalone.zip -d install
 + mv install/apoc-4.2.0.0-all.jar neo4j-enterprise-4.2.1/plugins
 + mv install/apoc-mongodb-dependencies-4.2.0.0.jar neo4j-enterprise-4.2.1/plugins
 + mv install/apoc-nlp-dependencies-4.2.0.0.jar neo4j-enterprise-4.2.1/plugins
-+ mv install/neo4j-graph-data-science-1.4.0-standalone.jar neo4j-enterprise-4.2.1/plugins
++ mv install/neo4j-graph-data-science-1.4.1-standalone.jar neo4j-enterprise-4.2.1/plugins
 
 <machine>:neo4j <user>$ ls -l
 ... install
@@ -91,11 +91,11 @@ In this step both the java and and the neo4j softwares are unpacked and the apoc
 ... zulu11.43.55-ca-jre11.0.9.1-macosx_x64
 
 <machine>:neo4j <user>$ ls -l neo4j-enterprise-4.2.1/plugins/
+...     2217 ... README.txt
 ... 18503746 ... apoc-4.2.0.0-all.jar
 ...  1483694 ... apoc-mongodb-dependencies-4.2.0.0.jar
 ... 10848417 ... apoc-nlp-dependencies-4.2.0.0.jar
-...  9985742 ... neo4j-graph-data-science-1.4.0-standalone.jar
-...     2217 ... README.txt
+...  9984132 ... neo4j-graph-data-science-1.4.1-standalone.jar
 ```
 
 With that done, it’s time for some basic customization ...
@@ -108,13 +108,17 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 WARNING: Max 1024 open files allowed, minimum of 40000 recommended. See the Neo4j manual.
 Changed password for user 'neo4j'.
 
-<machine>:neo4j <user>$ cat neo4j-enterprise-4.2.1/conf/neo4j.conf | tail -n 8
-metrics.enabled=false
+<machine>:neo4j <user>$ tail -n 12 neo4j-enterprise-4.2.1/conf/neo4j.conf
+metrics.enabled=true
+metrics.csv.enabled=false
+metrics.prometheus.enabled=false
+metrics.graphite.enabled=false
+metrics.jmx.enabled=true
 dbms.security.procedures.unrestricted=apoc.*,gds.*
 dbms.default_listen_address=0.0.0.0
 dbms.logs.query.enabled=off
-dbms.memory.heap.initial_size=2048m
-dbms.memory.heap.max_size=2048m
+dbms.memory.heap.initial_size=2g
+dbms.memory.heap.max_size=2g
 dbms.memory.pagecache.size=1g
 dbms.tx_log.rotation.retention_policy=1G size
 
@@ -128,7 +132,7 @@ You can safely ignore that WARNING (if you get it) for now. That does matter for
 Ready to start now ...
 
 ## Five - Starting
-We are going to be running the database in console mode. That means that the command we are going to issue will continue running in the foreground (so do not close the shell unless you want to bring down the database). An important thing here is that you need to have the correct (11 for Neo4j 4.x.x) Java environment. And the final script you downloaded earlier does just that ...
+We are going to be running the database in console mode. That means that the command we are going to issue will continue running in the foreground (so do not close the Terminal app unless you want to bring down the database). An important thing here is that you need to have the correct (11 for Neo4j 4.x.x) Java environment. And the final script you downloaded earlier does just that ...
 
 ```
 <machine>:neo4j <user>$ . ./scripts/environment.sh
@@ -136,12 +140,12 @@ We are going to be running the database in console mode. That means that the com
 <yourlocation>/neo4j/zulu11.43.55-ca-jre11.0.9.1-macosx_x64
 <machine>:neo4j <user>$ neo4j-enterprise-4.2.1/bin/neo4j console
 Starting Neo4j.
-2020-12-03 19:53:08.577+0000 INFO  Starting...
-2020-12-03 19:53:13.095+0000 INFO  ======== Neo4j 4.2.1 ========
-2020-12-03 19:53:34.323+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2020-12-03 19:53:34.798+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2020-12-03 19:53:36.653+0000 INFO  Remote interface available at http://localhost:7474/
-2020-12-03 19:53:36.654+0000 INFO  Started.
+2021-01-05 06:13:23.863+0000 INFO  Starting...
+2021-01-05 06:13:28.755+0000 INFO  ======== Neo4j 4.2.1 ========
+2021-01-05 06:13:53.088+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2021-01-05 06:13:53.543+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2021-01-05 06:13:55.352+0000 INFO  Remote interface available at http://localhost:7474/
+2021-01-05 06:13:55.354+0000 INFO  Started.
 ```
 
 **Enjoy!**
