@@ -1,10 +1,10 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **4.2.1**
+**Version**: this document is current for version **4.2.2**
 
-**Last Update**: 2020/12/29 - Moving to PowerShell only, Graph Data Science 1.4.1
+**Last Update**: 2021/01/11 - Neo4j Server 4.2.2
 
-**Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.1.0](https://github.com/PowerShell/PowerShell/releases/download/v7.1.0/PowerShell-7.1.0-win-x64.msi). It may work on the earlier proprietary versions too (that has not been tested but any powershell 3 and up is usually fine).
+**Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.1.0](https://github.com/PowerShell/PowerShell/releases/download/v7.1.0/PowerShell-7.1.0-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 3 and up is usually fine).
 
 ## One - Location Location Location
 
@@ -31,7 +31,7 @@ Right, so setting the execution policy will allow you to excute scripts (this is
 * [move.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/move.ps1)
 * [settings.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/settings.ps1)
 * [start.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/start.ps1)
-
+* [environment.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/environment.ps1)
 ```
 PS C:\Users\Your User\Documents\neo4j> $WebClient = New-Object System.Net.WebClient
 PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/version.ps1", (Get-Location).Path + "\scripts\version.ps1")
@@ -40,6 +40,7 @@ PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.gith
 PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/move.ps1", (Get-Location).Path + "\scripts\move.ps1")
 PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/settings.ps1", (Get-Location).Path + "\scripts\settings.ps1")
 PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/start.ps1", (Get-Location).Path + "\scripts\start.ps1")
+PS C:\Users\Your User\Documents\neo4j>$WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/environment.ps1", (Get-Location).Path + "\scripts\environment.ps1")
 ```
 
 Do verify the sizes match up ...
@@ -49,6 +50,7 @@ PS C:\Users\Your User\Documents\neo4j> dir .\scripts\
 ... Length Name
 ... ------ ----
 ...   2671 download.ps1
+...    251 environment.ps1
 ...   1857 move.ps1
 ...   2168 settings.ps1
 ...    798 start.ps1
@@ -61,14 +63,14 @@ PS C:\Users\Your User\Documents\neo4j> dir .\scripts\
 * If you can not run the scripts (because of limitations on your laptop) it’s unlikely that you’ll be able to run Neo4j anyway ... (the Desktop installation will very likely also fail to start a database).
 
 So with the scripts in place we are ready for the next step ...
->>>>
+
 ## Two - Downloading the softwares
 In this step a subfolder **install** will be created and the following softwares will be put into it :
 
 What | Location
 ---- | --------
 Java JRE | [install/zulu11.43.55-ca-jre11.0.9.1-win_x64.zip](https://cdn.azul.com/zulu/bin/zulu11.43.55-ca-jre11.0.9.1-win_x64.zip)
-Neo4j Enterprise Server | [install/neo4j-enterprise-4.2.1-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.2.1-windows.zip)
+Neo4j Enterprise Server | [install/neo4j-enterprise-4.2.2-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.2.2-windows.zip)
 APOC library | [install/apoc-4.2.0.0-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-4.2.0.0-all.jar)
 APOC NLP dependencies | [install/apoc-nlp-dependencies-4.2.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-nlp-dependencies-4.2.0.0.jar)
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.2.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-mongodb-dependencies-4.2.0.0.jar)
@@ -81,7 +83,7 @@ PS C:\Users\Your User\Documents\neo4j> .\scripts\download.ps1
 Downloading - there is no progress indicator! Please be patient!
 Setting the versions ... Done!
 Creating 'install' folder ... Done!
-neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-4.2.1-windows.zip  ... Done!
+neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-4.2.2-windows.zip  ... Done!
 jre to: C:\Users\Your User\Documents\neo4j\install\zulu11.43.55-ca-jre11.0.9.1-win_x64.zip  ... Done!
 gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-1.4.1-standalone.zip  ... Done!
 apoc to: C:\Users\Your User\Documents\neo4j\install\apoc-4.2.0.0-all.jar  ... Done!
@@ -101,7 +103,7 @@ PS C:\Users\Your User\Documents\neo4j> dir .\install\
 ...  18503746 apoc-4.2.0.0-all.jar
 ...   1483694 apoc-mongodb-dependencies-4.2.0.0.jar
 ...  10848417 apoc-nlp-dependencies-4.2.0.0.jar
-... 154307344 neo4j-enterprise-4.2.1-windows.zip
+... 147054210 neo4j-enterprise-4.2.2-windows.zip
 ...   9134784 neo4j-graph-data-science-1.4.1-standalone.zip
 ...  40186810 zulu11.43.55-ca-jre11.0.9.1-win_x64.zip
 ```
@@ -130,10 +132,10 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 PS C:\Users\Your User\Documents\neo4j> .\scripts\move.ps1
 Moving the plugins...
 Setting the versions ... Done!
-Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.1\plugins  ... Done!
-Moving apoc to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.1\plugins  ... Done!
-Moving apocmongodb to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.1\plugins  ... Done!
-Moving apocnlp to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.1\plugins  ... Done!
+Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.2\plugins  ... Done!
+Moving apoc to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.2\plugins  ... Done!
+Moving apocmongodb to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.2\plugins  ... Done!
+Moving apocnlp to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.2\plugins  ... Done!
 
 Moving Complete
 ```
@@ -141,7 +143,7 @@ Moving Complete
 Do check that the sizes match with yours !
 
 ```
-PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-4.2.1\plugins\
+PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-4.2.2\plugins\
 
 ...   Length Name
 ...   ------ ----
@@ -160,7 +162,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 PS C:\Users\Your User\Documents\neo4j> .\scripts\settings.ps1
 Changing Settings...
 Setting the versions ... Done!
-Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.1\conf\neo4j.conf
+Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.2\conf\neo4j.conf
          * metrics.enabled=true
          * metrics.csv.enabled=false
          * metrics.prometheus.enabled=false
@@ -174,7 +176,7 @@ Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.1\conf
          * dbms.memory.pagecache.size=1g
          * dbms.tx_log.rotation.retention_policy=1G size
 Done!
-Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.1\conf\apoc.conf
+Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.2\conf\apoc.conf
          * apoc.export.file.enabled=true
          * apoc.import.file.enabled=true
 Done!
@@ -210,3 +212,44 @@ Importing Neo4j Modules ... Done!
 **Enjoy!**
 
 Note that a CTRL-C will stop the database and that you **obviously** only have to repeat this final step to start the database again!
+
+## Appendix - Just the commands
+
+The observation has been made that it can be hard to correctly cut-and-paste the commands from in between the output and the explanation. Below you'll therefore find just the necessary commands.
+
+**Setup**
+
+The assumption is that you have positioned yourself in the location where the self-contained setup needs to go
+
+```
+mkdir neo4j
+mkdir .\neo4j\scripts
+cd .\neo4j\
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy ByPass
+$WebClient = New-Object System.Net.WebClient
+$WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/version.ps1", (Get-Location).Path + "\scripts\version.ps1")
+$WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/download.ps1", (Get-Location).Path + "\scripts\download.ps1")
+$WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/unpack.ps1", (Get-Location).Path + "\scripts\unpack.ps1")
+$WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/move.ps1", (Get-Location).Path + "\scripts\move.ps1")
+$WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/settings.ps1", (Get-Location).Path + "\scripts\settings.ps1")
+$WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/start.ps1", (Get-Location).Path + "\scripts\start.ps1")
+$WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/environment.ps1", (Get-Location).Path + "\scripts\environment.ps1")
+```
+
+**Installation**
+
+The assumption is that you have positioned yourself in the **neo4j** folder (created in **Setup**)
+```
+.\scripts\download.ps1
+.\scripts\unpack.ps1
+.\scripts\move.ps1
+.\scripts\settings.ps1
+```
+
+**Running**
+
+Whereas **Setup** and **Installation** are only executed once, this one is repeated every time you want to start the database. The assumption is that you have positioned yourself in the **neo4j** folder (created in **Setup**)
+
+```
+.\scripts\start.ps1
+```
