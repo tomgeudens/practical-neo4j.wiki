@@ -1,8 +1,8 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **4.2.1**
+**Version**: this document is current for version **4.2.2**
 
-**Last Update**: 2021/01/05 - GDS update to 1.4.1
+**Last Update**: 2021/01/11 - Neo4j Server 4.2.2
 
 ## One - Location Location Location
 
@@ -17,10 +17,11 @@ This document will assume everything (software, installation, database) is going
 
 Everything that follows will assume that you are positioned in the neo4j folder !
 
-Now, five scripts need to be put in the scripts folder. You can download these from here :
+Now, six scripts need to be put in the scripts folder. You can download these from here :
 * [version.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/version.sh)
 * [download.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/download.sh)
 * [unpack.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/unpack.sh)
+* [move.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/move.sh)
 * [settings.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/settings.sh)
 * [environment.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/environment.sh)
 
@@ -28,6 +29,7 @@ Now, five scripts need to be put in the scripts folder. You can download these f
 <user>@<machine>:~/neo4j$ wget -O "scripts/version.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/version.sh
 <user>@<machine>:~/neo4j$ wget -O "scripts/download.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/download.sh
 <user>@<machine>:~/neo4j$ wget -O "scripts/unpack.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/unpack.sh
+<user>@<machine>:~/neo4j$ wget -O "scripts/move.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/move.sh
 <user>@<machine>:~/neo4j$ wget -O "scripts/settings.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/settings.sh
 <user>@<machine>:~/neo4j$ wget -O "scripts/environment.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/environment.sh
 ```
@@ -36,6 +38,7 @@ Do verify the sizes match up ...
 <user>@<machine>:~/neo4j$ ls -l scripts/
 ... 1101 ... download.sh
 ...  188 ... environment.sh
+...  400 ... move.sh
 ... 1566 ... settings.sh
 ...  618 ... unpack.sh
 ...  142 ... version.sh
@@ -47,7 +50,7 @@ In this step a subfolder **install** will be created and the following softwares
 What | Location
 ---- | --------
 Java JRE | [install/zulu11.43.55-ca-jre11.0.9.1-linux_x64.tar.gz](https://cdn.azul.com/zulu/bin/zulu11.43.55-ca-jre11.0.9.1-linux_x64.tar.gz)
-Neo4j Enterprise Server | [install/neo4j-enterprise-4.2.1-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.2.1-unix.tar.gz)
+Neo4j Enterprise Server | [install/neo4j-enterprise-4.2.2-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.2.2-unix.tar.gz)
 APOC library | [install/apoc-4.2.0.0-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-4.2.0.0-all.jar)
 APOC NLP dependencies | [install/apoc-nlp-dependencies-4.2.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-nlp-dependencies-4.2.0.0.jar)
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.2.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-mongodb-dependencies-4.2.0.0.jar)
@@ -61,7 +64,7 @@ The instructions below will use a simple script to accomplish this. Note that th
 ...  18503746 ... apoc-4.2.0.0-all.jar
 ...   1483694 ... apoc-mongodb-dependencies-4.2.0.0.jar
 ...  10848417 ... apoc-nlp-dependencies-4.2.0.0.jar
-... 153923805 ... neo4j-enterprise-4.2.1-unix.tar.gz
+... 146681571 ... neo4j-enterprise-4.2.2-unix.tar.gz
 ...   9134784 ... neo4j-graph-data-science-1.4.1-standalone.zip
 ...  43488847 ... zulu11.43.55-ca-jre11.0.9.1-linux_x64.tar.gz
 ```
@@ -70,35 +73,45 @@ Do check that the sizes match with yours !
 
 ## Three - Unpacking the softwares
 
-In this step both the java and and the neo4j softwares are unpacked and the apoc jar file is put in the correct location. As in the previous step a small script (that you downloaded earlier) will be used to do that.
+In this step, everything that is compressed will be unpacked. Typically that's the Neo4j software, the Java software and the Graph Data Science zip.
 
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
 + tar -xzf install/zulu11.43.55-ca-jre11.0.9.1-linux_x64.tar.gz
-+ tar -xzf install/neo4j-enterprise-4.2.1-unix.tar.gz
++ tar -xzf install/neo4j-enterprise-4.2.2-unix.tar.gz
 + unzip -q install/neo4j-graph-data-science-1.4.1-standalone.zip -d install
-+ mv install/apoc-4.2.0.0-all.jar neo4j-enterprise-4.2.1/plugins
-+ mv install/apoc-mongodb-dependencies-4.2.0.0.jar neo4j-enterprise-4.2.1/plugins
-+ mv install/apoc-nlp-dependencies-4.2.0.0.jar neo4j-enterprise-4.2.1/plugins
-+ mv install/neo4j-graph-data-science-1.4.1-standalone.jar neo4j-enterprise-4.2.1/plugins
 
 <user>@<machine>:~/neo4j$ ls -l
 ... install
-... neo4j-enterprise-4.2.1
+... neo4j-enterprise-4.2.2
 ... scripts
 ... zulu11.43.55-ca-jre11.0.9.1-linux_x64
+```
 
-<user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-4.2.1/plugins/
-... 18503746 ... apoc-4.2.0.0-all.jar
-...  1483694 ... apoc-mongodb-dependencies-4.2.0.0.jar
-... 10848417 ... apoc-nlp-dependencies-4.2.0.0.jar
-...  9984132 ... neo4j-graph-data-science-1.4.1-standalone.jar
-...     2217 ... README.txt
+## Four - Move plugins in place
+With all the plugins now in jar form, it's time to move them into the plugins folder.
+
+```
+<user>@<machine>:~/neo4j$ sh -x scripts/move.sh
++ mv install/apoc-4.2.0.0-all.jar neo4j-enterprise-4.2.2/plugins
++ mv install/apoc-mongodb-dependencies-4.2.0.0.jar neo4j-enterprise-4.2.2/plugins
++ mv install/apoc-nlp-dependencies-4.2.0.0.jar neo4j-enterprise-4.2.2/plugins
++ mv install/neo4j-graph-data-science-1.4.1-standalone.jar neo4j-enterprise-4.2.2/plugins
+```
+And verify that things match up ...
+```
+<user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-4.2.2/plugins/
+...  18503746 ... apoc-4.2.0.0-all.jar
+...   1483694 ... apoc-mongodb-dependencies-4.2.0.0.jar
+...  10848417 ... apoc-nlp-dependencies-4.2.0.0.jar
+...   9984132 ... neo4j-graph-data-science-1.4.1-standalone.jar
+...      2217 ... README.txt
 ```
 
 With that done, it’s time for some basic customization ...
 
-## Four - Settings
+
+## Five - Settings
 Most of the default settings of Neo4j are fine for the purposes of a training or experimentation, but not all. The script below (that you downloaded earlier) fixes what needs fixing and also sets the initial password for the database to **trinity**. Alternatively you can also modify the **neo4j.conf** and **apoc.conf** files manually, the statement shows all the changes you need to make.
 
 ```
@@ -106,7 +119,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 WARNING: Max 1024 open files allowed, minimum of 40000 recommended. See the Neo4j manual.
 Changed password for user 'neo4j'.
 
-<user>@<machine>:~/neo4j$ tail -n 12 neo4j-enterprise-4.2.1/conf/neo4j.conf 
+<user>@<machine>:~/neo4j$ tail -n 12 neo4j-enterprise-4.2.2/conf/neo4j.conf 
 metrics.enabled=true
 metrics.csv.enabled=false
 metrics.prometheus.enabled=false
@@ -120,7 +133,7 @@ dbms.memory.heap.max_size=2g
 dbms.memory.pagecache.size=1g
 dbms.tx_log.rotation.retention_policy=1G size
 
-<user>@<machine>:~/neo4j$ cat neo4j-enterprise-4.2.1/conf/apoc.conf 
+<user>@<machine>:~/neo4j$ cat neo4j-enterprise-4.2.2/conf/apoc.conf 
 apoc.export.file.enabled=true
 apoc.import.file.enabled=true
 ```
@@ -129,23 +142,25 @@ You can safely ignore that WARNING (if you get it) for now. That does matter for
 
 Ready to start now ...
 
-## Five - Starting
+## Six - Starting
 We are going to be running the database in console mode. That means that the command we are going to issue will continue running in the foreground (so do not close the shell unless you want to bring down the database). An important thing here is that you need to have the correct (11 for Neo4j 4.x.x) Java environment. And the final script you downloaded earlier does just that ...
 
 ```
 <user>@<machine>:~/neo4j$ . ./scripts/environment.sh
 <user>@<machine>:~/neo4j$ echo $JAVA_HOME
 <yourlocation>/neo4j/zulu11.43.55-ca-jre11.0.9.1-linux_x64
-<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.1/bin/neo4j console
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.2/bin/neo4j console
 Starting Neo4j.
 WARNING: Max 1024 open files allowed, minimum of 40000 recommended. See the Neo4j manual.
-2021-01-05 06:05:44.063+0000 INFO  Starting...
-2021-01-05 06:05:48.641+0000 INFO  ======== Neo4j 4.2.1 ========
-2021-01-05 06:06:09.796+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2021-01-05 06:06:10.272+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2021-01-05 06:06:11.918+0000 INFO  Remote interface available at http://localhost:7474/
-2021-01-05 06:06:11.918+0000 INFO  Started.
+2021-01-11 08:33:02.420+0000 INFO  Starting...
+2021-01-11 08:33:06.422+0000 INFO  ======== Neo4j 4.2.2 ========
+2021-01-11 08:33:27.322+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2021-01-11 08:33:27.808+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2021-01-11 08:33:29.762+0000 INFO  Remote interface available at http://localhost:7474/
+2021-01-11 08:33:29.763+0000 INFO  Started.
 ```
+
+You can safely ignore that WARNING (if you get it) for now. That does matter for production, it doesn’t matter here.
 
 **Enjoy!**
 
@@ -164,6 +179,7 @@ cd neo4j
 wget -O "scripts/version.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/version.sh
 wget -O "scripts/download.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/download.sh
 wget -O "scripts/unpack.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/unpack.sh
+wget -O "scripts/move.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/move.sh
 wget -O "scripts/settings.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/settings.sh
 wget -O "scripts/environment.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/environment.sh
 ```
@@ -174,6 +190,7 @@ The assumption is that you have positioned yourself in the **neo4j** folder (cre
 ```
 sh -x scripts/download.sh
 sh -x scripts/unpack.sh
+sh -x scripts/move.sh
 sh -x scripts/settings.sh
 ```
 
@@ -183,5 +200,5 @@ Whereas **Setup** and **Installation** are only executed once, this one is repea
 
 ```
 . ./scripts/environment.sh
-neo4j-enterprise-4.2.1/bin/neo4j console
+neo4j-enterprise-4.2.2/bin/neo4j console
 ```

@@ -19,7 +19,7 @@ This document will assume everything (software, installation, database) is going
 
 Everything that follows will assume that you are positioned in the neo4j folder !
 
-Now, five scripts need to be put in the scripts folder. You can download these from here :
+Now, six scripts need to be put in the scripts folder. You can download these from here :
 * [version.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/version.sh)
 * [download.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/download.sh)
 * [unpack.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/mac/unpack.sh)
