@@ -40,7 +40,7 @@ PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.gith
 PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/move.ps1", (Get-Location).Path + "\scripts\move.ps1")
 PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/settings.ps1", (Get-Location).Path + "\scripts\settings.ps1")
 PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/start.ps1", (Get-Location).Path + "\scripts\start.ps1")
-PS C:\Users\Your User\Documents\neo4j>$WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/environment.ps1", (Get-Location).Path + "\scripts\environment.ps1")
+PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/windows/environment.ps1", (Get-Location).Path + "\scripts\environment.ps1")
 ```
 
 Do verify the sizes match up ...
@@ -201,12 +201,12 @@ Starting Neo4j!
 Setting the versions ... Done!
 Setting Java Environment for this session ... Done!
 Importing Neo4j Modules ... Done!
-2020-12-29 09:24:01.582+0000 INFO  Starting...
-2020-12-29 09:24:03.736+0000 INFO  ======== Neo4j 4.2.1 ========
-2020-12-29 09:24:06.211+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2020-12-29 09:24:12.635+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2020-12-29 09:24:13.184+0000 INFO  Remote interface available at http://localhost:7474/
-2020-12-29 09:24:13.185+0000 INFO  Started.
+2021-01-11 05:22:24.658+0000 INFO  Starting...
+2021-01-11 05:22:26.697+0000 INFO  ======== Neo4j 4.2.2 ========
+2021-01-11 05:22:36.031+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2021-01-11 05:22:36.233+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2021-01-11 05:22:36.787+0000 INFO  Remote interface available at http://localhost:7474/
+2021-01-11 05:22:36.788+0000 INFO  Started.
 ```
 
 **Enjoy!**
