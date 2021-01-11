@@ -72,7 +72,7 @@ Do check that the sizes match with yours !
 
 ## Three - Unpacking the softwares
 
-In this step both the java and and the neo4j softwares are unpacked. As in the previous step a small script (that you downloaded earlier) will be used to do that.
+In this step, everything that is compressed will be unpacked. Typically that's the Neo4j software, the Java software and the Graph Data Science zip.
 
 ```
 <machine>:neo4j <user>$ sh -x scripts/unpack.sh
