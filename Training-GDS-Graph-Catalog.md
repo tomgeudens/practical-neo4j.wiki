@@ -143,3 +143,50 @@ Examining the interaction projection ...
 ```
 CALL gds.graph.list('gds-interaction');
 ```
+
+Drop the interaction projection
+```
+CALL gds.graph.drop('gds-interaction');
+```
+
+And verify
+```
+CALL gds.graph.list();
+```
+
+A peek in the kitchen
+```
+CALL gds.debug.sysInfo();
+```
+
+## Native Projection versus Cypher Projection
+
+Always estimate required memory first
+```
+CALL gds.pageRank.stream.estimate({
+  nodeProjection: "Person",
+  relationshipProjection: {
+    INTERACTS: {
+      type: "INTERACTS",
+      orientation: "UNDIRECTED"
+    }
+  }	
+}) YIELD requiredMemory, nodeCount, relationshipCount
+RETURN *;
+```
+
+You want Jon Snow, I give you Jon Snow (for real now) ...
+```
+CALL gds.pageRank.stream({
+  nodeProjection: "Person",
+  relationshipProjection: {
+    INTERACTS: {
+      type: "INTERACTS",
+      orientation: "UNDIRECTED"
+    }
+  }	
+}) YIELD nodeId, score
+RETURN gds.util.asNode(nodeId).name AS name, score
+ORDER BY score DESC, name ASC
+LIMIT 20;
+```
