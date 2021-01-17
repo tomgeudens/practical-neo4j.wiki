@@ -8,3 +8,25 @@ Make sure you're in the correct database
 ```
 :use gameofthrones
 ```
+
+## Trying Mode I
+
+Always estimate required memory first
+```
+CALL gds.pageRank.stream.estimate({
+  nodeProjection: "Person",
+  relationshipProjection: "INTERACTS"	
+}) YIELD requiredMemory, nodeCount, relationshipCount
+RETURN *;
+```
+
+We want Jon Snow, we want Jon Snow ...
+```
+CALL gds.pageRank.stream({
+  nodeProjection: "Person",
+  relationshipProjection: "INTERACTS"	
+}) YIELD nodeId, score
+RETURN gds.util.asNode(nodeId).name AS name, score
+ORDER BY score DESC, name ASC
+LIMIT 10;
+```
