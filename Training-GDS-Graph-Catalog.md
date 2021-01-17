@@ -30,3 +30,116 @@ RETURN gds.util.asNode(nodeId).name AS name, score
 ORDER BY score DESC, name ASC
 LIMIT 10;
 ```
+
+## Trying Mode II
+
+Always estimate required memory first
+```
+CALL gds.pageRank.stream.estimate({
+  nodeQuery: "MATCH (p:Person) RETURN id(p) AS id",
+  relationshipQuery: "MATCH (p1:Person)-[]->(:Battle)<-[]-(p2:Person) RETURN id(p1) AS source, id(p2) AS target"	
+}) YIELD requiredMemory, nodeCount, relationshipCount
+RETURN *;
+```
+
+Let the brutes come out on top ...
+```
+CALL gds.pageRank.stream({
+  nodeQuery: "MATCH (p:Person) RETURN id(p) AS id",
+  relationshipQuery: "MATCH (p1:Person)-[]->(:Battle)<-[]-(p2:Person) RETURN id(p1) AS source, id(p2) AS target"	
+}) YIELD nodeId, score
+RETURN gds.util.asNode(nodeId).name AS name, score
+ORDER BY score DESC, name ASC
+LIMIT 10;
+```
+
+## Trying Mode III
+
+Always estimate required memory first
+```
+CALL gds.graph.create.cypher.estimate(
+  "MATCH (p:Person) RETURN id(p) AS id",
+  "MATCH (p1:Person)-[]->(:Battle)<-[]-(p2:Person) RETURN id(p1) AS source, id(p2) AS target"
+) YIELD requiredMemory, nodeCount, relationshipCount
+RETURN *;
+```
+
+Create the graph that can let the brutes come out on top ...
+```
+CALL gds.graph.create.cypher(
+  "gds-brutes",
+  "MATCH (p:Person) RETURN id(p) AS id",
+  "MATCH (p1:Person)-[]->(:Battle)<-[]-(p2:Person) RETURN id(p1) AS source, id(p2) AS target"
+) YIELD graphName, nodeCount, relationshipCount
+RETURN *;
+```
+
+Let the brutes come out on top ...
+```
+CALL gds.pageRank.stream('gds-brutes') YIELD nodeId, score
+RETURN gds.util.asNode(nodeId).name AS name, score
+ORDER BY score DESC, name ASC
+LIMIT 10;
+```
+
+And keep going ...
+```
+CALL gds.betweenness.stream('gds-brutes') YIELD nodeId, score
+RETURN gds.util.asNode(nodeId).name AS name, score
+ORDER BY score DESC, name ASC
+LIMIT 10;
+```
+
+## Trying Mode IV
+
+Always estimate required memory first
+```
+CALL gds.graph.create.estimate(
+  "Person",
+  "INTERACTS"
+) YIELD requiredMemory, nodeCount, relationshipCount
+RETURN *;
+```
+
+Create the graph that should get us Jon Snow ...
+```
+CALL gds.graph.create(
+  "gds-interaction",
+  "Person",
+  "INTERACTS"
+) YIELD graphName, nodeCount, relationshipCount
+RETURN *;
+```
+
+We want Jon Snow, we want Jon Snow ...
+```
+CALL gds.pageRank.stream('gds-interaction') YIELD nodeId, score
+RETURN gds.util.asNode(nodeId).name AS name, score
+ORDER BY score DESC, name ASC
+LIMIT 10;
+```
+
+And at last we get him ...
+```
+CALL gds.betweenness.stream('gds-interaction') YIELD nodeId, score
+RETURN gds.util.asNode(nodeId).name AS name, score
+ORDER BY score DESC, name ASC
+LIMIT 10;
+```
+
+## Graph Catalog Management
+
+I wonder what **list** does ...
+```
+CALL gds.graph.list();
+```
+
+Examining the brutes projection ...
+```
+CALL gds.graph.list('gds-brutes');
+```
+
+Examining the interaction projection ...
+```
+CALL gds.graph.list('gds-interaction');
+```
