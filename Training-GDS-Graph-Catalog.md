@@ -161,20 +161,6 @@ CALL gds.debug.sysInfo();
 
 ## Native Projection versus Cypher Projection
 
-Always estimate required memory first
-```
-CALL gds.pageRank.stream.estimate({
-  nodeProjection: "Person",
-  relationshipProjection: {
-    INTERACTS: {
-      type: "INTERACTS",
-      orientation: "UNDIRECTED"
-    }
-  }	
-}) YIELD requiredMemory, nodeCount, relationshipCount
-RETURN *;
-```
-
 You want Jon Snow, I give you Jon Snow (for real now) ...
 ```
 CALL gds.pageRank.stream({
