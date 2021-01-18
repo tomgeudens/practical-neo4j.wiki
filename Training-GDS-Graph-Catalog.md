@@ -176,3 +176,33 @@ RETURN gds.util.asNode(nodeId).name AS name, score
 ORDER BY score DESC, name ASC
 LIMIT 20;
 ```
+
+## Mutability
+
+Creating a bipartite graph for houses
+```
+CALL gds.graph.create('house-bipartite',
+    ['House','Person'],
+    { BELONGS_TO: { type: 'BELONGS_TO', orientation: 'REVERSE'}});
+```
+
+How similar are the houses ... 5% is the minimum
+```
+CALL gds.nodeSimilarity.mutate('house-bipartite', {
+    similarityCutoff: 0.05,
+    mutateRelationshipType: 'SIMILAR',
+    mutateProperty: 'score'
+});
+```
+
+Do these communities make sense?
+```
+CALL gds.louvain.write('house-bipartite', { writeProperty: 'community'});
+```
+
+Show time
+```
+MATCH (h:House)
+WITH h.community as community, count(*) as members, collect(h.name) as membernames
+RETURN * ORDER BY members DESC LIMIT 10;
+```
