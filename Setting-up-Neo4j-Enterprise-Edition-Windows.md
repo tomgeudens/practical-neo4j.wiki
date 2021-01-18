@@ -4,7 +4,7 @@
 
 **Last Update**: 2021/01/11 - Neo4j Server 4.2.2
 
-**Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.1.0](https://github.com/PowerShell/PowerShell/releases/download/v7.1.0/PowerShell-7.1.0-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 3 and up is usually fine).
+**Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.1.1](https://github.com/PowerShell/PowerShell/releases/download/v7.1.1/PowerShell-7.1.1-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 3 and up is usually fine).
 
 ## One - Location Location Location
 
@@ -14,7 +14,7 @@ This document will assume everything (software, installation, database) is going
 PS C:\Users\Your User> $PSVersionTable
 Name                           Value
 ----                           -----
-PSVersion                      7.1.0
+PSVersion                      7.1.1
 ...
 PS C:\Users\Your User> cd .\Documents\
 PS C:\Users\Your User\Documents> mkdir neo4j
@@ -52,7 +52,7 @@ PS C:\Users\Your User\Documents\neo4j> dir .\scripts\
 ...   2671 download.ps1
 ...    251 environment.ps1
 ...   1857 move.ps1
-...   2168 settings.ps1
+...   2219 settings.ps1
 ...    798 start.ps1
 ...   1496 unpack.ps1
 ...    217 version.ps1
