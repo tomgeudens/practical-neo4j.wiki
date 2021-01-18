@@ -24,8 +24,8 @@ PS C:\Users\Your User\Documents\neo4j>
 In this step a subfolder **dump** will be created and the following files will be put into it :
 What | Location
 ---- | --------
-Game Of Thrones GDS Dump | [dump/gds_gameofthrones.dump](https://github.com/tomgeudens/practical-neo4j/raw/master/data/gds_gameofthrones.dump)
-Paysim GDS Dump | [dump/gds_paysim.dump](https://github.com/tomgeudens/practical-neo4j/raw/master/data/gds_paysim.dump)
+Game Of Thrones GDS Dump | [dump\gds_gameofthrones.dump](https://github.com/tomgeudens/practical-neo4j/raw/master/data/gds_gameofthrones.dump)
+Paysim GDS Dump | [dump\gds_paysim.dump](https://github.com/tomgeudens/practical-neo4j/raw/master/data/gds_paysim.dump)
 
 The instructions below will accomplish this
 ```

@@ -39,7 +39,7 @@ Do verify the sizes match up ...
 ... 1101 ... download.sh
 ...  188 ... environment.sh
 ...  400 ... move.sh
-... 1566 ... settings.sh
+... 1669 ... settings.sh
 ...  618 ... unpack.sh
 ...  142 ... version.sh
 ```

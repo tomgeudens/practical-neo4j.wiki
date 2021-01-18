@@ -1,0 +1,88 @@
+**Context**: This document provides the instructions to do a manual setup of the databases for the **Graph Data Science** training. 
+
+**Prerequisite**: The document will assume you have done a [Setup Neo4j Enterprise on Linux (4.2)](https://github.com/tomgeudens/practical-neo4j/wiki/Setting-up-Neo4j-Enterprise-Edition-Linux) and have an instance running.
+
+**Version**: this document is current for version **4.2.2**
+
+**Last Update**: 2021/01/18 - Creation of this document
+
+## One - Location Location Location
+While the database is running in one shell window, we are going to position ourselves in a **second** window. This document will assume you did the installation in **/home/<your user>**, please adapt the instructions to your installation folder if necessary.
+
+```
+<user>@<machine>:~$ cd neo4j
+<user>@<machine>:~/neo4j$ ls -l
+total 16
+... install
+... neo4j-enterprise-4.2.2
+... scripts
+... zulu11.43.55-ca-jre11.0.9.1-linux_x64
+```
+
+## Two - Downloading the database dumps
+In this step a subfolder **dump** will be created and the following files will be put into it :
+What | Location
+---- | --------
+Game Of Thrones GDS Dump | [dump/gds_gameofthrones.dump](https://github.com/tomgeudens/practical-neo4j/raw/master/data/gds_gameofthrones.dump)
+Paysim GDS Dump | [dump/gds_paysim.dump](https://github.com/tomgeudens/practical-neo4j/raw/master/data/gds_paysim.dump)
+
+The instructions below will accomplish this
+```
+<user>@<machine>:~/neo4j$ mkdir dump
+<user>@<machine>:~/neo4j$ wget -O "dump/gds_gameofthrones.dump" https://github.com/tomgeudens/practical-neo4j/raw/master/data/gds_gameofthrones.dump
+<user>@<machine>:~/neo4j$ wget -O "dump/gds_paysim.dump" https://github.com/tomgeudens/practical-neo4j/raw/master/data/gds_paysim.dump
+```
+
+Do check that the sizes match with yours !
+
+```
+<user>@<machine>:~/neo4j$ ls -l dump
+...  2830323 ... gds_gameofthrones.dump
+... 74003647 ... gds_paysim.dump
+```
+
+## Three - Loading the dumps
+The beauty of the Neo4j 4.x release is that we can create new databases on the fly and load them offline. And that's exactly what we are going to do now ... Make sure to verify your counts match up with what is shown here!
+
+```
+<user>@<machine>:~/neo4j$ . ./scripts/environment.sh
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.2/bin/neo4j-admin load --from=dump/gds_gameofthrones.dump --database=gameofthrones
+Done: 81 files, 21.12MiB processed.
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.2/bin/neo4j-admin load --from=dump/gds_paysim.dump --database=paysim
+Done: 108 files, 314.2MiB processed.
+
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.2/bin/cypher-shell -u neo4j -p trinity -d system "CREATE DATABASE gameofthrones;"
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.2/bin/cypher-shell -u neo4j -p trinity -d system "CREATE DATABASE paysim;"
+
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.2/bin/cypher-shell -u neo4j -p trinity -d gameofthrones "MATCH () RETURN count(*);"
++----------+
+| count(*) |
++----------+
+| 2642     |
++----------+
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.2/bin/cypher-shell -u neo4j -p trinity -d paysim "MATCH () RETURN count(*);"
++----------+
+| count(*) |
++----------+
+| 332948   |
++----------+
+```
+
+You can now exit this shell, the running instance (leave that one running obviously) is ready (and waiting) for the **Graph Data Science** training.
+
+
+## Verify Browser Guide access
+We'll quickly test if you have access to the browser guides that'll be used during the training. If you did the above installation, the Neo4j Browser itself will allow it, but your organization may restrict access in other ways.
+
+Fire up a regular webbrowser (a recent Chrome, Firefox or Microsoft Edge are all fine, Microsoft IE and Safari may give issues) and browse to your [running instance](http://localhost:7474). Log on to the default database.
+
+Paste the following (complete command with colon included, that's **not** a url) in the Neo4j Browser 
+```
+:play http://neo4jguides.tomgeudens.io
+```
+and run that command ...
+
+If it worked ... great. You might want to explore the instructions in there as well.
+If it didn't work ... no worries, we'll have a few other ways to get you executing commands.
+
+**Enjoy!**
