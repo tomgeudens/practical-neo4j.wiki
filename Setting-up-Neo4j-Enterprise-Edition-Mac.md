@@ -119,7 +119,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 <machine>:neo4j <user>$ sh -x scripts/settings.sh
 Changed password for user 'neo4j'.
 
-<machine>:neo4j <user>$ tail -n 12 neo4j-enterprise-4.2.2/conf/neo4j.conf
+<machine>:neo4j <user>$ tail -n 13 neo4j-enterprise-4.2.2/conf/neo4j.conf
 metrics.enabled=true
 metrics.csv.enabled=false
 metrics.prometheus.enabled=false
@@ -132,6 +132,7 @@ dbms.memory.heap.initial_size=2g
 dbms.memory.heap.max_size=2g
 dbms.memory.pagecache.size=1g
 dbms.tx_log.rotation.retention_policy=1G size
+browser.remote_content_hostname_whitelist=*
 
 <machine>:neo4j <user>$ cat neo4j-enterprise-4.2.2/conf/apoc.conf 
 apoc.export.file.enabled=true

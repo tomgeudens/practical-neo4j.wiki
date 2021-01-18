@@ -119,7 +119,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 WARNING: Max 1024 open files allowed, minimum of 40000 recommended. See the Neo4j manual.
 Changed password for user 'neo4j'.
 
-<user>@<machine>:~/neo4j$ tail -n 12 neo4j-enterprise-4.2.2/conf/neo4j.conf 
+<user>@<machine>:~/neo4j$ tail -n 13 neo4j-enterprise-4.2.2/conf/neo4j.conf 
 metrics.enabled=true
 metrics.csv.enabled=false
 metrics.prometheus.enabled=false
@@ -132,6 +132,7 @@ dbms.memory.heap.initial_size=2g
 dbms.memory.heap.max_size=2g
 dbms.memory.pagecache.size=1g
 dbms.tx_log.rotation.retention_policy=1G size
+browser.remote_content_hostname_whitelist=*
 
 <user>@<machine>:~/neo4j$ cat neo4j-enterprise-4.2.2/conf/apoc.conf 
 apoc.export.file.enabled=true

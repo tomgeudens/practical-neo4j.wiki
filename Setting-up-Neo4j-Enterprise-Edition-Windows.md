@@ -175,6 +175,7 @@ Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.2\conf
          * dbms.memory.heap.max_size=2g
          * dbms.memory.pagecache.size=1g
          * dbms.tx_log.rotation.retention_policy=1G size
+         * browser.remote_content_hostname_whitelist=*
 Done!
 Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.2\conf\apoc.conf
          * apoc.export.file.enabled=true
