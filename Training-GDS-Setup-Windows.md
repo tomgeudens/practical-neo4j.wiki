@@ -75,4 +75,19 @@ PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.2\bin\cypher-shell
 
 You can now exit this **powershell** window, the running instance (leave that one running obviously) is ready (and waiting) for the **Graph Data Science** training.
 
+
+## Verify Browser Guide access
+We'll quickly test if you have access to the browser guides that'll be used during the training. If you did the above installation, the Neo4j Browser itself will allow it, but your organization may restrict access in other ways.
+
+Fire up a regular webbrowser (a recent Chrome, Firefox or Microsoft Edge are all fine, Microsoft IE and Safari may give issues) and browse to your [running instance](http://localhost:7474). Log on to the default database.
+
+Paste the following (complete command with colon included, that's **not** a url) in the Neo4j Browser 
+```
+:play http://neo4jguides.tomgeudens.io
+```
+and run that command ...
+
+If it worked ... great. You might want to explore the instructions in there as well.
+If it didn't work ... no worries, we'll have a few other ways to get you executing commands.
+
 **Enjoy!**
