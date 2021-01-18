@@ -12,7 +12,6 @@ While the database is running in one shell window, we are going to position ours
 ```
 <user>@<machine>:~$ cd neo4j
 <user>@<machine>:~/neo4j$ ls -l
-total 16
 ... install
 ... neo4j-enterprise-4.2.2
 ... scripts
