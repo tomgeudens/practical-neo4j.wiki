@@ -77,7 +77,6 @@ CALL gds.alpha.shortestPath.stream({
    relationshipProjection: {
         INTERACTS_SEASON4: {
             type: 'INTERACTS_4',
-            properties: 'weight',
             orientation: 'UNDIRECTED'}},
     startNode: start,
     endNode: end}) YIELD nodeId, cost
@@ -134,6 +133,6 @@ RETURN
  gds.alpha.linkprediction.preferentialAttachment(n1, n2, {relationshipQuery:book}) AS pa_score,
  gds.alpha.linkprediction.adamicAdar(n1, n2, {relationshipQuery:book}) AS aa_score,
  gds.alpha.linkprediction.resourceAllocation(n1, n2, {relationshipQuery:book}) AS ra_score,
- gds.alpha.linkprediction.totalNeighbors(n1, n2, {relationshipQuery:book}) AS tn_score
+ gds.alpha.linkprediction.totalNeighbors(n1, n2, {relationshipQuery:book}) AS tn_score,
  book
 ```
