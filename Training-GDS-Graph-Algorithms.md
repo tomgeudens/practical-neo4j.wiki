@@ -121,3 +121,19 @@ RETURN path;
 ```
 
 ## Link Prediction
+
+Evolution of the relationship between Jon and Daenerys
+```
+CALL db.relationshipTypes()
+YIELD relationshipType as book
+WITH book WHERE book STARTS WITH 'INTERACTS_'
+MATCH (n1:Person{name:'Daenerys Targaryen'})
+MATCH (n2:Person{name:'Jon Snow'})
+RETURN 
+ gds.alpha.linkprediction.commonNeighbors(n1, n2, {relationshipQuery:book}) AS cn_score,
+ gds.alpha.linkprediction.preferentialAttachment(n1, n2, {relationshipQuery:book}) AS pa_score,
+ gds.alpha.linkprediction.adamicAdar(n1, n2, {relationshipQuery:book}) AS aa_score,
+ gds.alpha.linkprediction.resourceAllocation(n1, n2, {relationshipQuery:book}) AS ra_score,
+ gds.alpha.linkprediction.totalNeighbors(n1, n2, {relationshipQuery:book}) AS tn_score
+ book
+```
