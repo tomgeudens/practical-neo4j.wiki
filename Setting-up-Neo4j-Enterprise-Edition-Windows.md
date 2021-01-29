@@ -87,16 +87,16 @@ PS C:\Users\Your User\Documents\neo4j> .\scripts\download.ps1
 Downloading - there is no progress indicator! Please be patient!
 Setting the versions ... Done!
 Creating 'install' folder ... Done!
-neo4j to: C:\Users\Tom Geudens\Documents\neo4j\install\neo4j-enterprise-4.2.3-windows.zip  ... Done!
-jre to: C:\Users\Tom Geudens\Documents\neo4j\install\zulu11.45.27-ca-jre11.0.10-win_x64.zip  ... Done!
-gds to: C:\Users\Tom Geudens\Documents\neo4j\install\neo4j-graph-data-science-1.4.1-standalone.zip  ... Done!
-apoc to: C:\Users\Tom Geudens\Documents\neo4j\install\apoc-4.2.0.1-all.jar  ... Done!
-apoccouchbase to: C:\Users\Tom Geudens\Documents\neo4j\install\apoc-couchbase-dependencies-4.2.0.1.jar  ... Done!
-apocemail to: C:\Users\Tom Geudens\Documents\neo4j\install\apoc-email-dependencies-4.2.0.1.jar  ... Done!
-apocmongodb to: C:\Users\Tom Geudens\Documents\neo4j\install\apoc-mongodb-dependencies-4.2.0.1.jar  ... Done!
-apocnlp to: C:\Users\Tom Geudens\Documents\neo4j\install\apoc-nlp-dependencies-4.2.0.1.jar  ... Done!
-apocxls to: C:\Users\Tom Geudens\Documents\neo4j\install\apoc-xls-dependencies-4.2.0.1.jar  ... Done!
-apoclicense to: C:\Users\Tom Geudens\Documents\neo4j\install\license-dependency.json  ... Done!
+neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-4.2.3-windows.zip  ... Done!
+jre to: C:\Users\Your User\Documents\neo4j\install\zulu11.45.27-ca-jre11.0.10-win_x64.zip  ... Done!
+gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-1.4.1-standalone.zip  ... Done!
+apoc to: C:\Users\Your User\Documents\neo4j\install\apoc-4.2.0.1-all.jar  ... Done!
+apoccouchbase to: C:\Users\Your User\Documents\neo4j\install\apoc-couchbase-dependencies-4.2.0.1.jar  ... Done!
+apocemail to: C:\Users\Your User\Documents\neo4j\install\apoc-email-dependencies-4.2.0.1.jar  ... Done!
+apocmongodb to: C:\Users\Your User\Documents\neo4j\install\apoc-mongodb-dependencies-4.2.0.1.jar  ... Done!
+apocnlp to: C:\Users\Your User\Documents\neo4j\install\apoc-nlp-dependencies-4.2.0.1.jar  ... Done!
+apocxls to: C:\Users\Your User\Documents\neo4j\install\apoc-xls-dependencies-4.2.0.1.jar  ... Done!
+apoclicense to: C:\Users\Your User\Documents\neo4j\install\license-dependency.json  ... Done!
 
 Downloading Complete
 ```
@@ -130,9 +130,9 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 PS C:\Users\Your User\Documents\neo4j> .\scripts\unpack.ps1
 Unpacking the downloads...
 Setting the versions ... Done!
-Unpacking neo4j to: C:\Users\Tom Geudens\Documents\neo4j\  ... Done!
-Unpacking jre to: C:\Users\Tom Geudens\Documents\neo4j\  ... Done!
-Unpacking gds to: C:\Users\Tom Geudens\Documents\neo4j\install  ... Done!
+Unpacking neo4j to: C:\Users\Your User\Documents\neo4j\  ... Done!
+Unpacking jre to: C:\Users\Your User\Documents\neo4j\  ... Done!
+Unpacking gds to: C:\Users\Your User\Documents\neo4j\install  ... Done!
 
 Unpacking Complete
 ```
@@ -144,14 +144,14 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 PS C:\Users\Your User\Documents\neo4j> .\scripts\move.ps1
 Moving the plugins...
 Setting the versions ... Done!
-Moving gds to: C:\Users\Tom Geudens\Documents\neo4j\neo4j-enterprise-4.2.3\plugins  ... Done!
-Moving apoc to: C:\Users\Tom Geudens\Documents\neo4j\neo4j-enterprise-4.2.3\plugins  ... Done!
-Moving apoccouchbase to: C:\Users\Tom Geudens\Documents\neo4j\neo4j-enterprise-4.2.3\plugins  ... Done!
-Moving apocemail to: C:\Users\Tom Geudens\Documents\neo4j\neo4j-enterprise-4.2.3\plugins  ... Done!
-Moving apocmongodb to: C:\Users\Tom Geudens\Documents\neo4j\neo4j-enterprise-4.2.3\plugins  ... Done!
-Moving apocnlp to: C:\Users\Tom Geudens\Documents\neo4j\neo4j-enterprise-4.2.3\plugins  ... Done!
-Moving apocxls to: C:\Users\Tom Geudens\Documents\neo4j\neo4j-enterprise-4.2.3\plugins  ... Done!
-Moving apoclicense to: C:\Users\Tom Geudens\Documents\neo4j\neo4j-enterprise-4.2.3\plugins  ... Done!
+Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.3\plugins  ... Done!
+Moving apoc to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.3\plugins  ... Done!
+Moving apoccouchbase to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.3\plugins  ... Done!
+Moving apocemail to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.3\plugins  ... Done!
+Moving apocmongodb to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.3\plugins  ... Done!
+Moving apocnlp to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.3\plugins  ... Done!
+Moving apocxls to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.3\plugins  ... Done!
+Moving apoclicense to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.3\plugins  ... Done!
 
 Moving Complete
 ```
