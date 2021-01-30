@@ -49,9 +49,9 @@ Do verify the sizes match up ...
 PS C:\Users\Your User\Documents\neo4j> dir .\scripts\
 ... Length Name
 ... ------ ----
-...   2671 download.ps1
+...   2889 download.ps1
 ...    251 environment.ps1
-...   1857 move.ps1
+...   2034 move.ps1
 ...   2219 settings.ps1
 ...    798 start.ps1
 ...   1496 unpack.ps1
