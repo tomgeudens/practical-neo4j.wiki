@@ -49,3 +49,49 @@ MATCH ()-[ai:ACTED_IN {roles: ["Mr. White"]}]-() RETURN ai
 MATCH (x)-[ai:ACTED_IN {roles: ["Mr. White"]}]-(y) RETURN x.name, x.title, ai.roles, y.name, y.title
 ```
 
+## Lock & Load
+
+Inspection - Expected number of Movie nodes
+```
+LOAD CSV FROM 'http://data.neo4j.com/intro/movies/movies.csv'
+AS row
+RETURN count(*);
+```
+
+Inspection - Expected number of Person nodes
+```
+LOAD CSV FROM 'http://data.neo4j.com/intro/movies/people.csv'
+AS row 
+RETURN count(*);
+```
+
+Inspection - Expected number of DIRECTED relationships
+```
+LOAD CSV FROM 'http://data.neo4j.com/intro/movies/directors.csv' AS row 
+RETURN count(*);
+```
+
+Inspection - Expected number of ACTED_IN relationships
+```
+LOAD CSV FROM 'http://data.neo4j.com/intro/movies/actors.csv' AS row 
+RETURN count(*);
+```
+
+Inspection - Visually
+```
+LOAD CSV FROM 'http://data.neo4j.com/intro/movies/movies.csv' AS row 
+RETURN * LIMIT 5;
+```
+
+Inspection - Visually ... WITH HEADERS
+```
+LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/movies.csv' AS row
+RETURN row, keys(row) LIMIT 5;
+```
+
+Inspection - Casting
+```
+LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/movies.csv' AS row
+RETURN row.title as title, toInteger(row.released) as released, row.tagline as tagline
+ORDER BY released DESC LIMIT 10;
+```
