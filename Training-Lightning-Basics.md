@@ -95,3 +95,90 @@ LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/movies.csv' AS ro
 RETURN row.title as title, toInteger(row.released) as released, row.tagline as tagline
 ORDER BY released DESC LIMIT 10;
 ```
+
+Bulk loading done wrong
+```
+LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/movies.csv' AS row
+CREATE (m:Movie {title: row.title, released: toInteger(row.released), tagline: row.tagline})
+RETURN m;
+```
+
+Cleanup
+```
+CALL apoc.periodic.commit(
+ "MATCH ()-[r]->() WITH r LIMIT $limit DELETE r RETURN count(*)",
+ {limit:20000}
+);
+CALL apoc.periodic.commit(
+ "MATCH (n) WITH n LIMIT $limit DELETE n RETURN count(*)",
+ {limit:20000}
+);
+```
+
+Schema first
+```
+CREATE CONSTRAINT uc_Movie_title ON (m:Movie) ASSERT m.title IS UNIQUE;
+CREATE CONSTRAINT uc_Person_name ON (p:Person) ASSERT p.name IS UNIQUE;
+```
+
+Movie nodes
+```
+LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/movies.csv' AS row
+CREATE (:Movie {title: row.title, released: toInteger(row.released), tagline: row.tagline});
+```
+
+Check Movie nodes
+```
+MATCH (:Movie) RETURN count(*);
+```
+
+Person nodes
+```
+LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/people.csv' AS row
+CREATE (:Person {name: row.name, born: toInteger(row.born)});
+```
+
+Check Person nodes
+```
+MATCH (:Person) RETURN count(*);
+```
+
+DIRECTED relationships
+```
+LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/directors.csv' AS row
+MATCH (p:Person {name: row.person })
+MATCH (m:Movie {title: row.movie})
+MERGE (p)-[:DIRECTED]->(m);
+```
+
+Check DIRECTED relationships
+```
+MATCH ()-[:DIRECTED]->() RETURN count(*);
+```
+
+ACTED_IN relationships
+```
+LOAD CSV WITH HEADERS FROM 'http://data.neo4j.com/intro/movies/actors.csv'
+AS row
+MATCH (p:Person {name: row.person })
+MATCH (m:Movie {title: row.movie})
+MERGE (p)-[actedIn:ACTED_IN]->(m)
+ON CREATE SET actedIn.roles = split(row.roles,';');
+```
+
+Check ACTED_IN relationships
+```
+MATCH ()-[:ACTED_IN]->() RETURN count(*);
+```
+
+Something weird going on here ...
+```
+MATCH(p:Person {name: "Tom Hanks"})-[ai:ACTED_IN]-(m:Movie) RETURN p,ai,m;
+```
+
+Something's Gotta Give
+```
+MATCH (m:Movie) WHERE m.title STARTS WITH "Something"
+RETURN m, keys(m);
+```
+
