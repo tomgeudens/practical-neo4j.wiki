@@ -43,12 +43,6 @@ Type :help for a list of available commands or :exit to exit the shell.
 Note that Cypher queries must end with a semicolon.
 
 neo4j@system> SHOW DATABASES;
-+------------------------------------------------------------------------------------------------+
-| name     | address          | role         | requestedStatus | currentStatus | error | default |
-+------------------------------------------------------------------------------------------------+
-| "neo4j"  | "localhost:7687" | "standalone" | "online"        | "online"      | ""    | TRUE    |
-| "system" | "localhost:7687" | "standalone" | "online"        | "online"      | ""    | FALSE   |
-+------------------------------------------------------------------------------------------------+
 
 neo4j@system> :quit
 
