@@ -171,9 +171,7 @@ MATCH (m:Movie) WHERE m.title = "Something's Gotta Give" RETURN m;
 
 ### Relationships
 
-**DIRECTED**
-
-Just did it once here, ignore the auto unless you're in the Neo4j Browser ...
+**DIRECTED** (Just did it once here, ignore the auto unless you're in the Neo4j Browser ...)
 ```
 :auto
 USING PERIODIC COMMIT
