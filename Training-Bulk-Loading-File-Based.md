@@ -178,7 +178,7 @@ USING PERIODIC COMMIT
 LOAD CSV WITH HEADERS FROM 'file:///movies/directors.csv' AS row
 MATCH  (p:Person {name: row.person })
 MATCH  (m:Movie  {title: row.movie})
-MERGE (p)-[:DIRECTED]->(m)
+MERGE (p)-[:DIRECTED]->(m);
 ```
 
 **ACTED_IN**
