@@ -105,12 +105,24 @@ CREATE (m:Movie {title: row.title, released: toInteger(row.released), tagline: r
 RETURN m;
 ```
 
+And cleans up in a strange way ...
+```
+CALL apoc.periodic.commit(
+ "MATCH ()-[r]->() WITH r LIMIT $limit DELETE r RETURN count(*)",
+ {limit:20000}
+);
+CALL apoc.periodic.commit(
+ "MATCH (n) WITH n LIMIT $limit DELETE n RETURN count(*)",
+ {limit:20000}
+);
+```
+
 ### Schema
 
 Neo4j has schema ... you didn't see that coming, right?
 ```
-CREATE CONSTRAINT cu_Movie_title ON (m:Movie) ASSERT m.title IS UNIQUE;
-CREATE CONSTRAINT cu_Person_name ON (p:Person) ASSERT p.name IS UNIQUE;
+CREATE CONSTRAINT uc_Movie_title ON (m:Movie) ASSERT m.title IS UNIQUE;
+CREATE CONSTRAINT uc_Person_name ON (p:Person) ASSERT p.name IS UNIQUE;
 CREATE INDEX i_Movie_tagline FOR (m:Movie) ON (m.tagline);
 
 CALL db.constraints();
