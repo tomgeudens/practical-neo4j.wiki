@@ -140,8 +140,7 @@ CREATE (:Movie {title: row.title, released: toInteger(row.released), tagline: ro
 if that doesn't work then listen to the trainer **explain** it first, then do this (Neo4j Browser only)
 
 ```
-:auto
-USING PERIODIC COMMIT
+:auto USING PERIODIC COMMIT
 LOAD CSV WITH HEADERS FROM 'file:///movies/movies.csv' AS row
 CREATE (:Movie {title: row.title, released: toInteger(row.released), tagline: row.tagline});
 ```
@@ -155,8 +154,7 @@ CREATE (:Person {name: row.name, born: toInteger(row.born)});
 or 
 
 ```
-:auto
-USING PERIODIC COMMIT
+:auto USING PERIODIC COMMIT
 LOAD CSV WITH HEADERS FROM 'file:///movies/people.csv' AS row
 CREATE (:Person {name: row.name, born: toInteger(row.born)});
 ```
@@ -173,8 +171,7 @@ MATCH (m:Movie) WHERE m.title = "Something's Gotta Give" RETURN m;
 
 **DIRECTED** (Just did it once here, ignore the auto unless you're in the Neo4j Browser ...)
 ```
-:auto
-USING PERIODIC COMMIT
+:auto USING PERIODIC COMMIT
 LOAD CSV WITH HEADERS FROM 'file:///movies/directors.csv' AS row
 MATCH  (p:Person {name: row.person })
 MATCH  (m:Movie  {title: row.movie})
@@ -183,8 +180,7 @@ MERGE (p)-[:DIRECTED]->(m);
 
 **ACTED_IN**
 ```
-:auto
-USING PERIODIC COMMIT
+:auto USING PERIODIC COMMIT
 LOAD CSV WITH HEADERS FROM 'file:///movies/actors.csv' AS row
 MATCH  (p:Person {name: row.person })
 MATCH  (m:Movie  {title: row.movie})
