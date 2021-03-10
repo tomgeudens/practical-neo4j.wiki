@@ -1,13 +1,16 @@
 **Context**: Cut-and-paste commands for the **Cypher** training.
 
-**Prerequisite**: This document will assume you have a Neo4j instance running and are connected to it either with the Neo4j Browser or the Neo4j Cypher Shell. You also need to have the movies database loaded and active (see [Bulk Loading](https://github.com/tomgeudens/practical-neo4j/wiki/Training-Bulk-Loading-HTTP-Based) scripts).
+**Prerequisite**: This document will assume you have a Neo4j instance running and are connected to it either with the Neo4j Browser or the Neo4j Cypher Shell. You also need to have the movies database loaded and active (see [Bulk Loading](https://github.com/tomgeudens/practical-neo4j/wiki/Training-Bulk-Loading-File-Based) scripts).
 
 ## Pattern & Projection
 
 You could have a projection without a pattern ... but it's rarely useful
 ```
 RETURN "just a projection" AS YesThisWorks;
+```
 
+Pattern and projection ... much better
+```
 MATCH (p:Person {name: "Tom Hanks"})
 RETURN p;
 ```
@@ -16,17 +19,17 @@ RETURN p;
 
 Are these three the same? They **look** like they should be ...
 ```
-MATCH (p1:Person {name: "Tom Hanks"})-[:ACTED_IN]-(m:Movie)-[:ACTED_IN]-(p2:Person),
-(m)-[:ACTED_IN]-(p3:Person)
+MATCH (p1:Person {name: "Tom Hanks"})-[:ACTED_IN]->(m:Movie)<-[:ACTED_IN]-(p2:Person),
+(m)<-[:ACTED_IN]-(p3:Person)
 RETURN p1.name, p2.name, p3.name;
 
-MATCH (p1:Person {name: "Tom Hanks"})-[:ACTED_IN]-(m:Movie)-[:ACTED_IN]-(p2:Person)
-MATCH (m)-[:ACTED_IN]-(p3:Person)
+MATCH (p1:Person {name: "Tom Hanks"})-[:ACTED_IN]->(m:Movie)<-[:ACTED_IN]-(p2:Person)
+MATCH (m)<-[:ACTED_IN]-(p3:Person)
 RETURN p1.name, p2.name, p3.name;
 
-MATCH (p1:Person {name: "Tom Hanks"})-[:ACTED_IN]-(m:Movie)
-MATCH (m)-[:ACTED_IN]-(p2:Person)
-MATCH (m)-[:ACTED_IN]-(p3:Person)
+MATCH (p1:Person {name: "Tom Hanks"})-[:ACTED_IN]->(m:Movie)
+MATCH (m)<-[:ACTED_IN]-(p2:Person)
+MATCH (m)<-[:ACTED_IN]-(p3:Person)
 RETURN p1.name, p2.name, p3.name;
 ```
 
@@ -34,7 +37,7 @@ RETURN p1.name, p2.name, p3.name;
 
 This is how you control what a Cypher query delivers to your application!
 ```
-MATCH (p:Person {name: "Tom Hanks"})-[a:ACTED_IN]-(m:Movie)
+MATCH (p:Person {name: "Tom Hanks"})-[a:ACTED_IN]->(m:Movie)
 RETURN {name: p.name, randomrole: apoc.coll.randomItem(a.roles), title: m.title} as result;
 ```
 
@@ -58,7 +61,7 @@ RETURN p.name;
 // Does not work ...
 MATCH (p:Person)
 WHERE EXISTS( (p)-[:DIRECTED]->(m) )
-RETURN p.name, m.title
+RETURN p.name, m.title;
 
 ```
 
@@ -75,8 +78,8 @@ RETURN p.name;
 
 You'll see this **a lot**
 ```
-MATCH (p1:Person {name: "Tom Hanks"})-[:ACTED_IN]-(m:Movie)-[:ACTED_IN]-(p2:Person)
-MATCH (m)-[:ACTED_IN]-(p3:Person)
+MATCH (p1:Person {name: "Tom Hanks"})-[:ACTED_IN]->(m:Movie)<-[:ACTED_IN]-(p2:Person)
+MATCH (m)<-[:ACTED_IN]-(p3:Person)
 WHERE p1 <> p3 AND p2 <> p3
 RETURN p1.name, p2.name, p3.name;
 ```
@@ -114,13 +117,16 @@ SKIP 1 LIMIT 2;
 
 ## Projection as you don't know it
 
-They seem to do the same, but do they?
+Dude, where's my GROUP BY?
 ```
 MATCH (m:Movie {title: "The Matrix"})<-[a:ACTED_IN]-(p:Person)
-RETURN m.title AS title, collect(p.name) AS cast, count(p) as sizecast
+RETURN m.title AS title, collect(p.name) AS cast, count(p) as sizecast;
+```
 
+So is this the **same** then?
+```
 MATCH (m:Movie {title: "The Matrix"})<-[a:ACTED_IN]-(p:Person)
-RETURN m.title AS title, m.released as released, collect(p.name) AS cast, count(p) as sizecast
+RETURN m.title AS title, m.released as released, collect(p.name) AS cast, count(p) as sizecast;
 ```
 
 *Did you notice **Emil Eifrem**, our fearless leader, injected himself into The Matrix again?*
@@ -140,12 +146,12 @@ WHERE size(cast) > 4
 RETURN title, released, cast, size(cast) as sizecast
 
 MATCH (m:Movie)<-[a:ACTED_IN]-(p:Person)
-WITH m, collect(p) as actors, avg(2020 - p.born) as averageageinmovie
+WITH m, collect(p) as actors, avg(2021 - p.born) as averageageinmovie
 UNWIND actors as actor
-RETURN m.title, actor.name, 2020 - actor.born as actorage,  2020 - actor.born - averageageinmovie as agegapinmovie
+RETURN m.title, actor.name, 2021 - actor.born as actorage,  2021 - actor.born - averageageinmovie as agegapinmovie
 
 // don't execute
-LOAD CSV WITH HEADERS FROM "http://data.neo4j.com/intro/movies/people.csv" AS row
+LOAD CSV WITH HEADERS FROM "file:///movies/people.csv" AS row
 WITH row
 // rest of the query, doesn't matter, this is just an example, don't execute it
 ```
@@ -157,10 +163,10 @@ Before blindly cutting-and-pasting the second one, think for a moment, why doesn
 MATCH (p:Person)-[:ACTED_IN]->(m:Movie)
 WITH p, count(m) as acts
 MATCH (p)-[:DIRECTED]->(m:Movie)
-RETURN p.name, acts, count(m) as directs
+RETURN p.name, acts, count(m) as directs;
 
 MATCH (p:Person)
-RETURN p.name, size([(p)-[:ACTED_IN]->(m:Movie) | m]) as acts, size([(p)-[:DIRECTED]->(m:Movie) | m]) as directs
+RETURN p.name, size([(p)-[:ACTED_IN]->(m:Movie) | m]) as acts, size([(p)-[:DIRECTED]->(m:Movie) | m]) as directs;
 ```
 
 ## Please don't
@@ -171,7 +177,7 @@ MATCH (p:Person)
 OPTIONAL MATCH (p)-[:ACTED_IN]->(m:Movie)
 WITH p, count(m) as acts
 OPTIONAL MATCH (p)-[:DIRECTED]->(m:Movie)
-RETURN p.name, acts, count(m) as directs
+RETURN p.name, acts, count(m) as directs;
 ```
 
 ## Create
