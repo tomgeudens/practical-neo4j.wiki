@@ -1,8 +1,8 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **3.5.25**
+**Version**: this document is current for version **3.5.26**
 
-**Last Update**: 2020/12/30 - Update for Neo4j Server 3.5.25
+**Last Update**: 2020/03/11 - Update for Neo4j Server 3.5.26, jre 8.0.282
 
 ## One - Location Location Location
 
@@ -49,8 +49,8 @@ In this step a subfolder **install** will be created and the following softwares
 
 What | Location
 ---- | --------
-Java JRE | [install/zulu8.50.0.51-ca-jre8.0.275-linux_x64.tar.gz](https://cdn.azul.com/zulu/bin/zulu8.50.0.51-ca-jre8.0.275-linux_x64.tar.gz)
-Neo4j Enterprise Server | [install/neo4j-enterprise-3.5.25-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-3.5.25-unix.tar.gz)
+Java JRE | [install/zulu8.52.0.23-ca-jre8.0.282-linux_x64.tar.gz](https://cdn.azul.com/zulu/bin/zulu8.52.0.23-ca-jre8.0.282-linux_x64.tar.gz)
+Neo4j Enterprise Server | [install/neo4j-enterprise-3.5.26-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-3.5.26-unix.tar.gz)
 APOC library | [install/apoc-3.5.0.15-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.15/apoc-3.5.0.15-all.jar)
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-3.5.0.15.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.15/apoc-mongodb-dependencies-3.5.0.15.jar)
 GDS library | [install/neo4j-graph-data-science-1.1.6-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.1.6-standalone.zip)
@@ -62,9 +62,9 @@ The instructions below will use a simple script to accomplish this. Note that th
 <user>@<machine>:~/neo4j$ ls -l install/
 ...  15950737 ... apoc-3.5.0.15-all.jar
 ...   1483697 ... apoc-mongodb-dependencies-3.5.0.15.jar
-... 170205057 ... neo4j-enterprise-3.5.25-unix.tar.gz
+... 161664798 ... neo4j-enterprise-3.5.26-unix.tar.gz
 ...   4539271 ... neo4j-graph-data-science-1.1.6-standalone.zip
-...  43345177 ... zulu8.50.0.51-ca-jre8.0.275-linux_x64.tar.gz
+...  45346779 ... zulu8.52.0.23-ca-jre8.0.282-linux_x64.tar.gz
 ```
 
 Do check that the sizes match with yours !
@@ -75,15 +75,15 @@ In this step both the java and and the neo4j softwares are unpacked. As in the p
 
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
-+ tar -xzf install/zulu8.50.0.51-ca-jre8.0.275-linux_x64.tar.gz
-+ tar -xzf install/neo4j-enterprise-3.5.25-unix.tar.gz
++ tar -xzf install/zulu8.52.0.23-ca-jre8.0.282-linux_x64.tar.gz
++ tar -xzf install/neo4j-enterprise-3.5.26-unix.tar.gz
 + unzip -q install/neo4j-graph-data-science-1.1.6-standalone.zip -d install
 
 <user>@<machine>:~/neo4j$ ls -l
 ... install
-... neo4j-enterprise-3.5.25
+... neo4j-enterprise-3.5.26
 ... scripts
-... zulu8.50.0.51-ca-jre8.0.275-linux_x64
+... zulu8.52.0.23-ca-jre8.0.282-linux_x64
 ```
 
 ## Four - Move plugins in place
@@ -91,14 +91,14 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/move.sh
-+ mv install/apoc-3.5.0.15-all.jar neo4j-enterprise-3.5.25/plugins
-+ mv install/apoc-mongodb-dependencies-3.5.0.15.jar neo4j-enterprise-3.5.25/plugins
-+ mv install/neo4j-graph-data-science-1.1.6-standalone.jar neo4j-enterprise-3.5.25/plugins
++ mv install/apoc-3.5.0.15-all.jar neo4j-enterprise-3.5.26/plugins
++ mv install/apoc-mongodb-dependencies-3.5.0.15.jar neo4j-enterprise-3.5.26/plugins
++ mv install/neo4j-graph-data-science-1.1.6-standalone.jar neo4j-enterprise-3.5.26/plugins
 ```
 And verify that things match up ...
 ```
 
-<user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-3.5.25/plugins/
+<user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-3.5.26/plugins/
 ... 15950737 ... apoc-3.5.0.15-all.jar
 ...  1483697 ... apoc-mongodb-dependencies-3.5.0.15.jar
 ...  5013719 ... neo4j-graph-data-science-1.1.6-standalone.jar
@@ -115,7 +115,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 WARNING: Max 1024 open files allowed, minimum of 40000 recommended. See the Neo4j manual.
 Changed password for user 'neo4j'.
 
-<user>@<machine>:~/neo4j$ cat neo4j-enterprise-3.5.25/conf/neo4j.conf | tail -n 10
+<user>@<machine>:~/neo4j$ cat neo4j-enterprise-3.5.26/conf/neo4j.conf | tail -n 10
 metrics.enabled=false
 dbms.security.procedures.unrestricted=apoc.*,gds.*
 dbms.connectors.default_listen_address=0.0.0.0
@@ -138,18 +138,18 @@ We are going to be running the database in console mode. That means that the com
 ```
 <user>@<machine>:~/neo4j$ . ./scripts/environment.sh
 <user>@<machine>:~/neo4j$ echo $JAVA_HOME
-<yourlocation>/neo4j/zulu8.50.0.51-ca-jre8.0.275-linux_x64
-<user>@<machine>:~/neo4j$ neo4j-enterprise-3.5.25/bin/neo4j console
+<yourlocation>/neo4j/zulu8.52.0.23-ca-jre8.0.282-linux_x64
+<user>@<machine>:~/neo4j$ neo4j-enterprise-3.5.26/bin/neo4j console
 Starting Neo4j.
 WARNING: Max 1024 open files allowed, minimum of 40000 recommended. See the Neo4j manual.
-2020-12-30 10:34:00.022+0000 INFO  ======== Neo4j 3.5.25 ========
-2020-12-30 10:34:00.048+0000 INFO  Starting...
-2020-12-30 10:34:01.572+0000 INFO  Initiating metrics...
-2020-12-30 10:34:01.572+0000 WARN  Exporting tool have been configured to report values to but no metrics were enabled. Disabling kernel metrics extension.
-2020-12-30 10:34:13.931+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2020-12-30 10:34:15.810+0000 INFO  Started.
-2020-12-30 10:34:15.931+0000 INFO  Mounted REST API at: /db/manage
-2020-12-30 10:34:17.453+0000 INFO  Remote interface available at http://localhost:7474/
+2021-03-11 07:56:13.071+0000 INFO  ======== Neo4j 3.5.26 ========
+2021-03-11 07:56:13.086+0000 INFO  Starting...
+2021-03-11 07:56:14.697+0000 INFO  Initiating metrics...
+2021-03-11 07:56:14.698+0000 WARN  Exporting tool have been configured to report values to but no metrics were enabled. Disabling kernel metrics extension.
+2021-03-11 07:56:26.345+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2021-03-11 07:56:28.034+0000 INFO  Started.
+2021-03-11 07:56:28.143+0000 INFO  Mounted REST API at: /db/manage
+2021-03-11 07:56:29.512+0000 INFO  Remote interface available at http://localhost:7474/
 ```
 
 As before, you can safely ignore the **open files** warning in this setting (don't ignore it in production though).
@@ -192,5 +192,5 @@ Whereas **Setup** and **Installation** are only executed once, this one is repea
 
 ```
 . ./scripts/environment.sh
-neo4j-enterprise-3.5.25/bin/neo4j console
+neo4j-enterprise-3.5.26/bin/neo4j console
 ```
