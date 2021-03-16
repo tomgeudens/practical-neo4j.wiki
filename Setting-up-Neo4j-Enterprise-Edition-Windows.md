@@ -4,7 +4,7 @@
 
 **Last Update**: 2021/02/19 - GDS 1.5.0
 
-**Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.1.2](https://github.com/PowerShell/PowerShell/releases/download/v7.1.2/PowerShell-7.1.2-win-x86.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 3 and up is usually fine).
+**Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.1.3](https://github.com/PowerShell/PowerShell/releases/download/v7.1.3/PowerShell-7.1.3-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 3 and up is usually fine).
 
 ## One - Location Location Location
 
@@ -14,7 +14,7 @@ This document will assume everything (software, installation, database) is going
 PS C:\Users\Your User> $PSVersionTable
 Name                           Value
 ----                           -----
-PSVersion                      7.1.2
+PSVersion                      7.1.3
 ...
 PS C:\Users\Your User> cd .\Documents\
 PS C:\Users\Your User\Documents> mkdir neo4j
@@ -52,11 +52,11 @@ PS C:\Users\Your User\Documents\neo4j> dir .\scripts\
 ... Length Name
 ... ------ ----
 ...   2558 download.ps1
-...    251 environment.ps1
+...    320 environment.ps1
 ...   5856 functions.ps1
 ...   2023 move.ps1
 ...   2219 settings.ps1
-...    798 start.ps1
+...    867 start.ps1
 ...   1496 unpack.ps1
 ...    216 version.ps1
 ```
@@ -225,12 +225,14 @@ Starting Neo4j!
 Setting the versions ... Done!
 Setting Java Environment for this session ... Done!
 Importing Neo4j Modules ... Done!
-2021-01-27 08:19:28.033+0000 INFO  Starting...
-2021-01-27 08:19:30.082+0000 INFO  ======== Neo4j 4.2.3 ========
-2021-01-27 08:19:43.627+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2021-01-27 08:19:43.860+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2021-01-27 08:19:44.510+0000 INFO  Remote interface available at http://localhost:7474/
-2021-01-27 08:19:44.511+0000 INFO  Started.
+2021-03-16 14:37:03.484+0000 INFO  Starting...
+2021-03-16 14:37:05.496+0000 INFO  ======== Neo4j 4.2.3 ========
+2021-03-16 14:37:06.985+0000 INFO  [system/00000000] disabled
+2021-03-16 14:37:18.028+0000 INFO  [neo4j/59c37ad7] disabled
+2021-03-16 14:37:18.939+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2021-03-16 14:37:19.118+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2021-03-16 14:37:19.704+0000 INFO  Remote interface available at http://localhost:7474/
+2021-03-16 14:37:19.704+0000 INFO  Started.
 ```
 
 **Enjoy!**
