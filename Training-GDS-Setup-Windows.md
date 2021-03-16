@@ -2,9 +2,9 @@
 
 **Prerequisite**: The document will assume you have done a [Setup Neo4j Enterprise on Windows (4.2)](https://github.com/tomgeudens/practical-neo4j/wiki/Setting-up-Neo4j-Enterprise-Edition-Windows) and have an instance running in a regular (non-elevated) **powershell** window.
 
-**Version**: this document is current for version **4.2.2**
+**Version**: this document is current for version **4.2.3**
 
-**Last Update**: 2021/01/18 - Creation of this document
+**Last Update**: 2021/03/16 - Update 4.2.3, GDS 1.5.0
 
 ## One - Location Location Location
 While the database is running in one **powershell** window, we are going to position ourselves in a **second** window. This document will assume you did the installation in **C:\users\<your user>\Documents**, please adapt the instructions to your installation folder if necessary.
@@ -13,7 +13,7 @@ While the database is running in one **powershell** window, we are going to posi
 PS C:\Users\Your User> $PSVersionTable
 Name                           Value
 ----                           -----
-PSVersion                      7.1.1
+PSVersion                      7.1.3
 ...
 PS C:\Users\Your User> cd .\Documents\neo4j\
 PS C:\Users\Your User\Documents\neo4j> Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy ByPass
@@ -51,21 +51,21 @@ The beauty of the Neo4j 4.x release is that we can create new databases on the f
 
 ```
 PS C:\Users\Your User\Documents\neo4j> . .\scripts\environment.ps1
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.2\bin\neo4j-admin.ps1 load --from=dump\gds_gameofthrones.dump --database=gameofthrones
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.3\bin\neo4j-admin.ps1 load --from=dump\gds_gameofthrones.dump --database=gameofthrones
 Done: 81 files, 21.12MiB processed.
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.2\bin\neo4j-admin.ps1 load --from=dump\gds_paysim.dump --database=paysim
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.3\bin\neo4j-admin.ps1 load --from=dump\gds_paysim.dump --database=paysim
 Done: 108 files, 314.2MiB processed.
 
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.2\bin\cypher-shell.bat -u neo4j -p trinity -d system "CREATE DATABASE gameofthrones;"
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.2\bin\cypher-shell.bat -u neo4j -p trinity -d system "CREATE DATABASE paysim;"
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.3\bin\cypher-shell.bat -u neo4j -p trinity -d system "CREATE DATABASE gameofthrones;"
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.3\bin\cypher-shell.bat -u neo4j -p trinity -d system "CREATE DATABASE paysim;"
 
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.2\bin\cypher-shell.bat -u neo4j -p trinity -d gameofthrones "MATCH () RETURN count(*);"
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.3\bin\cypher-shell.bat -u neo4j -p trinity -d gameofthrones "MATCH () RETURN count(*);"
 +----------+
 | count(*) |
 +----------+
 | 2642     |
 +----------+
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.2\bin\cypher-shell.bat -u neo4j -p trinity -d paysim "MATCH () RETURN count(*);"
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.3\bin\cypher-shell.bat -u neo4j -p trinity -d paysim "MATCH () RETURN count(*);"
 +----------+
 | count(*) |
 +----------+
@@ -87,7 +87,7 @@ Paste the following (complete command with colon included, that's **not** a url)
 ```
 and run that command ...
 
-If it worked ... great. You might want to explore the instructions in there as well.
+If it worked ... great. You might want to explore a bit how a browser guide works ... it's going to come in handy during the session.
 If it didn't work ... no worries, we'll have a few other ways to get you executing commands.
 
 **Enjoy!**
