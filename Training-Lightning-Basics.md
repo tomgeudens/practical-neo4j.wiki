@@ -182,3 +182,115 @@ MATCH (m:Movie) WHERE m.title STARTS WITH "Something"
 RETURN m, keys(m);
 ```
 
+## Cypher Strikes Back
+
+Finding Tom
+```
+MATCH (p:Person {name: "Tom Hanks"})
+RETURN p;
+```
+
+Finding Tom II
+```
+MATCH (p:Person)
+WHERE p.name = "Tom Hanks"
+RETURN p;
+```
+
+Analyzing finding Tom
+```
+PROFILE MATCH (p:Person {name: "Tom Hanks"})
+RETURN p;
+```
+
+Analyzing finding Tom II
+```
+PROFILE MATCH (p:Person)
+WHERE p.name = "Tom Hanks"
+RETURN p;
+```
+
+Analyzing without finding Tom
+```
+EXPLAIN MATCH (p:Person {name: "Tom Hanks"})
+RETURN p;
+```
+
+Did Tom act with Tom ?
+```
+MATCH (p1:Person)-[a1:ACTED_IN]->(m:Movie)<-[a2:ACTED_IN]-(p2:Person)
+WHERE p1.name = "Tom Hanks"
+AND p2.name = "Tom Cruise"
+RETURN p1.name, a1.roles, p2.name, a2.roles, m.title;
+```
+
+Did Tom act with Kevin ?
+```
+MATCH (p1:Person)-[a1:ACTED_IN]->(m:Movie)<-[a2:ACTED_IN]-(p2:Person)
+WHERE p1.name = "Tom Hanks"
+AND p2.name = "Kevin Bacon"
+RETURN p1.name, a1.roles, p2.name, a2.roles, m.title;
+```
+
+Create myself as a trainer ...
+```
+CREATE (:Trainer {name: "Tom Geudens"});
+```
+
+Cleanup
+```
+MATCH (t:Trainer) DELETE t;
+```
+
+Add schema
+```
+CREATE CONSTRAINT ON (t:Trainer) ASSERT t.name IS UNIQUE;
+CREATE CONSTRAINT ON (t:Training) ASSERT t.title IS UNIQUE;
+```
+
+Create myself as the trainer and create the training
+```
+CREATE (:Trainer {name: "Tom Geudens"})
+CREATE (:Training {title: "Basics"});
+```
+
+Create the relationship
+```
+MATCH (t:Training {title: "Basics"})
+MATCH (tr:Trainer {name: "Tom Geudens"})
+MERGE (tr)-[te:TEACHES {location: "Online", when: date("2021-03-19")}]->(t)
+RETURN tr,te,t;
+```
+
+Just an update?
+```
+MATCH (tr:Trainer {name: "Tom Geudens"})-[t:TEACHES]->(f:Training {title: "Basics"})
+SET tr.age = 48, t.at = time("11:00:00"), f.duration = duration("PT2H")
+RETURN tr, t, f;
+```
+
+## Return with a recommendation
+
+Who should play with Tom
+```
+MATCH (tom:Person {name: "Tom Hanks"})-[:ACTED_IN]->(m1:Movie)<-[:ACTED_IN]-(coActors:Person)-[:ACTED_IN]->(m2:Movie)<-[:ACTED_IN]-(cocoActors:Person)
+WHERE NOT (tom)-[:ACTED_IN]->()<-[:ACTED_IN]-(cocoActors)
+AND tom <> cocoActors
+RETURN cocoActors.name AS Recommended, count(*) AS Strength ORDER BY Strength DESC;
+```
+
+But it's wrong, isn't it?
+```
+MATCH (tom:Person {name: "Tom Hanks"})-[:ACTED_IN]->(m1:Movie)<-[:ACTED_IN]-(coActors:Person)-[:ACTED_IN]->(m2:Movie)<-[:ACTED_IN]-(cocoActors:Person)
+WHERE NOT (tom)-[:ACTED_IN]->()<-[:ACTED_IN]-(cocoActors)
+AND tom <> cocoActors
+RETURN cocoActors.name AS Recommended, collect(coActors.name) as thisiswrong, count(*) AS Strength ORDER BY Strength DESC;
+```
+
+Much better
+```
+MATCH (tom:Person {name: "Tom Hanks"})-[:ACTED_IN]->(m1:Movie)<-[:ACTED_IN]-(coActors:Person)-[:ACTED_IN]->(m2:Movie)<-[:ACTED_IN]-(cocoActors:Person)
+WHERE NOT (tom)-[:ACTED_IN]->()<-[:ACTED_IN]-(cocoActors)
+AND tom <> cocoActors
+RETURN cocoActors.name AS Recommended, collect(DISTINCT coActors.name), count(DISTINCT coActors.name) AS Strength ORDER BY Strength DESC;
+```
