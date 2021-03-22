@@ -72,51 +72,53 @@ Gormon to Manfrey - All connections are equal
 ```
 MATCH (start:Person{name:'Gormon Tyrell'})
 MATCH (end:Person{name:'Manfrey Martell'})
-CALL gds.alpha.shortestPath.stream({
+CALL gds.beta.shortestPath.dijkstra.stream({
    nodeProjection: 'Person',
    relationshipProjection: {
         INTERACTS_SEASON4: {
             type: 'INTERACTS_4',
             orientation: 'UNDIRECTED'}},
-    startNode: start,
-    endNode: end}) YIELD nodeId, cost
-RETURN gds.util.asNode(nodeId).name AS name, cost;
+    sourceNode: id(start),
+    targetNode: id(end),
+    path: true}) YIELD totalCost, nodeIds, path
+RETURN path,nodeIds,totalCost;
 ```
 
 Gormon to Manfrey - But some are more equal than others
 ```
 MATCH (start:Person{name:'Gormon Tyrell'})
 MATCH (end:Person{name:'Manfrey Martell'})
-CALL gds.alpha.shortestPath.stream({
+CALL gds.beta.shortestPath.dijkstra.stream({
    nodeProjection: 'Person',
    relationshipProjection: {
         INTERACTS_SEASON4: {
             type: 'INTERACTS_4',
-            properties: 'weight',
             orientation: 'UNDIRECTED'}},
-    startNode: start,
-    endNode: end,
-    relationshipWeightProperty: 'weight'}) YIELD nodeId, cost
-RETURN gds.util.asNode(nodeId).name AS name, cost;
+    relationshipProperties: 'weight',        
+    sourceNode: id(start),
+    targetNode: id(end),
+    relationshipWeightProperty: 'weight',
+    path: true}) YIELD totalCost, nodeIds, path
+RETURN path,nodeIds,totalCost;
 ```
 
 Gormon to Manfrey - Yen-K Style
 ```
 MATCH (start:Person{name:'Gormon Tyrell'})
 MATCH (end:Person{name:'Manfrey Martell'})
-CALL gds.alpha.kShortestPaths.stream({
+CALL gds.beta.shortestPath.yens.stream({
    nodeProjection: 'Person',
    relationshipProjection: {
         INTERACTS_SEASON4: {
             type: 'INTERACTS_4',
-            properties: 'weight',
             orientation: 'UNDIRECTED'}},
-    startNode: start,
+    relationshipProperties: 'weight',        
+    sourceNode: id(start),
+    targetNode: id(end),
+    relationshipWeightProperty: 'weight',
     k: 3,
-    path: true,
-    endNode: end,
-    relationshipWeightProperty: 'weight'}) YIELD path
-RETURN path;
+    path: true}) YIELD totalCost, nodeIds, path
+RETURN path,nodeIds,totalCost;
 ```
 
 ## Link Prediction
