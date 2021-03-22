@@ -2,9 +2,9 @@
 
 **Prerequisite**: The document will assume you have done a [Setup Neo4j Enterprise on Linux (4.2)](https://github.com/tomgeudens/practical-neo4j/wiki/Setting-up-Neo4j-Enterprise-Edition-Linux) and have an instance running.
 
-**Version**: this document is current for version **4.2.3**
+**Version**: this document is current for version **4.2.4**
 
-**Last Update**: 2021/03/16 - Update 4.2.3, GDS 1.5.0
+**Last Update**: 2021/03/22 - Update 4.2.4, GDS 1.5.1
 
 ## One - Location Location Location
 While the database is running in one shell window, we are going to position ourselves in a **second** window. This document will assume you did the installation in **/home/<your user>**, please adapt the instructions to your installation folder if necessary.
@@ -13,9 +13,9 @@ While the database is running in one shell window, we are going to position ours
 <user>@<machine>:~$ cd neo4j
 <user>@<machine>:~/neo4j$ ls -l
 ... install
-... neo4j-enterprise-4.2.3
+... neo4j-enterprise-4.2.4
 ... scripts
-... zulu11.43.55-ca-jre11.0.9.1-linux_x64
+... zulu11.45.27-ca-jre11.0.10-linux_x64
 ```
 
 ## Two - Downloading the database dumps
@@ -45,21 +45,21 @@ The beauty of the Neo4j 4.x release is that we can create new databases on the f
 
 ```
 <user>@<machine>:~/neo4j$ . ./scripts/environment.sh
-<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.3/bin/neo4j-admin load --from=dump/gds_gameofthrones.dump --database=gameofthrones
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.4/bin/neo4j-admin load --from=dump/gds_gameofthrones.dump --database=gameofthrones
 Done: 81 files, 21.12MiB processed.
-<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.3/bin/neo4j-admin load --from=dump/gds_paysim.dump --database=paysim
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.4/bin/neo4j-admin load --from=dump/gds_paysim.dump --database=paysim
 Done: 108 files, 314.2MiB processed.
 
-<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.3/bin/cypher-shell -u neo4j -p trinity -d system "CREATE DATABASE gameofthrones;"
-<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.3/bin/cypher-shell -u neo4j -p trinity -d system "CREATE DATABASE paysim;"
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.4/bin/cypher-shell -u neo4j -p trinity -d system "CREATE DATABASE gameofthrones;"
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.4/bin/cypher-shell -u neo4j -p trinity -d system "CREATE DATABASE paysim;"
 
-<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.3/bin/cypher-shell -u neo4j -p trinity -d gameofthrones "MATCH () RETURN count(*);"
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.4/bin/cypher-shell -u neo4j -p trinity -d gameofthrones "MATCH () RETURN count(*);"
 +----------+
 | count(*) |
 +----------+
 | 2642     |
 +----------+
-<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.3/bin/cypher-shell -u neo4j -p trinity -d paysim "MATCH () RETURN count(*);"
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.4/bin/cypher-shell -u neo4j -p trinity -d paysim "MATCH () RETURN count(*);"
 +----------+
 | count(*) |
 +----------+

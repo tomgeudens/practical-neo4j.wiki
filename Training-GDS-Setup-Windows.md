@@ -2,9 +2,9 @@
 
 **Prerequisite**: The document will assume you have done a [Setup Neo4j Enterprise on Windows (4.2)](https://github.com/tomgeudens/practical-neo4j/wiki/Setting-up-Neo4j-Enterprise-Edition-Windows) and have an instance running in a regular (non-elevated) **powershell** window.
 
-**Version**: this document is current for version **4.2.3**
+**Version**: this document is current for version **4.2.4**
 
-**Last Update**: 2021/03/16 - Update 4.2.3, GDS 1.5.0
+**Last Update**: 2021/03/22 - Update 4.2.4, GDS 1.5.1
 
 ## One - Location Location Location
 While the database is running in one **powershell** window, we are going to position ourselves in a **second** window. This document will assume you did the installation in **C:\users\<your user>\Documents**, please adapt the instructions to your installation folder if necessary.
@@ -51,21 +51,21 @@ The beauty of the Neo4j 4.x release is that we can create new databases on the f
 
 ```
 PS C:\Users\Your User\Documents\neo4j> . .\scripts\environment.ps1
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.3\bin\neo4j-admin.ps1 load --from=dump\gds_gameofthrones.dump --database=gameofthrones
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.4\bin\neo4j-admin.ps1 load --from=dump\gds_gameofthrones.dump --database=gameofthrones
 Done: 81 files, 21.12MiB processed.
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.3\bin\neo4j-admin.ps1 load --from=dump\gds_paysim.dump --database=paysim
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.4\bin\neo4j-admin.ps1 load --from=dump\gds_paysim.dump --database=paysim
 Done: 108 files, 314.2MiB processed.
 
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.3\bin\cypher-shell.bat -u neo4j -p trinity -d system "CREATE DATABASE gameofthrones;"
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.3\bin\cypher-shell.bat -u neo4j -p trinity -d system "CREATE DATABASE paysim;"
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.4\bin\cypher-shell.bat -u neo4j -p trinity -d system "CREATE DATABASE gameofthrones;"
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.4\bin\cypher-shell.bat -u neo4j -p trinity -d system "CREATE DATABASE paysim;"
 
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.3\bin\cypher-shell.bat -u neo4j -p trinity -d gameofthrones "MATCH () RETURN count(*);"
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.4\bin\cypher-shell.bat -u neo4j -p trinity -d gameofthrones "MATCH () RETURN count(*);"
 +----------+
 | count(*) |
 +----------+
 | 2642     |
 +----------+
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.3\bin\cypher-shell.bat -u neo4j -p trinity -d paysim "MATCH () RETURN count(*);"
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.4\bin\cypher-shell.bat -u neo4j -p trinity -d paysim "MATCH () RETURN count(*);"
 +----------+
 | count(*) |
 +----------+

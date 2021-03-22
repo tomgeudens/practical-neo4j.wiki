@@ -51,7 +51,7 @@ In this step a subfolder **install** will be created and the following softwares
 
 What | Location
 ---- | --------
-Java JRE | [install/zulu11.45.27-ca-jre11.0.9.1-macosx_x64.zip](https://cdn.azul.com/zulu/bin/zulu11.45.27-ca-jre11.0.9.1-macosx_x64.zip)
+Java JRE | [install/zulu11.45.27-ca-jre11.0.10-macosx_x64.zip](https://cdn.azul.com/zulu/bin/zulu11.45.27-ca-jre11.0.10-macosx_x64.zip)
 Neo4j Enterprise Server | [install/neo4j-enterprise-4.2.4-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.2.4-unix.tar.gz)
 APOC library | [install/apoc-4.2.0.2-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.2/apoc-4.2.0.2-all.jar)
 APOC Couchbase dependencies | [install/apoc-couchbase-dependencies-4.2.0.2.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.2/apoc-couchbase-dependencies-4.2.0.2.jar)
@@ -87,7 +87,7 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 
 ```
 <machine>:neo4j <user>$ sh -x scripts/unpack.sh
-+ unzip -q install/zulu11.45.27-ca-jre11.0.9.1-macosx_x64.zip
++ unzip -q install/zulu11.45.27-ca-jre11.0.10-macosx_x64.zip
 + tar -xzf install/neo4j-enterprise-4.2.4-unix.tar.gz
 + unzip -q install/neo4j-graph-data-science-1.5.1-standalone.zip -d install
 
@@ -95,7 +95,7 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 ... install
 ... neo4j-enterprise-4.2.4
 ... scripts
-... zulu11.45.27-ca-jre11.0.9.1-macosx_x64
+... zulu11.45.27-ca-jre11.0.10-macosx_x64
 ```
 
 ## Four - Move plugins in place
@@ -163,7 +163,7 @@ We are going to be running the database in console mode. That means that the com
 ```
 <machine>:neo4j <user>$ . ./scripts/environment.sh
 <machine>:neo4j <user>$ echo $JAVA_HOME
-<yourlocation>/neo4j/zulu11.45.27-ca-jre11.0.9.1-macosx_x64
+<yourlocation>/neo4j/zulu11.45.27-ca-jre11.0.10-macosx_x64
 <machine>:neo4j <user>$ neo4j-enterprise-4.2.4/bin/neo4j console
 Starting Neo4j.
 2021-03-21 10:06:11.271+0000 INFO  Starting...
