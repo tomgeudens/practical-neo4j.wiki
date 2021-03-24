@@ -11,7 +11,7 @@ Make sure you're in the correct database
 
 ## Preliminary Data Analysis
 
-What does the schema look like?
+What does the model look like?
 ```
 CALL db.schema.visualization();
 ```
@@ -162,7 +162,7 @@ RETURN cluster, clusterSize,clients
 ORDER by clusterSize DESC;
 ```
 
-WCC - Step 7 - Write back to the graph (notice the neat trick here)
+WCC - Step 7 - Write back to the graph (using streaming???)
 ```
 CALL gds.wcc.stream('WCC')
 YIELD componentId, nodeId
@@ -178,19 +178,16 @@ SET c.firstPartyFraudGroup=cluster;
 
 WCC - Step 8 - Visualization
 ```
-CALL gds.wcc.stream('WCC')
-YIELD componentId, nodeId
-WITH componentId AS cluster, gds.util.asNode(nodeId) AS client
-WITH cluster, collect(client.id) AS clients
-WITH *, size(clients) AS clusterSize
-WHERE clusterSize > 1
-UNWIND clients AS client
 MATCH (c:Client)
-WHERE c.id = client
-SET c.firstPartyFraudGroup=cluster;
+WITH c.firstPartyFraudGroup AS fpGroupID, collect(c.id) AS fGroup
+WITH *, size(fGroup) AS groupSize WHERE groupSize >= 9
+WITH collect(fpGroupID) AS fraudRings
+MATCH p=(c:Client)-[:HAS_SSN|HAS_EMAIL|HAS_PHONE]->()
+WHERE c.firstPartyFraudGroup IN fraudRings
+RETURN p
 ```
 
-Similarity - Step 1 - Projection
+Similarity - Step 1 - Cypher Projection
 ```
 CALL gds.graph.create.cypher('Similarity',
 'MATCH(c:Client)
@@ -212,13 +209,18 @@ CALL gds.nodeSimilarity.stream('Similarity', {topK:15})
 YIELD node1, node2, similarity
 RETURN gds.util.asNode(node1).id AS client1,
     gds.util.asNode(node2).id AS client2, similarity
-ORDER BY similarity;
+ORDER BY similarity DESC;
 ```
 
 Similarity - Step 3 - Mutate
 ```
 CALL gds.nodeSimilarity.mutate('Similarity',{topK:15,
   mutateProperty:'jaccardScore', mutateRelationshipType:'SIMILAR_TO'});
+```
+
+Similarity - Step 3 - Verify mutation ...
+```
+CALL gds.graph.list('Similarity');
 ```
 
 Similarity - Step 4 - Write back to the graph
