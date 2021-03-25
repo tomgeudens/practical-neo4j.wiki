@@ -271,4 +271,122 @@ WHERE c.firstPartyFraudScore>firstPartyFraudThreshold
 SET c:FirstPartyFraudster;
 ```
 
+Cleanup
+```
+CALL gds.graph.list()
+YIELD graphName AS namedGraph
+WITH namedGraph
+CALL gds.graph.drop(namedGraph)
+YIELD graphName
+RETURN graphName;
+```
+
 ## Second Party Fraud
+
+Clients that were not identified but do interact with First Party Fraudsters
+```
+MATCH p=(:Client:FirstPartyFraudster)-[]-(:Transaction)-[]-(c:Client)
+WHERE NOT c:FirstPartyFraudster
+RETURN p;
+```
+
+And what types of transactions are we talking about?
+```
+MATCH (:Client:FirstPartyFraudster)-[]-(txn:Transaction)-[]-(c:Client)
+WHERE NOT c:FirstPartyFraudster
+UNWIND labels(txn) AS transactionType
+RETURN transactionType, count(*) AS freq;
+```
+
+Create the (aggregated) MonoPartite graph ...
+```
+MATCH (c1:FirstPartyFraudster)-[]->(t:Transaction)-[]->(c2:Client)
+WHERE NOT c2:FirstPartyFraudster
+WITH c1,c2,sum(t.amount) AS totalAmount
+SET c2:SecondPartyFraudSuspect
+CREATE (c1)-[:TRANSFER_TO {amount:totalAmount}]->(c2);
+```
+
+Same, in the other direction
+```
+MATCH (c1:FirstPartyFraudster)<-[]-(t:Transaction)<-[]-(c2:Client)
+WHERE NOT c2:FirstPartyFraudster
+WITH c1,c2,sum(t.amount) AS totalAmount
+SET c2:SecondPartyFraudSuspect
+CREATE (c1)<-[:TRANSFER_TO {amount:totalAmount}]-(c2);
+```
+
+Visualize
+```
+MATCH p=(:Client:FirstPartyFraudster)-[:TRANSFER_TO]-(c:Client)
+WHERE NOT c:FirstPartyFraudster
+RETURN p;
+```
+
+Native projection ... because now we can of course
+```
+CALL gds.graph.create('SecondPartyFraudNetwork','Client','TRANSFER_TO',{relationshipProperties:'amount'});
+```
+
+Streaming WCC to find relevant clusters (is this starting to look familiar?)
+```
+CALL gds.wcc.stream('SecondPartyFraudNetwork')
+YIELD nodeId,componentId
+WITH gds.util.asNode(nodeId) AS client,componentId AS clusterId
+WITH clusterId,collect(client.id) AS cluster
+WITH clusterId,size(cluster) AS clusterSize,cluster
+WHERE clusterSize>1
+RETURN clusterId,clusterSize
+ORDER BY clusterSize DESC;
+```
+
+Same write back trick ... why did we do this again?
+```
+CALL gds.wcc.stream('SecondPartyFraudNetwork')
+YIELD nodeId,componentId
+WITH gds.util.asNode(nodeId) AS client,componentId AS clusterId
+WITH clusterId,collect(client.id) AS cluster
+WITH clusterId,size(cluster) AS clusterSize,cluster
+WHERE clusterSize>1
+UNWIND cluster AS client
+MATCH(c:Client {id:client})
+SET c.secondPartyFraudGroup=clusterId;
+```
+
+Pagerank is going to tell us this time
+```
+CALL gds.pageRank.stream('SecondPartyFraudNetwork',{relationshipWeightProperty:'amount'})
+YIELD nodeId,score
+WITH gds.util.asNode(nodeId) AS client,score AS pageRankScore
+RETURN client.secondPartyFraudGroup,client.name,labels(client),pageRankScore
+ORDER BY client.secondPartyFraudGroup,pageRankScore DESC;
+```
+
+And another write back trick ...
+```
+CALL gds.pageRank.stream('SecondPartyFraudNetwork',{relationshipWeightProperty:'amount'})
+YIELD nodeId,score
+WITH gds.util.asNode(nodeId) AS client,score AS pageRankScore
+WHERE exists(client.secondPartyFraudGroup)
+	AND pageRankScore >1 AND NOT client:FirstPartyFraudster
+MATCH(c:Client {id:client.id})
+SET c:SecondPartyFraud
+SET c.secondPartyFraudScore=pageRankScore;
+```
+
+Visualize
+```
+MATCH p=(:Client:FirstPartyFraudster)-[:TRANSFER_TO]-(c:Client)
+WHERE NOT c:FirstPartyFraudster
+RETURN p;
+```
+
+Cleanup ... and done ...
+```
+CALL gds.graph.list()
+YIELD graphName AS namedGraph
+WITH namedGraph
+CALL gds.graph.drop(namedGraph)
+YIELD graphName
+RETURN graphName;
+```
