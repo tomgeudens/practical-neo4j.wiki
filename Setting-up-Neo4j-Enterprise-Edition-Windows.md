@@ -1,8 +1,8 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **4.2.4**
+**Version**: this document is current for version **4.2.5**
 
-**Last Update**: 2021/03/21 - GDS 1.5.1, Neo4j 4.2.4, APOC 4.2.0.2
+**Last Update**: 2021/04/19 - Neo4j 4.2.5
 
 **Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.1.3](https://github.com/PowerShell/PowerShell/releases/download/v7.1.3/PowerShell-7.1.3-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 3 and up is usually fine).
 
@@ -73,7 +73,7 @@ In this step a subfolder **install** will be created and the following softwares
 What | Location
 ---- | --------
 Java JRE | [install/zulu11.45.27-ca-jre11.0.10-win_x64.zip](https://cdn.azul.com/zulu/bin/zulu11.45.27-ca-jre11.0.10-win_x64.zip)
-Neo4j Enterprise Server | [install/neo4j-enterprise-4.2.4-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.2.4-windows.zip)
+Neo4j Enterprise Server | [install/neo4j-enterprise-4.2.5-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.2.5-windows.zip)
 APOC library | [install/apoc-4.2.0.2-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.2/apoc-4.2.0.2-all.jar)
 APOC Couchbase dependencies | [install/apoc-couchbase-dependencies-4.2.0.2.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.2/apoc-couchbase-dependencies-4.2.0.2.jar)
 APOC Email dependencies | [install/apoc-email-dependencies-4.2.0.2.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.2/apoc-email-dependencies-4.2.0.2.jar)
@@ -90,7 +90,7 @@ PS C:\Users\Your User\Documents\neo4j> .\scripts\download.ps1
 Downloading - there is no progress indicator! Please be patient!
 Setting the versions ... Done!
 Creating 'install' folder ... Done!
-neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-4.2.4-windows.zip  ... Done!
+neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-4.2.5-windows.zip  ... Done!
 jre to: C:\Users\Your User\Documents\neo4j\install\zulu11.45.27-ca-jre11.0.10-win_x64.zip  ... Done!
 gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-1.5.1-standalone.zip  ... Done!
 apoc to: C:\Users\Your User\Documents\neo4j\install\apoc-4.2.0.2-all.jar  ... Done!
@@ -118,7 +118,7 @@ PS C:\Users\Your User\Documents\neo4j> dir .\install\
 ...  10848419 apoc-nlp-dependencies-4.2.0.2.jar
 ...  13956780 apoc-xls-dependencies-4.2.0.2.jar
 ...     17607 license-dependency.json
-... 149294127 neo4j-enterprise-4.2.4-windows.zip
+... 148250618 neo4j-enterprise-4.2.5-windows.zip
 ...  13285181 neo4j-graph-data-science-1.5.1-standalone.zip
 ...  40285380 zulu11.45.27-ca-jre11.0.10-win_x64.zip
 ```
@@ -147,14 +147,14 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 PS C:\Users\Your User\Documents\neo4j> .\scripts\move.ps1
 Moving the plugins...
 Setting the versions ... Done!
-Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.4\plugins  ... Done!
-Moving apoc to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.4\plugins  ... Done!
-Moving apoccouchbase to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.4\plugins  ... Done!
-Moving apocemail to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.4\plugins  ... Done!
-Moving apocmongodb to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.4\plugins  ... Done!
-Moving apocnlp to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.4\plugins  ... Done!
-Moving apocxls to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.4\plugins  ... Done!
-Moving apoclicense to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.4\plugins  ... Done!
+Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.5\plugins  ... Done!
+Moving apoc to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.5\plugins  ... Done!
+Moving apoccouchbase to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.5\plugins  ... Done!
+Moving apocemail to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.5\plugins  ... Done!
+Moving apocmongodb to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.5\plugins  ... Done!
+Moving apocnlp to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.5\plugins  ... Done!
+Moving apocxls to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.5\plugins  ... Done!
+Moving apoclicense to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.5\plugins  ... Done!
 
 Moving Complete
 ```
@@ -162,7 +162,7 @@ Moving Complete
 Do check that the sizes match with yours !
 
 ```
-PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-4.2.4\plugins\
+PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-4.2.5\plugins\
 
 ...   Length Name
 ...   ------ ----
@@ -185,7 +185,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 PS C:\Users\Your User\Documents\neo4j> .\scripts\settings.ps1
 Changing Settings...
 Setting the versions ... Done!
-Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.4\conf\neo4j.conf
+Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.5\conf\neo4j.conf
          * metrics.enabled=true
          * metrics.csv.enabled=false
          * metrics.prometheus.enabled=false
@@ -200,7 +200,7 @@ Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.4\conf
          * dbms.tx_log.rotation.retention_policy=1G size
          * browser.remote_content_hostname_whitelist=*
 Done!
-Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.4\conf\apoc.conf
+Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.2.5\conf\apoc.conf
          * apoc.export.file.enabled=true
          * apoc.import.file.enabled=true
 Done!
@@ -225,12 +225,12 @@ Starting Neo4j!
 Setting the versions ... Done!
 Setting Java Environment for this session ... Done!
 Importing Neo4j Modules ... Done!
-2021-03-21 10:23:05.812+0000 INFO  Starting...
-2021-03-21 10:23:07.904+0000 INFO  ======== Neo4j 4.2.4 ========
-2021-03-21 10:23:21.506+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2021-03-21 10:23:21.707+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2021-03-21 10:23:22.293+0000 INFO  Remote interface available at http://localhost:7474/
-2021-03-21 10:23:22.293+0000 INFO  Started.
+2021-04-19 07:21:34.111+0000 INFO  Starting...
+2021-04-19 07:21:36.322+0000 INFO  ======== Neo4j 4.2.5 ========
+2021-04-19 07:21:39.778+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2021-04-19 07:23:33.277+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2021-04-19 07:23:34.032+0000 INFO  Remote interface available at http://localhost:7474/
+2021-04-19 07:23:34.033+0000 INFO  Started.
 ```
 
 **Enjoy!**
