@@ -1,10 +1,10 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **3.5.25**
+**Version**: this document is current for version **3.5.27**
 
-**Last Update**: 2020/12/01 - Update for Neo4j Server 3.5.25, Zulu Java 8.0.275, moving to PowerShell only
+**Last Update**: 2021/04/20 - Update for Neo4j Server 3.5.27, Zulu Java 8.0.282
 
-**Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.1.2](https://github.com/PowerShell/PowerShell/releases/download/v7.1.2/PowerShell-7.1.2-win-x86.msi). It may work on the earlier proprietary versions too (that has not been tested but any powershell 3 and up is usually fine).
+**Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.1.3](https://github.com/PowerShell/PowerShell/releases/download/v7.1.3/PowerShell-7.1.3-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 3 and up is usually fine).
 
 ## One - Location Location Location
 
@@ -14,7 +14,7 @@ This document will assume everything (software, installation, database) is going
 PS C:\Users\Your User> $PSVersionTable
 Name                           Value
 ----                           -----
-PSVersion                      7.1.2
+PSVersion                      7.1.3
 ...
 PS C:\Users\Your User> cd .\Documents\
 PS C:\Users\Your User\Documents> mkdir neo4j
@@ -68,8 +68,8 @@ In this step a subfolder **install** will be created and the following softwares
 
 What | Location
 ---- | --------
-Java JRE | [install/zulu8.50.0.51-ca-jre8.0.275-win_x64.zip](https://cdn.azul.com/zulu/bin/zulu8.50.0.51-ca-jre8.0.275-win_x64.zip)
-Neo4j Enterprise Server | [install/neo4j-enterprise-3.5.25-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-3.5.25-windows.zip)
+Java JRE | [install/zulu8.52.0.23-ca-jre8.0.282-win_x64.zip](https://cdn.azul.com/zulu/bin/zulu8.52.0.23-ca-jre8.0.282-win_x64.zip)
+Neo4j Enterprise Server | [install/neo4j-enterprise-3.5.27-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-3.5.27-windows.zip)
 APOC library | [install/apoc-3.5.0.15-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.15/apoc-3.5.0.15-all.jar)
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-3.5.0.15.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.15/apoc-mongodb-dependencies-3.5.0.15.jar)
 GDS library | [install/neo4j-graph-data-science-1.1.6-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.1.6-standalone.zip)
@@ -81,8 +81,8 @@ PS C:\Users\Your User\Documents\neo4j> .\scripts\download.ps1
 Downloading - there is no progress indicator! Please be patient!
 Setting the versions ... Done!
 Creating 'install' folder ... Done!
-neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-3.5.25-windows.zip  ... Done!
-jre to: C:\Users\Your User\Documents\neo4j\install\zulu8.50.0.51-ca-jre8.0.275-win_x64.zip  ... Done!
+neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-3.5.27-windows.zip  ... Done!
+jre to: C:\Users\Your User\Documents\neo4j\install\zulu8.52.0.23-ca-jre8.0.282-win_x64.zip  ... Done!
 gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-1.1.6-standalone.zip  ... Done!
 apoc to: C:\Users\Your User\Documents\neo4j\install\apoc-3.5.0.15-all.jar  ... Done!
 apocmongodb to: C:\Users\Your User\Documents\neo4j\install\apoc-mongodb-dependencies-3.5.0.15.jar  ... Done!
@@ -99,9 +99,9 @@ PS C:\Users\Your User\Documents\neo4j> dir .\install\
 ...     ------ ----
 ...   15950737 apoc-3.5.0.15-all.jar
 ...    1483697 apoc-mongodb-dependencies-3.5.0.15.jar
-...  170644615 neo4j-enterprise-3.5.25-windows.zip
+...  173784383 neo4j-enterprise-3.5.27-windows.zip
 ...    4539271 neo4j-graph-data-science-1.1.6-standalone.zip
-...   40191745 zulu8.50.0.51-ca-jre8.0.275-win_x64.zip
+...   42178243 zulu8.52.0.23-ca-jre8.0.282-win_x64.zip
 ```
 
 Next up ... unpacking the softwares ...
@@ -128,9 +128,9 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 PS C:\Users\Your User\Documents\neo4j> .\scripts\move.ps1
 Moving the plugins...
 Setting the versions ... Done!
-Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-3.5.25\plugins  ... Done!
-Moving apoc to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-3.5.25\plugins  ... Done!
-Moving apocmongodb to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-3.5.25\plugins  ... Done!
+Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-3.5.27\plugins  ... Done!
+Moving apoc to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-3.5.27\plugins  ... Done!
+Moving apocmongodb to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-3.5.27\plugins  ... Done!
 
 Moving Complete
 ```
@@ -138,7 +138,7 @@ Moving Complete
 Do check that the sizes match with yours !
 
 ```
-PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-3.5.25\plugins\
+PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-3.5.27\plugins\
 
 ...     Length Name
 ...     ------ ----
@@ -155,7 +155,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 PS C:\Users\Your User\Documents\neo4j> .\scripts\settings.ps1
 Changing Settings...
 Setting the versions ... Done!
-Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-3.5.25\conf\neo4j.conf
+Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-3.5.27\conf\neo4j.conf
          * metrics.enabled=false
          * dbms.security.procedures.unrestricted=apoc.*,gds.*
          * dbms.connectors.default_listen_address=0.0.0.0
@@ -188,14 +188,14 @@ Starting Neo4j!
 Setting the versions ... Done!
 Setting Java Environment for this session ... Done!
 Importing Neo4j Modules ... Done!
-2020-12-01 18:59:53.317+0000 INFO  ======== Neo4j 3.5.25 ========
-2020-12-01 18:59:53.322+0000 INFO  Starting...
-2020-12-01 18:59:54.218+0000 INFO  Initiating metrics...
-2020-12-01 18:59:54.218+0000 WARN  Exporting tool have been configured to report values to but no metrics were enabled. Disabling kernel metrics extension.
-2020-12-01 19:00:00.604+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2020-12-01 19:00:01.597+0000 INFO  Started.
-2020-12-01 19:00:01.658+0000 INFO  Mounted REST API at: /db/manage
-2020-12-01 19:00:02.196+0000 INFO  Remote interface available at http://localhost:7474/
+2021-04-20 10:19:47.024+0000 INFO  ======== Neo4j 3.5.27 ========
+2021-04-20 10:19:47.040+0000 INFO  Starting...
+2021-04-20 10:19:50.290+0000 INFO  Initiating metrics...
+2021-04-20 10:19:50.290+0000 WARN  Exporting tool have been configured to report values to but no metrics were enabled. Disabling kernel metrics extension.
+2021-04-20 10:20:08.915+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2021-04-20 10:20:12.102+0000 INFO  Started.
+2021-04-20 10:20:12.242+0000 INFO  Mounted REST API at: /db/manage
+2021-04-20 10:20:16.055+0000 INFO  Remote interface available at http://localhost:7474/
 ```
 
 **Enjoy!**
