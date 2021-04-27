@@ -2,18 +2,18 @@
 
 **Prerequisite**: The document will assume you have done a [Setup Neo4j Enterprise on Linux (4.2)](https://github.com/tomgeudens/practical-neo4j/wiki/Setting-up-Neo4j-Enterprise-Edition-Linux) and have an instance running.
 
-**Version**: this document is current for version **4.2.4**
+**Version**: this document is current for version **4.2.5**
 
-**Last Update**: 2021/03/22 - Update 4.2.4, GDS 1.5.1
+**Last Update**: 2021/04/27 - Update 4.2.5, GDS 1.5.1
 
 ## One - Location Location Location
-While the database is running in one shell window, we are going to position ourselves in a **second** window. This document will assume you did the installation in **/home/<your user>**, please adapt the instructions to your installation folder if necessary.
+While the database is running in one shell window, we are going to position ourselves in a **second** window. This document will assume you did the installation in **/home/<your user>/neo4j**, please adapt the instructions to your installation folder if necessary.
 
 ```
 <user>@<machine>:~$ cd neo4j
 <user>@<machine>:~/neo4j$ ls -l
 ... install
-... neo4j-enterprise-4.2.4
+... neo4j-enterprise-4.2.5
 ... scripts
 ... zulu11.45.27-ca-jre11.0.10-linux_x64
 ```
@@ -45,21 +45,21 @@ The beauty of the Neo4j 4.x release is that we can create new databases on the f
 
 ```
 <user>@<machine>:~/neo4j$ . ./scripts/environment.sh
-<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.4/bin/neo4j-admin load --from=dump/gds_gameofthrones.dump --database=gameofthrones
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.5/bin/neo4j-admin load --from=dump/gds_gameofthrones.dump --database=gameofthrones
 Done: 81 files, 21.12MiB processed.
-<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.4/bin/neo4j-admin load --from=dump/gds_paysim.dump --database=paysim
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.5/bin/neo4j-admin load --from=dump/gds_paysim.dump --database=paysim
 Done: 108 files, 314.2MiB processed.
 
-<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.4/bin/cypher-shell -u neo4j -p trinity -d system "CREATE DATABASE gameofthrones;"
-<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.4/bin/cypher-shell -u neo4j -p trinity -d system "CREATE DATABASE paysim;"
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.5/bin/cypher-shell -u neo4j -p trinity -d system "CREATE DATABASE gameofthrones;"
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.5/bin/cypher-shell -u neo4j -p trinity -d system "CREATE DATABASE paysim;"
 
-<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.4/bin/cypher-shell -u neo4j -p trinity -d gameofthrones "MATCH () RETURN count(*);"
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.5/bin/cypher-shell -u neo4j -p trinity -d gameofthrones "MATCH () RETURN count(*);"
 +----------+
 | count(*) |
 +----------+
 | 2642     |
 +----------+
-<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.4/bin/cypher-shell -u neo4j -p trinity -d paysim "MATCH () RETURN count(*);"
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.2.5/bin/cypher-shell -u neo4j -p trinity -d paysim "MATCH () RETURN count(*);"
 +----------+
 | count(*) |
 +----------+
@@ -77,9 +77,9 @@ Fire up a regular webbrowser (a recent Chrome, Firefox or Microsoft Edge are all
 
 Paste the following (complete command with colon included, that's **not** a url) in the Neo4j Browser 
 ```
-:play http://neo4jguides.tomgeudens.io
+:play https://metis.tomgeudens.io
 ```
-and run that command ...
+and do as it says there.
 
 If it worked ... great. You might want to explore a bit how a browser guide works ... it's going to come in handy during the session.
 If it didn't work ... no worries, we'll have a few other ways to get you executing commands.
