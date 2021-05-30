@@ -1,6 +1,6 @@
 **Context**: The Neo4j Cypher Shell is a commandline **client** application for the Neo4j database. Like the Neo4j Browser it allows you to run queries against the database. Unlike the Neo4j Browser it has no fancy visualization of the results and can be used both interactively and in a pipeline. While the Neo4j Cypher Shell can be installed on its own, this document will assume you did either a [Setup Neo4j Enterprise on Windows (4.2)](https://github.com/tomgeudens/practical-neo4j/wiki/Setting-up-Neo4j-Enterprise-Edition-Windows).
 
-**Last Update**: 2021/03/08 - Update for Powerhell, 4.x only (4.2.3 current)
+**Last Update**: 2021/05/30 - update to 4.2.6, making cut-and-paste easier
 
 ## One - Location Location Location
 
@@ -9,10 +9,9 @@ The installations mentioned above create a **neo4j** folder somewhere on your sy
 If you have the database running in **console** mode (as those installations recommend), you should at this point open a **second** powershell window and in that one also position yourself in that folder. Everything that follows will go from that assumption!
 
 Verify you are in the right spot
-```
-PS C:\Users\<youruser>\Documents\neo4j> .\scripts\environment.ps1
+PS C:\Users\&lt;youruser>\Documents\neo4j> `.\scripts\environment.ps1`
 Setting the versions ... Done!
-PS C:\Users\<youruser>\Documents\neo4j> dir .\neo4j-enterprise-4.2.3\bin\tools\cypher-shell.jar
+PS C:\Users\&lt;youruser>\Documents\neo4j> ```dir .\neo4j-enterprise-4.2.6\bin\tools\cypher-shell.jar```
 21430306 cypher-shell.jar
 ```
 
