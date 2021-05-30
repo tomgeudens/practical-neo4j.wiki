@@ -6,18 +6,14 @@
 
 The installations mentioned above create a **neo4j** folder somewhere on your system and put the database and assorted (correct Java, plugins, ...) in there as well.
 
-If you have the database running in **console** mode (as those installations recommend), you should at this point open a **second** powershell window and in that one also position yourself in that folder. Everything that follows will go from that assumption!
+If you have the database running in **console** mode (as those installations recommend), you should at this point open a **second** powershell window and in that one also position yourself in that **same** folder. Everything that follows will go from that assumption!
 
-Verify you are in the right spot
-```PS C:\Users\<youruser>\Documents\neo4j>
-.\scripts\environment.ps1
+We'll check the size of the cypher-shell jarfile to verify we are in the right spot
 ```
-
-
-```
+PS C:\Users\<youruser>\Documents\neo4j> . .\scripts\environment.ps1
 Setting the versions ... Done!
-PS C:\Users\<youruser>\Documents\neo4j> dir .\neo4j-enterprise-4.2.3\bin\tools\cypher-shell.jar
-21430306 cypher-shell.jar
+PS C:\Users\<youruser>\Documents\neo4j> dir .\neo4j-enterprise-4.2.6\bin\tools\cypher-shell.jar
+21484291 cypher-shell.jar
 ```
 
 Everything that follows will assume you executed the environment script!
@@ -28,7 +24,7 @@ As stated before, the Neo4j Cypher Shell is a standalone client tool and thus ca
 
 A basic interactive connection to the default database on an instance
 ```
-PS C:\Users\<youruser>\Documents\neo4j> .\neo4j-enterprise-4.2.3\bin\cypher-shell.bat -u neo4j -p trinity
+PS C:\Users\<youruser>\Documents\neo4j> .\neo4j-enterprise-4.2.6\bin\cypher-shell.bat -u neo4j -p trinity
 Connected to Neo4j using Bolt protocol version 4.2 at neo4j://localhost:7687 as user neo4j.
 Type :help for a list of available commands or :exit to exit the shell.
 Note that Cypher queries must end with a semicolon.
@@ -41,7 +37,7 @@ PS C:\Users\<youruser>\Documents\neo4j>
 
 A basic interactive connection to the system database on an instance
 ```
-PS C:\Users\<youruser>\Documents\neo4j> .\neo4j-enterprise-4.2.3\bin\cypher-shell.bat -u neo4j -p trinity -d system
+PS C:\Users\<youruser>\Documents\neo4j> .\neo4j-enterprise-4.2.6\bin\cypher-shell.bat -u neo4j -p trinity -d system
 Connected to Neo4j using Bolt protocol version 4.2 at neo4j://localhost:7687 as user neo4j.
 Type :help for a list of available commands or :exit to exit the shell.
 Note that Cypher queries must end with a semicolon.
@@ -57,7 +53,7 @@ Bye!
 
 Some things you can do without data in the database ...
 ```
-PS C:\Users\<youruser>\Documents\neo4j> .\neo4j-enterprise-4.2.3\bin\cypher-shell.bat -u neo4j -p trinity
+PS C:\Users\<youruser>\Documents\neo4j> .\neo4j-enterprise-4.2.6\bin\cypher-shell.bat -u neo4j -p trinity
 Connected to Neo4j using Bolt protocol version 4.2 at neo4j://localhost:7687 as user neo4j.
 Type :help for a list of available commands or :exit to exit the shell.
 Note that Cypher queries must end with a semicolon.
@@ -75,14 +71,14 @@ Bye!
 
 Some things you can do without data in the database ...
 ```
-PS C:\Users\<youruser>\Documents\neo4j> .\neo4j-enterprise-4.2.3\bin\cypher-shell.bat -u neo4j -p trinity "RETURN apoc.version();"
+PS C:\Users\<youruser>\Documents\neo4j> .\neo4j-enterprise-4.2.6\bin\cypher-shell.bat -u neo4j -p trinity "RETURN apoc.version();"
 
 PS C:\Users\<youruser>\Documents\neo4j> echo "RETURN apoc.version();" > scripts\apocversion.cql
-PS C:\Users\<youruser>\Documents\neo4j> type .\scripts\apocversion.cql | .\neo4j-enterprise-4.2.3\bin\cypher-shell.bat -u neo4j -p trinity
+PS C:\Users\<youruser>\Documents\neo4j> type .\scripts\apocversion.cql | .\neo4j-enterprise-4.2.6\bin\cypher-shell.bat -u neo4j -p trinity
 
-PS C:\Users\<youruser>\Documents\neo4j> .\neo4j-enterprise-4.2.3\bin\cypher-shell.bat -u neo4j -p trinity -f .\scripts\apocversion.cql
+PS C:\Users\<youruser>\Documents\neo4j> .\neo4j-enterprise-4.2.6\bin\cypher-shell.bat -u neo4j -p trinity -f .\scripts\apocversion.cql
 
 PS C:\Users\<youruser>\Documents\neo4j> $Env:NEO4J_USERNAME = "neo4j"
 PS C:\Users\<youruser>\Documents\neo4j> $Env:NEO4J_PASSWORD = "trinity"
-PS C:\Users\<youruser>\Documents\neo4j> .\neo4j-enterprise-4.2.3\bin\cypher-shell.bat -f .\scripts\apocversion.cql
+PS C:\Users\<youruser>\Documents\neo4j> .\neo4j-enterprise-4.2.6\bin\cypher-shell.bat -f .\scripts\apocversion.cql
 ```
