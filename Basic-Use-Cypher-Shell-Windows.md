@@ -9,8 +9,12 @@ The installations mentioned above create a **neo4j** folder somewhere on your sy
 If you have the database running in **console** mode (as those installations recommend), you should at this point open a **second** powershell window and in that one also position yourself in that folder. Everything that follows will go from that assumption!
 
 Verify you are in the right spot
+```PS C:\Users\<youruser>\Documents\neo4j>
+.\scripts\environment.ps1
 ```
-PS C:\Users\<youruser>\Documents\neo4j> .\scripts\environment.ps1
+
+
+```
 Setting the versions ... Done!
 PS C:\Users\<youruser>\Documents\neo4j> dir .\neo4j-enterprise-4.2.3\bin\tools\cypher-shell.jar
 21430306 cypher-shell.jar
