@@ -16,7 +16,7 @@ Verify you are in the right spot
 
 Everything that follows will **also** assume you executed the environment script and the **NEO4J_HOME** environment variable is set!
 
-## Two - Connecting to an instance, connection to a database
+## Two - Connecting to an instance, connecting to a database
 
 As stated before, the Neo4j Cypher Shell is a standalone client tool and thus can be used to connect to **any** remote Neo4j instance that exposes it's **bolt** port. In this document however we are not going to bother with remote connections.
 

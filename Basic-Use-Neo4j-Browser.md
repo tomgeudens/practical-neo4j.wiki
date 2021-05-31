@@ -28,6 +28,13 @@ http://localhost:7474/
 ```
 and if all goes well, welcome to the **Neo4j Browser** application!
 
-## Two - Connection
+## Two - Connecting to an instance, connecting to a database
 
+Right away there's a lot going on there, but for now, connecting is what you want to do. Your **Username** is `neo4j` and your **Password** is `trinity`. Then press the (blue) **Connect** button.
+
+If the connection is made, quite a few things moved. In order to get a good start, close the following panes (every pane has an `X` on the top right)
+* The blue **Neo4j Browser Sync** pane (you'll **never** actually use that)
+* The **:play start** pane (we'll discuss browser guides later on)
+* The **:server connect** pane (which just tells you you connected, well done)
+This is already good practice. What you have to remember is that everything gets loaded into your webbrowsers DOM. The more panes with moving objects you have open, the more sluggish your experience will get ... *it's not the database that is slow, it's your webbrowser*.
 
