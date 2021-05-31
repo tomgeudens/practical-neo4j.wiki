@@ -17,6 +17,8 @@ The following recent **updated** (always update your webrowser) webbrowsers are 
 * Opera GX Browser
 
 If you are still on Internet Explorer and your admin team keeps saying that's perfectly fine and secure, you have my deepest sympathies but you might want to tell them that not even Microsoft itself believes that ...
+
 > Microsoft security chief: IE is **not** a browser, so stop using it as your default
+
 Just saying ... and it's also unlikely you'll be able to do a lot of what follows.
 
