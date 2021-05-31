@@ -36,5 +36,18 @@ If the connection is made, quite a few things moved. In order to get a good star
 * The blue **Neo4j Browser Sync** pane (you'll **never** actually use that)
 * The **:play start** pane (we'll discuss browser guides later on)
 * The **:server connect** pane (which just tells you you connected, well done)
+
 This is already good practice. What you have to remember is that everything gets loaded into your webbrowsers DOM. The more panes with moving objects you have open, the more sluggish your experience will get ... *it's not the database that is slow, it's your webbrowser*.
+
+By the way, closing the top (command) pane does work, but it always gets refreshed. What you should see there currently is `neo4j$`, a command entry field and a blue **execute** arrow.
+
+This means you are currently in the default **neo4j** database. Let's change that ... enter the following in the command field, then press the blue **execute** arrow.
+```
+:use system
+```
+Two things (should have) happened. The command pane should now show `system$` and a second pane opened that has it's own command field and execute arrow. It contains your statement. This can all be a bit confusing at first so take a moment to get used to it. In the second pane, change the command to
+```
+:use neo4j
+```
+and execute. What happened?
 
