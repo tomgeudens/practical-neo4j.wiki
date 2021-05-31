@@ -57,7 +57,7 @@ Let's first see what we have, so switch to the system database
 ```
 :use system
 ```
-and show which database we have.
+... and show which database we have.
 ```
 SHOW DATABASES;
 ```
