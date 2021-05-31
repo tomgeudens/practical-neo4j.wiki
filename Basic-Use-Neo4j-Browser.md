@@ -53,7 +53,7 @@ and execute. What happened?
 
 ## Three - Creating and removing databases
 
-Let's first see what we have ... switch to the system database
+Let's first see what we have, so switch to the system database
 ```
 :use system
 ```
