@@ -51,3 +51,29 @@ Two things (should have) happened. The command pane should now show `system$` an
 ```
 and execute. What happened?
 
+## Three - Creating and removing databases
+
+Let's first see what we have ... switch to the system database
+```
+:use system
+```
+and show which database we have.
+```
+SHOW DATABASES;
+```
+Create a new one
+```
+CREATE DATABASE exercise;
+```
+... and show again.
+```
+SHOW DATABASES;
+```
+Remove the exercise database
+```
+DROP DATABASE exercise;
+```
+... and show again.
+```
+SHOW DATABASES;
+```
