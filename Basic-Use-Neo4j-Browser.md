@@ -22,3 +22,12 @@ If you are still on Internet Explorer and your admin team keeps saying that's pe
 
 Just saying ... and it's also unlikely you'll be able to do a lot of what follows.
 
+The url you have to browse to is already shown above ... but for good measure
+```
+http://localhost:7474/
+```
+and if all goes well, welcome to the **Neo4j Browser** application!
+
+## Two - Connection
+
+
