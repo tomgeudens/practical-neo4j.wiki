@@ -160,9 +160,8 @@ MATCH (p:Person) RETURN count(*);
 
 ### Relationships
 
-**DIRECTED** (Just did it once here, ignore the auto unless you're in the Neo4j Browser ...)
+**DIRECTED**
 ```
-:auto USING PERIODIC COMMIT
 LOAD CSV WITH HEADERS FROM 'file:///movies/directors.csv' AS row
 MATCH  (p:Person {name: row.person })
 MATCH  (m:Movie  {title: row.movie})
@@ -176,7 +175,6 @@ MATCH ()-[:DIRECTED]->() RETURN count(*);
 
 **ACTED_IN**
 ```
-:auto USING PERIODIC COMMIT
 LOAD CSV WITH HEADERS FROM 'file:///movies/actors.csv' AS row
 MATCH  (p:Person {name: row.person })
 MATCH  (m:Movie  {title: row.movie})
