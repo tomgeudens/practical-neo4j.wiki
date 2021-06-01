@@ -97,7 +97,7 @@ RETURN p.name, count(f);
 
 ## Properties
 
-Step **one**
+Magical Mr White
 ```
 MATCH ()-[f:ACTED_IN {roles: ["Mr. White"]}]-() RETURN f;
 ```
