@@ -33,11 +33,11 @@ LOAD CSV FROM 'file:///movies/people.csv'
 AS row
 RETURN count(*);
 
-LOAD CSV FROM 'file:///movies/actors.csv'
+LOAD CSV FROM 'file:///movies/directors.csv'
 AS row
 RETURN count(*);
 
-LOAD CSV FROM 'file:///movies/directors.csv'
+LOAD CSV FROM 'file:///movies/actors.csv'
 AS row
 RETURN count(*);
 ```
@@ -53,11 +53,11 @@ LOAD CSV FROM 'file:///movies/people.csv'
 AS row
 RETURN * LIMIT 5;
 
-LOAD CSV FROM 'file:///movies/actors.csv'
+LOAD CSV FROM 'file:///movies/directors.csv'
 AS row
 RETURN * LIMIT 5;
 
-LOAD CSV FROM 'file:///movies/directors.csv'
+LOAD CSV FROM 'file:///movies/actors.csv'
 AS row
 RETURN * LIMIT 5;
 ```
@@ -72,11 +72,11 @@ LOAD CSV WITH HEADERS FROM 'file:///movies/people.csv'
 AS row
 RETURN row, keys(row) LIMIT 5;
 
-LOAD CSV WITH HEADERS FROM 'file:///movies/actors.csv'
+LOAD CSV WITH HEADERS FROM 'file:///movies/directors.csv'
 AS row
 RETURN row, keys(row) LIMIT 5;
 
-LOAD CSV WITH HEADERS FROM 'file:///movies/directors.csv'
+LOAD CSV WITH HEADERS FROM 'file:///movies/actors.csv'
 AS row
 RETURN row, keys(row) LIMIT 5;
 ```
@@ -95,9 +95,9 @@ Your new bedside companion ...
 [Cypher Reference Card](https://neo4j.com/docs/cypher-refcard/current/)
 
 
-### Trainer makes a mistake
+### Bulk data loading in action
 
-So do **not** execute this ... unless you want to of course ...
+Finally loading those movies
 ```
 LOAD CSV WITH HEADERS FROM 'file:///movies/movies.csv' 
 AS row
@@ -105,7 +105,7 @@ CREATE (m:Movie {title: row.title, released: toInteger(row.released), tagline: r
 RETURN m;
 ```
 
-And cleans up in a strange way ...
+Cleaning things up
 ```
 CALL apoc.periodic.commit(
  "MATCH ()-[r]->() WITH r LIMIT $limit DELETE r RETURN count(*)",
@@ -133,38 +133,29 @@ CALL db.indexes();
 
 **Movie**
 ```
-USING PERIODIC COMMIT
 LOAD CSV WITH HEADERS FROM 'file:///movies/movies.csv' AS row
 CREATE (:Movie {title: row.title, released: toInteger(row.released), tagline: row.tagline});
 ```
-if that doesn't work then listen to the trainer **explain** it first, then do this (Neo4j Browser only)
 
+and verify
 ```
-:auto USING PERIODIC COMMIT
-LOAD CSV WITH HEADERS FROM 'file:///movies/movies.csv' AS row
-CREATE (:Movie {title: row.title, released: toInteger(row.released), tagline: row.tagline});
+MATCH (m:Movie) RETURN count(*);
+```
+
+also verify this
+```
+MATCH (m:Movie) WHERE m.title = "Something's Gotta Give" RETURN m;
 ```
 
 **Person**
 ```
-USING PERIODIC COMMIT
-LOAD CSV WITH HEADERS FROM 'file:///movies/people.csv' AS row
-CREATE (:Person {name: row.name, born: toInteger(row.born)});
-```
-or 
-
-```
-:auto USING PERIODIC COMMIT
 LOAD CSV WITH HEADERS FROM 'file:///movies/people.csv' AS row
 CREATE (:Person {name: row.name, born: toInteger(row.born)});
 ```
 
-and verify (statement by statement)
-
+and verify
 ```
-MATCH (m:Movie) RETURN count(*);
 MATCH (p:Person) RETURN count(*);
-MATCH (m:Movie) WHERE m.title = "Something's Gotta Give" RETURN m;
 ```
 
 ### Relationships
@@ -178,6 +169,11 @@ MATCH  (m:Movie  {title: row.movie})
 MERGE (p)-[:DIRECTED]->(m);
 ```
 
+And verify
+```
+MATCH ()-[:DIRECTED]->() RETURN count(*);
+```
+
 **ACTED_IN**
 ```
 :auto USING PERIODIC COMMIT
@@ -189,6 +185,11 @@ ON CREATE SET actedIn.roles = split(row.roles,';');
 ```
 
 And verify
+```
+MATCH ()-[:ACTED_IN]->() RETURN count(*);
+```
+
+Tom Hanks mystery explained ...
 ```
 MATCH (p:Person {name: "Tom Hanks"})-[a:ACTED_IN]->(m:Movie) RETURN p,a,m;
 ```
