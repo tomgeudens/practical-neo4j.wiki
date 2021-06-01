@@ -16,9 +16,9 @@ DIRECTED Relationships | [import/movies/directors.csv](http://data.neo4j.com/int
 Take a moment to appreciate how much difference the 4.x release makes here. In the old days you'd have to stop your instance, move the current data out of the way (if you wanted to keep it) and restart the instance whereas now you just ...
 
 ```
-:USE system
+:use system
 CREATE DATABASE movies;
-:USE movies
+:use movies
 ```
 
 ### Inspection
