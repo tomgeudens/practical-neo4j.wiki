@@ -41,7 +41,7 @@ MATCH (p:Person {name: "Tom Hanks"})-[a:ACTED_IN]->(m:Movie)
 RETURN {name: p.name, randomrole: apoc.coll.randomItem(a.roles), title: m.title} as result;
 ```
 
-## Where makes it conditional
+## WHERE makes it conditional
 
 This is 100% equivalent to the first "Tom Hanks" query we did ...
 ```
@@ -50,7 +50,7 @@ WHERE p.name = "Tom Hanks"
 RETURN p;
 ```
 
-## Where can check patterns
+## WHERE can check patterns
 
 But it can't create variables ...
 ```
