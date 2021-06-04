@@ -258,14 +258,14 @@ Create the relationship
 ```
 MATCH (t:Training {title: "Basics"})
 MATCH (tr:Trainer {name: "Tom Geudens"})
-MERGE (tr)-[te:TEACHES {location: "Online", when: date("2021-03-19")}]->(t)
+MERGE (tr)-[te:TEACHES {location: "Online", when: date("2021-06-04")}]->(t)
 RETURN tr,te,t;
 ```
 
 Just an update?
 ```
 MATCH (tr:Trainer {name: "Tom Geudens"})-[t:TEACHES]->(f:Training {title: "Basics"})
-SET tr.age = 48, t.at = time("11:00:00"), f.duration = duration("PT2H")
+SET tr.age = 48, t.at = time("10:00:00"), f.duration = duration("PT2H")
 RETURN tr, t, f;
 ```
 
