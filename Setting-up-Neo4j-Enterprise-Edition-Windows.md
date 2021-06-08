@@ -226,12 +226,12 @@ Starting Neo4j!
 Setting the versions ... Done!
 Setting Java Environment for this session ... Done!
 Importing Neo4j Modules ... Done!
-2021-05-10 05:21:11.222+0000 INFO  Starting...
-2021-05-10 05:21:13.263+0000 INFO  ======== Neo4j 4.2.7 ========
-2021-05-10 05:21:27.740+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2021-05-10 05:21:27.905+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2021-05-10 05:21:28.517+0000 INFO  Remote interface available at http://localhost:7474/
-2021-05-10 05:21:28.518+0000 INFO  Started.
+2021-06-08 06:53:53.664+0000 INFO  Starting...
+2021-06-08 06:53:55.538+0000 INFO  ======== Neo4j 4.2.7 ========
+2021-06-08 06:54:15.037+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2021-06-08 06:54:15.241+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2021-06-08 06:54:15.876+0000 INFO  Remote interface available at http://localhost:7474/
+2021-06-08 06:54:15.876+0000 INFO  Started.
 ```
 
 **Enjoy!**
