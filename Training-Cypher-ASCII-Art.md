@@ -15,89 +15,154 @@
 
 ## Nodes
 
-Step **one**
+**001**
 ```
-MATCH (p:Person {name: "Tom Hanks"})-[]->()
-RETURN p.name, count(*);
+MATCH (:Person {name: "Tom Hanks"})-[]->()
+RETURN count(*);
 ```
 
+**002**
 ```
 CREATE ();
 ```
 
+**003**
 ```
-MATCH (n) WHERE labels(n) = [] RETURN n;
+MATCH (n) WHERE labels(n) = [] 
+RETURN n;
 ```
 
-Step **two**
+**004**
+```
+MATCH (n) WHERE labels(n) = [] 
+DELETE n;
+```
+
+**005**
 ```
 MATCH (p:Person {name: "Tom Hanks"})-[]->(x)
-RETURN p.name, x.title;
+RETURN x.title;
 ```
 
+**006**
 ```
 CREATE (x)
 DELETE x;
 ```
 
-Step **three**
+**007**
 ```
-MATCH (p:Person {name: "Tom Hanks"})-[]->(:Movie)
-RETURN p.name, count(*);
+MATCH (:Person {name: "Tom Hanks"})-[]->(:Movie)
+RETURN count(*);
 ```
 
+**008**
 ```
 CREATE (:AtLeastICanFindIt);
 ```
 
-Step **four**
+**009**
+```
+MATCH (n:AtLeastICanFindIt)
+DELETE n;
+```
+
+**010**
 ```
 MATCH (p:Person {name: "Tom Hanks"})-[]->(f:Movie)
 RETURN p.name, f.title;
 ```
 
+**011**
 ```
 CREATE (f:AtLeastICanFindIt)
 RETURN labels(f);
 ```
 
-Step **five**
+**012**
+```
+MATCH (f:AtLeastICanFindIt)
+DELETE f;
+```
+
+**013**
 ```
 CREATE (f:Movie:Person)
 RETURN labels(f);
 ```
 
+**014**
 ```
-MATCH (f:Movie:Person) DELETE f;
+MATCH (f:Movie:Person) 
+DELETE f;
 ```
 
 ## Relationships
 
-Step **one**
+**015**
+```
+MATCH (:Person {name: "Tom Hanks"})-[]-()
+RETURN count(*);
+```
+
+**016**
+```
+MATCH (:Person {name: "Tom Hanks"})--()
+RETURN count(*);
+```
+
+**017**
+```
+MATCH (n) 
+WHERE NOT EXISTS ( (n)-[]->() )
+RETURN count(*);
+```
+
+**018**
 ```
 CREATE ()-[:DOESMORETHANYOUTHINK]->();
 ```
 
+**019**
 ```
-MATCH p=()-[:DOESMORETHANYOUTHINK]->() DELETE p;
+MATCH pattern=()-[:DOESMORETHANYOUTHINK]->()
+RETURN pattern;
 ```
 
-Step **two**
+**020**
+```
+MATCH pattern=()-[:DOESMORETHANYOUTHINK]->()
+DELETE pattern;
+```
+
+**021**
 ```
 MATCH (p:Person {name: "Tom Hanks"})-[f:ACTED_IN]->(m:Movie)
 RETURN p.name, f.roles, m.title;
 ```
 
-Step **three**
+**022**
 ```
 MATCH (p:Person {name: "Tom Hanks"})-[f:ACTED_IN|DIRECTED]->(m:Movie)
 RETURN p.name, count(f);
 ```
 
-
 ## Properties
 
-Magical Mr White
+**023**
 ```
-MATCH ()-[f:ACTED_IN {roles: ["Mr. White"]}]-() RETURN f;
+CREATE (:Person {name: "John Doe"});
+```
+
+**024**
+```
+MATCH (p:Person {name: "John Doe"})
+DELETE p;
+```
+
+**025**
+```
+MATCH (m:Movie {title: "The Matrix"})
+CREATE pattern=(:Person {name: "John Doe"})-[:ACTED_IN {roles: ["Himself"]}]->(m)
+RETURN pattern;
 ```
