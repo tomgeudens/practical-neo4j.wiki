@@ -1,10 +1,10 @@
 **Context**: This document provides the instructions to do a manual setup of the databases for the **Graph Data Science** training. 
 
-**Prerequisite**: The document will assume you have done a [Setup Neo4j Enterprise on Windows (4.2)](https://github.com/tomgeudens/practical-neo4j/wiki/Setting-up-Neo4j-Enterprise-Edition-Windows) and have an instance running in a regular (non-elevated) **powershell** window.
+**Prerequisite**: The document will assume you have done a [Setup Neo4j Enterprise on Windows (4.3)](https://github.com/tomgeudens/practical-neo4j/wiki/Setting-up-Neo4j-Enterprise-Edition-Windows) and have an instance running in a regular (non-elevated) **powershell** window.
 
-**Version**: this document is current for version **4.2.5**
+**Version**: this document is current for version **4.3.2**
 
-**Last Update**: 2021/04/27 - Update 4.2.5, GDS 1.5.1
+**Last Update**: 2021/07/19 - Update 4.3.2, GDS 1.6.2
 
 ## One - Location Location Location
 While the database is running in one **powershell** window, we are going to position ourselves in a **second** window. This document will assume you did the installation in **C:\users\<your user>\Documents\neo4j**, please adapt the instructions to your installation folder if necessary.
@@ -42,8 +42,8 @@ PS C:\Users\Your User\Documents\neo4j> dir .\dump\*.dump
 
 ...    Length Name
 ...    ------ ----
-...   2830323 gds_gameofthrones.dump
-...  74003647 gds_paysim.dump
+...   2844803 gds_gameofthrones.dump
+...  73742915 gds_paysim.dump
 ```
 
 ## Three - Loading the dumps
@@ -51,21 +51,23 @@ The beauty of the Neo4j 4.x release is that we can create new databases on the f
 
 ```
 PS C:\Users\Your User\Documents\neo4j> . .\scripts\environment.ps1
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.5\bin\neo4j-admin.ps1 load --from=dump\gds_gameofthrones.dump --database=gameofthrones
-Done: 81 files, 21.12MiB processed.
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.5\bin\neo4j-admin.ps1 load --from=dump\gds_paysim.dump --database=paysim
-Done: 108 files, 314.2MiB processed.
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.3.2\bin\neo4j-admin.ps1 load --from=..\dump\gds_gameofthrones.dump --database=gameofthrones
+Selecting JVM - Version:11.0.11, Name:OpenJDK 64-Bit Server VM, Vendor:Azul Systems, Inc.
+Done: 84 files, 21.16MiB processed.
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.3.2\bin\neo4j-admin.ps1 load --from=..\dump\gds_paysim.dump --database=paysim
+Selecting JVM - Version:11.0.11, Name:OpenJDK 64-Bit Server VM, Vendor:Azul Systems, Inc.
+Done: 111 files, 314.3MiB processed.
 
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.5\bin\cypher-shell.bat -u neo4j -p trinity -d system "CREATE DATABASE gameofthrones;"
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.5\bin\cypher-shell.bat -u neo4j -p trinity -d system "CREATE DATABASE paysim;"
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d system "CREATE DATABASE gameofthrones;"
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d system "CREATE DATABASE paysim;"
 
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.5\bin\cypher-shell.bat -u neo4j -p trinity -d gameofthrones "MATCH () RETURN count(*);"
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d gameofthrones "MATCH () RETURN count(*);"
 +----------+
 | count(*) |
 +----------+
 | 2642     |
 +----------+
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.2.5\bin\cypher-shell.bat -u neo4j -p trinity -d paysim "MATCH () RETURN count(*);"
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d paysim "MATCH () RETURN count(*);"
 +----------+
 | count(*) |
 +----------+
@@ -79,7 +81,7 @@ You can now exit this **powershell** window, the running instance (leave that on
 ## Verify Browser Guide access
 We'll quickly test if you have access to the browser guides that'll be used during the training. If you did the above installation, the Neo4j Browser itself will allow it, but your organization may restrict access in other ways.
 
-Fire up a regular webbrowser (a recent Chrome, Firefox or Microsoft Edge are all fine, Microsoft IE and Safari may give issues) and browse to your [running instance](http://localhost:7474). Log on to the default database.
+Fire up a regular webbrowser (a recent Chrome, Firefox, Microsoft Edge or Opera GX are all fine, Microsoft IE and Safari may give issues) and browse to your [running instance](http://localhost:7474). Log on to the default database (username is **neo4j**, password is **trinity**).
 
 Paste the following (complete command with colon included, that's **not** a url) in the Neo4j Browser 
 ```
