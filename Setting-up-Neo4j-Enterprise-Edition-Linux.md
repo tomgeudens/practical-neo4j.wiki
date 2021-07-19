@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **4.3.2**
 
-**Last Update**: 2021/07/02 - Neo4j 4.3.2
+**Last Update**: 2021/07/19 - GDS 1.6.2
 
 ## One - Location Location Location
 
@@ -57,7 +57,7 @@ APOC Email dependencies | [install/apoc-email-dependencies-4.3.0.0.jar](https://
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.3.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.0/apoc-mongodb-dependencies-4.3.0.0.jar)
 APOC NLP dependencies | [install/apoc-nlp-dependencies-4.3.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.0/apoc-nlp-dependencies-4.3.0.0.jar)
 APOC XLS dependencies | [install/apoc-xls-dependencies-4.3.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.0/apoc-xls-dependencies-4.3.0.0.jar)
-GDS library | [install/neo4j-graph-data-science-1.6.1-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.6.1-standalone.zip)
+GDS library | [install/neo4j-graph-data-science-1.6.2-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.6.2-standalone.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -71,7 +71,7 @@ The instructions below will use a simple script to accomplish this. Note that th
 ...  10848417 ... apoc-nlp-dependencies-4.3.0.0.jar
 ...  13956778 ... apoc-xls-dependencies-4.3.0.0.jar
 ... 157198523 ... neo4j-enterprise-4.3.2-unix.tar.gz
-...  30713871 ... neo4j-graph-data-science-1.6.1-standalone.zip
+...  30719860 ... neo4j-graph-data-science-1.6.2-standalone.zip
 ...  43561037 ... zulu11.48.21-ca-jre11.0.11-linux_x64.tar.gz
 
 ```
@@ -86,7 +86,7 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
 + tar -xzf install/zulu11.48.21-ca-jre11.0.11-linux_x64.tar.gz
 + tar -xzf install/neo4j-enterprise-4.3.2-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-1.6.1-standalone.zip -d install
++ unzip -q install/neo4j-graph-data-science-1.6.2-standalone.zip -d install
 
 <user>@<machine>:~/neo4j$ ls -l
 ... install
@@ -106,7 +106,7 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 + mv install/apoc-mongodb-dependencies-4.3.0.0.jar neo4j-enterprise-4.3.2/plugins
 + mv install/apoc-nlp-dependencies-4.3.0.0.jar neo4j-enterprise-4.3.2/plugins
 + mv install/apoc-xls-dependencies-4.3.0.0.jar neo4j-enterprise-4.3.2/plugins
-+ mv install/neo4j-graph-data-science-1.6.1.jar neo4j-enterprise-4.3.2/plugins
++ mv install/neo4j-graph-data-science-1.6.2.jar neo4j-enterprise-4.3.2/plugins
 ```
 And verify that things match up ...
 ```
@@ -117,7 +117,7 @@ And verify that things match up ...
 ...  1483694 ... apoc-mongodb-dependencies-4.3.0.0.jar
 ... 10848417 ... apoc-nlp-dependencies-4.3.0.0.jar
 ... 13956778 ... apoc-xls-dependencies-4.3.0.0.jar
-... 34725141 ... neo4j-graph-data-science-1.6.1.jar
+... 34730908 ... neo4j-graph-data-science-1.6.2.jar
 ...     2217 ... README.txt
 ```
 
@@ -174,12 +174,12 @@ certificates: /home/<user>/neo4j/neo4j-enterprise-4.3.2/certificates
 licenses:     /home/<user>/neo4j/neo4j-enterprise-4.3.2/licenses
 run:          /home/<user>/neo4j/neo4j-enterprise-4.3.2/run
 Starting Neo4j.
-2021-07-02 05:55:00.702+0000 INFO  Starting...
-2021-07-02 05:55:05.450+0000 INFO  ======== Neo4j 4.3.2 ========
-2021-07-02 05:55:38.808+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2021-07-02 05:55:39.411+0000 INFO  Bolt enabled on [0:0:0:0:0:0:0:0%0]:7687.
-2021-07-02 05:55:41.149+0000 INFO  Remote interface available at http://localhost:7474/
-2021-07-02 05:55:41.153+0000 INFO  Started.
+2021-07-19 03:27:32.783+0000 INFO  Starting...
+2021-07-19 03:27:36.458+0000 INFO  ======== Neo4j 4.3.2 ========
+2021-07-19 03:28:09.803+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2021-07-19 03:28:10.473+0000 INFO  Bolt enabled on [0:0:0:0:0:0:0:0%0]:7687.
+2021-07-19 03:28:12.283+0000 INFO  Remote interface available at http://localhost:7474/
+2021-07-19 03:28:12.288+0000 INFO  Started.
 ```
 
 **Enjoy!**
