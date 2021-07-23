@@ -36,7 +36,7 @@ Do check that the sizes match with yours !
 
 ```
 <user>@<machine>:~/neo4j$ ls -l dump
-...  2844803 ... gds_gameofthrones.dump
+...  2989545 ... gds_gameofthrones.dump
 ... 73742915 ... gds_paysim.dump
 ```
 
@@ -47,7 +47,7 @@ The beauty of the Neo4j 4.x release is that we can create new databases on the f
 <user>@<machine>:~/neo4j$ . ./scripts/environment.sh
 <user>@<machine>:~/neo4j$ neo4j-enterprise-4.3.2/bin/neo4j-admin load --from=dump/gds_gameofthrones.dump --database=gameofthrones
 Selecting JVM - Version:11.0.11, Name:OpenJDK 64-Bit Server VM, Vendor:Azul Systems, Inc.
-Done: 84 files, 21.16MiB processed.
+Done: 83 files, 21.97MiB processed.
 <user>@<machine>:~/neo4j$ neo4j-enterprise-4.3.2/bin/neo4j-admin load --from=dump/gds_paysim.dump --database=paysim
 Selecting JVM - Version:11.0.11, Name:OpenJDK 64-Bit Server VM, Vendor:Azul Systems, Inc.
 Done: 111 files, 314.3MiB processed.
@@ -59,7 +59,7 @@ Done: 111 files, 314.3MiB processed.
 +----------+
 | count(*) |
 +----------+
-| 2642     |
+| 2641     |
 +----------+
 <user>@<machine>:~/neo4j$ neo4j-enterprise-4.3.2/bin/cypher-shell -u neo4j -p trinity -d paysim "MATCH () RETURN count(*);"
 +----------+
