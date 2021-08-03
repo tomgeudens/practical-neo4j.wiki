@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **4.3.2**
 
-**Last Update**: 2021/07/19 - GDS 1.6.2
+**Last Update**: 2021/08/03 - GDS 1.6.4, Zulu Java 11.0.12
 
 **Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.1.3](https://github.com/PowerShell/PowerShell/releases/download/v7.1.3/PowerShell-7.1.3-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 5 and up is usually fine).
 
@@ -72,7 +72,7 @@ In this step a subfolder **install** will be created and the following softwares
 
 What | Location
 ---- | --------
-Java JRE | [install/zulu11.48.21-ca-jre11.0.11-win_x64.zip](https://cdn.azul.com/zulu/bin/zulu11.48.21-ca-jre11.0.11-win_x64.zip)
+Java JRE | [install/zulu11.50.19-ca-jre11.0.12-win_x64.zip](https://cdn.azul.com/zulu/bin/zulu11.50.19-ca-jre11.0.12-win_x64.zip)
 Neo4j Enterprise Server | [install/neo4j-enterprise-4.3.2-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.3.2-windows.zip)
 APOC library | [install/apoc-4.3.1.0-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.1.0/apoc-4.3.1.0-all.jar)
 APOC Couchbase dependencies | [install/apoc-couchbase-dependencies-4.3.1.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.1.0/apoc-couchbase-dependencies-4.3.1.0.jar)
@@ -80,7 +80,7 @@ APOC Email dependencies | [install/apoc-email-dependencies-4.3.1.0.jar](https://
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.3.1.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.1.0/apoc-mongodb-dependencies-4.3.1.0.jar)
 APOC NLP dependencies | [install/apoc-nlp-dependencies-4.3.1.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.1.0/apoc-nlp-dependencies-4.3.1.0.jar)
 APOC XLS dependencies | [install/apoc-xls-dependencies-4.3.1.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.1.0/apoc-xls-dependencies-4.3.1.0.jar)
-GDS library | [install/neo4j-graph-data-science-1.6.2-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.6.2-standalone.zip)
+GDS library | [install/neo4j-graph-data-science-1.6.4-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.6.4-standalone.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -90,8 +90,8 @@ Downloading - there is no progress indicator! Please be patient!
 Setting the versions ... Done!
 Creating 'install' folder ... Done!
 neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-4.3.2-windows.zip  ... Done!
-jre to: C:\Users\Your User\Documents\neo4j\install\zulu11.48.21-ca-jre11.0.11-win_x64.zip  ... Done!
-gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-1.6.2-standalone.zip  ... Done!
+jre to: C:\Users\Your User\Documents\neo4j\install\zulu11.50.19-ca-jre11.0.12-win_x64.zip  ... Done!
+gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-1.6.4-standalone.zip  ... Done!
 apoc to: C:\Users\Your User\Documents\neo4j\install\apoc-4.3.1.0-all.jar  ... Done!
 apoccouchbase to: C:\Users\Your User\Documents\neo4j\install\apoc-couchbase-dependencies-4.3.1.0.jar  ... Done!
 apocemail to: C:\Users\Your User\Documents\neo4j\install\apoc-email-dependencies-4.3.1.0.jar  ... Done!
@@ -117,8 +117,8 @@ PS C:\Users\Your User\Documents\neo4j> dir .\install\
 ...  10848417 apoc-nlp-dependencies-4.3.1.0.jar
 ...  13956778 apoc-xls-dependencies-4.3.1.0.jar
 ... 157715506 neo4j-enterprise-4.3.2-windows.zip
-...  30719860 neo4j-graph-data-science-1.6.2-standalone.zip
-...  40312508 zulu11.48.21-ca-jre11.0.11-win_x64.zip
+...  30725676 neo4j-graph-data-science-1.6.4-standalone.zip
+...  40461859 zulu11.50.19-ca-jre11.0.12-win_x64.zip
 ```
 
 Next up ... unpacking the softwares ...
@@ -169,7 +169,7 @@ PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-4.3.2\plugins\
 ...  1483694 apoc-mongodb-dependencies-4.3.1.0.jar
 ... 10848417 apoc-nlp-dependencies-4.3.1.0.jar
 ... 13956778 apoc-xls-dependencies-4.3.1.0.jar
-... 34730908 neo4j-graph-data-science-1.6.2.jar
+... 34736797 neo4j-graph-data-science-1.6.4.jar
 ...     2266 README.txt
 ```
 
@@ -203,7 +203,7 @@ Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.3.2\conf
 Done!
 Setting Java Environment for this session ... Done!
 Importing Neo4j Modules ... Done!
-Setting neo4j initial password ... Selecting JVM - Version:11.0.11, Name:OpenJDK 64-Bit Server VM, Vendor:Azul Systems, Inc.
+Setting neo4j initial password ... Selecting JVM - Version:11.0.12, Name:OpenJDK 64-Bit Server VM, Vendor:Azul Systems, Inc.
 Changed password for user 'neo4j'.
 0
 Done!
@@ -234,12 +234,12 @@ certificates: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.3.2\certific
 licenses:     C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.3.2\licenses
 run:          C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.3.2\run
 Starting Neo4j.
-2021-07-19 03:05:32.788+0000 INFO  Starting...
-2021-07-19 03:05:35.001+0000 INFO  ======== Neo4j 4.3.2 ========
-2021-07-19 03:05:52.110+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2021-07-19 03:05:52.501+0000 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
-2021-07-19 03:05:53.096+0000 INFO  Remote interface available at http://localhost:7474/
-2021-07-19 03:05:53.098+0000 INFO  Started.
+2021-08-03 03:42:22.219+0000 INFO  Starting...
+2021-08-03 03:42:24.882+0000 INFO  ======== Neo4j 4.3.2 ========
+2021-08-03 03:42:43.600+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2021-08-03 03:42:44.030+0000 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
+2021-08-03 03:42:44.705+0000 INFO  Remote interface available at http://localhost:7474/
+2021-08-03 03:42:44.707+0000 INFO  Started.
 ```
 
 **Enjoy!**
