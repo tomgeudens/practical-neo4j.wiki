@@ -82,12 +82,136 @@ Verify that it worked
 dir .\dump\neo4j.dump
 ```
 
+Start the database
+```
+.\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d system "START DATABASE neo4j;"
+```
+
+Check that it worked
+```
+.\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d system "SHOW DATABASES;"
+```
+
 ## Load
+
+Load the dump
+```
+.\neo4j-enterprise-4.3.2\bin\neo4j-admin.ps1 load --database=loaded --from=..\dump\neo4j.dump
+```
+
+Create the database
+```
+.\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d system "CREATE DATABASE loaded;"
+```
+
+Verify
+```
+.\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d loaded "MATCH () RETURN COUNT(*);"
+```
 
 ## Backup
 
+Take a backup
+```
+.\neo4j-enterprise-4.3.2\bin\neo4j-admin.ps1 backup --database=neo4j --backup-dir=..\backup
+```
+
+Verify
+```
+dir .\backup\neo4j
+```
+
+Make a change on the database
+```
+.\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d neo4j "CREATE (:Person {name: 'Tom Geudens'});"
+```
+
+Backup again (it's the **same** command)
+```
+.\neo4j-enterprise-4.3.2\bin\neo4j-admin.ps1 backup --database=neo4j --backup-dir=..\backup
+```
+
 ## Restore
+
+Prepare the restore
+```
+.\neo4j-enterprise-4.3.2\bin\neo4j-admin.ps1 prepare-restore --target=..\backup\neo4j
+```
+
+Do the restore
+```
+.\neo4j-enterprise-4.3.2\bin\neo4j-admin.ps1 restore --database=restored --from=..\backup\neo4j
+```
+
+Create the database
+```
+.\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d system "CREATE DATABASE restored;"
+```
+
+Verify
+```
+.\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d restored "MATCH (p:Person {name: 'Tom Geudens'}) RETURN p;"
+```
 
 ## Copy
 
+Stop the database
+```
+.\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d system "STOP DATABASE neo4j;"
+```
+
+Verify
+```
+.\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d system "SHOW DATABASES;"
+```
+
+Take the copy
+```
+.\neo4j-enterprise-4.3.2\bin\neo4j-admin.ps1 copy --from-database=neo4j --to-database=copied
+```
+Make sure you cut-and-paste the schema syntax into a text editor of some sort.
+
+Create the database
+```
+.\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d system "CREATE DATABASE copied;"
+```
+
+Enter an interactive Cypher Shell and paste the schema syntax
+```
+.\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d copied
+
+# paste the schema syntax
+:quit
+```
+
+Verify the count
+```
+.\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d copied "MATCH () RETURN COUNT(*);"
+```
+
+Verify the constraints
+```
+.\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d copied "CALL db.constraints();"
+```
+
+Start the database
+```
+.\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d system "START DATABASE neo4j;"
+```
+
+Verify
+```
+.\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d system "SHOW DATABASES;"
+```
+
 ## Remote
+
+Create a directory
+```
+mkdir backup\remote
+```
+
+Your teacher will provide you with the IP to use for the below command.
+```
+.\neo4j-enterprise-4.3.2\bin\neo4j-admin.ps1 backup --from=<theprovidedip>:6362 --backup-dir=..\backup\remote --database=remoted
+```
