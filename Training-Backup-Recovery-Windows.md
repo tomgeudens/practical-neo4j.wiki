@@ -24,6 +24,42 @@ CREATE CONSTRAINT uc_Person_name ON (p:Person) ASSERT p.name IS UNIQUE;
 CREATE INDEX index_Movie_tagline FOR (m:Movie) ON (m.tagline);
 ```
 
+With the data loaded, open a **second** powershell window. Position yourself once more in the **neo4j** folder.
+
+First check that you are in the right spot
+```
+dir
+
+d----    __/__/2021     __:__         install
+d----    __/__/2021     __:__         neo4j-enterprise-4.3.2
+d----    __/__/2021     __:__         scripts
+d----    __/__/2021     __:__         zulu11.50.19-ca-jre11.0.12-win_x64
+```
+
+Create some additional folders
+```
+mkdir dump
+mkdir backup
+```
+
+And verify
+```
+dir
+
+d----    __/__/2021     __:__         backup
+d----    __/__/2021     __:__         dump
+d----    __/__/2021     __:__         install
+d----    __/__/2021     __:__         neo4j-enterprise-4.3.2
+d----    __/__/2021     __:__         scripts
+d----    __/__/2021     __:__         zulu11.50.19-ca-jre11.0.12-win_x64
+```
+
+Next set the enviroment 
+```
+. .\scripts\environment.ps1
+```
+**Note** that there are two dots (with a blank in between) there. All that follows will assume you have done this and are positioned right here. So if you have to do it over, position again, verify and set the enviroment again.
+
 ## Dump
 
 ## Load
