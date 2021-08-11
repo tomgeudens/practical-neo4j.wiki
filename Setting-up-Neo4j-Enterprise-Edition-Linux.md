@@ -1,8 +1,8 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user single machine developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **4.3.2**
+**Version**: this document is current for version **4.3.3**
 
-**Last Update**: 2021/08/03 - GDS 1.6.4, Zulu Java 11.0.12
+**Last Update**: 2021/08/11 - Neo4j 4.3.3
 
 ## One - Location Location Location
 
@@ -18,20 +18,20 @@ This document will assume everything (software, installation, database) is going
 Everything that follows will assume that you are positioned in the neo4j folder !
 
 Now, six scripts need to be put in the scripts folder. You can download these from here :
-* [version.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/version.sh)
-* [download.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/download.sh)
-* [unpack.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/unpack.sh)
-* [move.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/move.sh)
-* [settings.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/settings.sh)
-* [environment.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/environment.sh)
+* [version.sh](https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/version.sh)
+* [download.sh](https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/download.sh)
+* [unpack.sh](https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/unpack.sh)
+* [move.sh](https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/move.sh)
+* [settings.sh](https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/settings.sh)
+* [environment.sh](https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/environment.sh)
 
 ```
-<user>@<machine>:~/neo4j$ wget -O "scripts/version.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/version.sh
-<user>@<machine>:~/neo4j$ wget -O "scripts/download.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/download.sh
-<user>@<machine>:~/neo4j$ wget -O "scripts/unpack.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/unpack.sh
-<user>@<machine>:~/neo4j$ wget -O "scripts/move.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/move.sh
-<user>@<machine>:~/neo4j$ wget -O "scripts/settings.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/settings.sh
-<user>@<machine>:~/neo4j$ wget -O "scripts/environment.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/environment.sh
+<user>@<machine>:~/neo4j$ wget -O "scripts/version.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/version.sh
+<user>@<machine>:~/neo4j$ wget -O "scripts/download.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/download.sh
+<user>@<machine>:~/neo4j$ wget -O "scripts/unpack.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/unpack.sh
+<user>@<machine>:~/neo4j$ wget -O "scripts/move.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/move.sh
+<user>@<machine>:~/neo4j$ wget -O "scripts/settings.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/settings.sh
+<user>@<machine>:~/neo4j$ wget -O "scripts/environment.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/environment.sh
 ```
 Do verify the sizes match up ...
 ```
@@ -50,7 +50,7 @@ In this step a subfolder **install** will be created and the following softwares
 What | Location
 ---- | --------
 Java JRE | [install/zulu11.50.19-ca-jre11.0.12-linux_x64.tar.gz](https://cdn.azul.com/zulu/bin/zulu11.50.19-ca-jre11.0.12-linux_x64.tar.gz)
-Neo4j Enterprise Server | [install/neo4j-enterprise-4.3.2-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.3.2-unix.tar.gz)
+Neo4j Enterprise Server | [install/neo4j-enterprise-4.3.3-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.3.3-unix.tar.gz)
 APOC library | [install/apoc-4.3.0.0-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.0/apoc-4.3.0.0-all.jar)
 APOC Couchbase dependencies | [install/apoc-couchbase-dependencies-4.3.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.0/apoc-couchbase-dependencies-4.3.0.0.jar)
 APOC Email dependencies | [install/apoc-email-dependencies-4.3.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.0/apoc-email-dependencies-4.3.0.0.jar)
@@ -70,7 +70,7 @@ The instructions below will use a simple script to accomplish this. Note that th
 ...   1483694 ... apoc-mongodb-dependencies-4.3.0.0.jar
 ...  10848417 ... apoc-nlp-dependencies-4.3.0.0.jar
 ...  13956778 ... apoc-xls-dependencies-4.3.0.0.jar
-... 157198523 ... neo4j-enterprise-4.3.2-unix.tar.gz
+... 159941377 ... neo4j-enterprise-4.3.3-unix.tar.gz
 ...  30725676 ... neo4j-graph-data-science-1.6.4-standalone.zip
 ...  43875763 ... zulu11.50.19-ca-jre11.0.12-linux_x64.tar.gz
 
@@ -85,12 +85,12 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
 + tar -xzf install/zulu11.50.19-ca-jre11.0.12-linux_x64.tar.gz
-+ tar -xzf install/neo4j-enterprise-4.3.2-unix.tar.gz
++ tar -xzf install/neo4j-enterprise-4.3.3-unix.tar.gz
 + unzip -q install/neo4j-graph-data-science-1.6.4-standalone.zip -d install
 
 <user>@<machine>:~/neo4j$ ls -l
 ... install
-... neo4j-enterprise-4.3.2
+... neo4j-enterprise-4.3.3
 ... scripts
 ... zulu11.50.19-ca-jre11.0.12-linux_x64
 ```
@@ -100,17 +100,17 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/move.sh
-+ mv install/apoc-4.3.0.0-all.jar neo4j-enterprise-4.3.2/plugins
-+ mv install/apoc-couchbase-dependencies-4.3.0.0.jar neo4j-enterprise-4.3.2/plugins
-+ mv install/apoc-email-dependencies-4.3.0.0.jar neo4j-enterprise-4.3.2/plugins
-+ mv install/apoc-mongodb-dependencies-4.3.0.0.jar neo4j-enterprise-4.3.2/plugins
-+ mv install/apoc-nlp-dependencies-4.3.0.0.jar neo4j-enterprise-4.3.2/plugins
-+ mv install/apoc-xls-dependencies-4.3.0.0.jar neo4j-enterprise-4.3.2/plugins
-+ mv install/neo4j-graph-data-science-1.6.4.jar neo4j-enterprise-4.3.2/plugins
++ mv install/apoc-4.3.0.0-all.jar neo4j-enterprise-4.3.3/plugins
++ mv install/apoc-couchbase-dependencies-4.3.0.0.jar neo4j-enterprise-4.3.3/plugins
++ mv install/apoc-email-dependencies-4.3.0.0.jar neo4j-enterprise-4.3.3/plugins
++ mv install/apoc-mongodb-dependencies-4.3.0.0.jar neo4j-enterprise-4.3.3/plugins
++ mv install/apoc-nlp-dependencies-4.3.0.0.jar neo4j-enterprise-4.3.3/plugins
++ mv install/apoc-xls-dependencies-4.3.0.0.jar neo4j-enterprise-4.3.3/plugins
++ mv install/neo4j-graph-data-science-1.6.4.jar neo4j-enterprise-4.3.3/plugins
 ```
 And verify that things match up ...
 ```
-<user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-4.3.2/plugins/
+<user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-4.3.3/plugins/
 ... 21368949 ... apoc-4.3.0.0-all.jar
 ... 13429470 ... apoc-couchbase-dependencies-4.3.0.0.jar
 ...   709132 ... apoc-email-dependencies-4.3.0.0.jar
@@ -132,7 +132,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 Selecting JVM - Version:11.0.12, Name:OpenJDK 64-Bit Server VM, Vendor:Azul Systems, Inc.
 Changed password for user 'neo4j'.
 
-<user>@<machine>:~/neo4j$ tail -n 13 neo4j-enterprise-4.3.2/conf/neo4j.conf
+<user>@<machine>:~/neo4j$ tail -n 13 neo4j-enterprise-4.3.3/conf/neo4j.conf
 metrics.enabled=true
 metrics.csv.enabled=false
 metrics.prometheus.enabled=false
@@ -147,7 +147,7 @@ dbms.memory.pagecache.size=1g
 dbms.tx_log.rotation.retention_policy=1G size
 browser.remote_content_hostname_whitelist=*
 
-<user>@<machine>:~/neo4j$ cat neo4j-enterprise-4.3.2/conf/apoc.conf
+<user>@<machine>:~/neo4j$ cat neo4j-enterprise-4.3.3/conf/apoc.conf
 apoc.export.file.enabled=true
 apoc.import.file.enabled=true
 apoc.import.file.use_neo4j_config=true
@@ -162,24 +162,24 @@ We are going to be running the database in console mode. That means that the com
 <user>@<machine>:~/neo4j$ . ./scripts/environment.sh
 <user>@<machine>:~/neo4j$ echo $JAVA_HOME
 <yourlocation>/neo4j/zulu11.50.19-ca-jre11.0.12-linux_x64
-<user>@<machine>:~/neo4j$ neo4j-enterprise-4.3.2/bin/neo4j console
+<user>@<machine>:~/neo4j$ neo4j-enterprise-4.3.3/bin/neo4j console
 Directories in use:
-home:         /home/<user>/neo4j/neo4j-enterprise-4.3.2
-config:       /home/<user>/neo4j/neo4j-enterprise-4.3.2/conf
-logs:         /home/<user>/neo4j/neo4j-enterprise-4.3.2/logs
-plugins:      /home/<user>/neo4j/neo4j-enterprise-4.3.2/plugins
-import:       /home/<user>/neo4j/neo4j-enterprise-4.3.2/import
-data:         /home/<user>/neo4j/neo4j-enterprise-4.3.2/data
-certificates: /home/<user>/neo4j/neo4j-enterprise-4.3.2/certificates
-licenses:     /home/<user>/neo4j/neo4j-enterprise-4.3.2/licenses
-run:          /home/<user>/neo4j/neo4j-enterprise-4.3.2/run
+home:         /home/<user>/neo4j/neo4j-enterprise-4.3.3
+config:       /home/<user>/neo4j/neo4j-enterprise-4.3.3/conf
+logs:         /home/<user>/neo4j/neo4j-enterprise-4.3.3/logs
+plugins:      /home/<user>/neo4j/neo4j-enterprise-4.3.3/plugins
+import:       /home/<user>/neo4j/neo4j-enterprise-4.3.3/import
+data:         /home/<user>/neo4j/neo4j-enterprise-4.3.3/data
+certificates: /home/<user>/neo4j/neo4j-enterprise-4.3.3/certificates
+licenses:     /home/<user>/neo4j/neo4j-enterprise-4.3.3/licenses
+run:          /home/<user>/neo4j/neo4j-enterprise-4.3.3/run
 Starting Neo4j.
-2021-08-03 03:55:53.501+0000 INFO  Starting...
-2021-08-03 03:55:54.942+0000 INFO  ======== Neo4j 4.3.2 ========
-2021-08-03 03:56:11.176+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2021-08-03 03:56:11.539+0000 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
-2021-08-03 03:56:12.194+0000 INFO  Remote interface available at http://localhost:7474/
-2021-08-03 03:56:12.195+0000 INFO  Started.
+2021-08-11 04:49:24.632+0000 INFO  Starting...
+2021-08-11 04:49:27.698+0000 INFO  ======== Neo4j 4.3.3 ========
+2021-08-11 04:50:00.715+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2021-08-11 04:50:01.342+0000 INFO  Bolt enabled on [0:0:0:0:0:0:0:0%0]:7687.
+2021-08-11 04:50:03.020+0000 INFO  Remote interface available at http://localhost:7474/
+2021-08-11 04:50:03.023+0000 INFO  Started.
 ```
 
 **Enjoy!**
@@ -196,12 +196,12 @@ The assumption is that you have positioned yourself in the location where the se
 mkdir neo4j
 mkdir neo4j/scripts
 cd neo4j
-wget -O "scripts/version.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/version.sh
-wget -O "scripts/download.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/download.sh
-wget -O "scripts/unpack.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/unpack.sh
-wget -O "scripts/move.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/move.sh
-wget -O "scripts/settings.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/settings.sh
-wget -O "scripts/environment.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/environment.sh
+wget -O "scripts/version.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/version.sh
+wget -O "scripts/download.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/download.sh
+wget -O "scripts/unpack.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/unpack.sh
+wget -O "scripts/move.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/move.sh
+wget -O "scripts/settings.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/settings.sh
+wget -O "scripts/environment.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/environment.sh
 ```
 
 **Installation**
@@ -220,5 +220,5 @@ Whereas **Setup** and **Installation** are only executed once, this one is repea
 
 ```
 . ./scripts/environment.sh
-neo4j-enterprise-4.3.2/bin/neo4j console
+neo4j-enterprise-4.3.3/bin/neo4j console
 ```
