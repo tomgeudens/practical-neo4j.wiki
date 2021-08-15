@@ -18,20 +18,20 @@ This document will assume everything (software, installation, database) is going
 Everything that follows will assume that you are positioned in the neo4j folder !
 
 Now, six scripts need to be put in the scripts folder. You can download these from here :
-* [version.sh](https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/version.sh)
-* [download.sh](https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/download.sh)
-* [unpack.sh](https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/unpack.sh)
-* [move.sh](https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/move.sh)
-* [settings.sh](https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/settings.sh)
-* [environment.sh](https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/environment.sh)
+* [version.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/version.sh)
+* [download.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/download.sh)
+* [unpack.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/unpack.sh)
+* [move.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/move.sh)
+* [settings.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/settings.sh)
+* [environment.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/environment.sh)
 
 ```
-<user>@<machine>:~/neo4j$ wget -O "scripts/version.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/version.sh
-<user>@<machine>:~/neo4j$ wget -O "scripts/download.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/download.sh
-<user>@<machine>:~/neo4j$ wget -O "scripts/unpack.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/unpack.sh
-<user>@<machine>:~/neo4j$ wget -O "scripts/move.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/move.sh
-<user>@<machine>:~/neo4j$ wget -O "scripts/settings.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/settings.sh
-<user>@<machine>:~/neo4j$ wget -O "scripts/environment.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/environment.sh
+<user>@<machine>:~/neo4j$ wget -O "scripts/version.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/version.sh
+<user>@<machine>:~/neo4j$ wget -O "scripts/download.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/download.sh
+<user>@<machine>:~/neo4j$ wget -O "scripts/unpack.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/unpack.sh
+<user>@<machine>:~/neo4j$ wget -O "scripts/move.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/move.sh
+<user>@<machine>:~/neo4j$ wget -O "scripts/settings.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/settings.sh
+<user>@<machine>:~/neo4j$ wget -O "scripts/environment.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/environment.sh
 ```
 Do verify the sizes match up ...
 ```
@@ -196,12 +196,12 @@ The assumption is that you have positioned yourself in the location where the se
 mkdir neo4j
 mkdir neo4j/scripts
 cd neo4j
-wget -O "scripts/version.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/version.sh
-wget -O "scripts/download.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/download.sh
-wget -O "scripts/unpack.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/unpack.sh
-wget -O "scripts/move.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/move.sh
-wget -O "scripts/settings.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/settings.sh
-wget -O "scripts/environment.sh" https://raw.githubusercontent.com/<user>/practical-neo4j/master/scripts/fourohandbeyond/linux/environment.sh
+wget -O "scripts/version.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/version.sh
+wget -O "scripts/download.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/download.sh
+wget -O "scripts/unpack.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/unpack.sh
+wget -O "scripts/move.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/move.sh
+wget -O "scripts/settings.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/settings.sh
+wget -O "scripts/environment.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fourohandbeyond/linux/environment.sh
 ```
 
 **Installation**
