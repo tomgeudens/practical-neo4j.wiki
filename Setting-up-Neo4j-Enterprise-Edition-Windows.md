@@ -74,12 +74,12 @@ What | Location
 ---- | --------
 Java JRE | [install/zulu11.50.19-ca-jre11.0.12-win_x64.zip](https://cdn.azul.com/zulu/bin/zulu11.50.19-ca-jre11.0.12-win_x64.zip)
 Neo4j Enterprise Server | [install/neo4j-enterprise-4.3.3-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.3.3-windows.zip)
-APOC library | [install/apoc-4.3.1.0-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.1.0/apoc-4.3.1.0-all.jar)
-APOC Couchbase dependencies | [install/apoc-couchbase-dependencies-4.3.1.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.1.0/apoc-couchbase-dependencies-4.3.1.0.jar)
-APOC Email dependencies | [install/apoc-email-dependencies-4.3.1.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.1.0/apoc-email-dependencies-4.3.1.0.jar)
-APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.3.1.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.1.0/apoc-mongodb-dependencies-4.3.1.0.jar)
-APOC NLP dependencies | [install/apoc-nlp-dependencies-4.3.1.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.1.0/apoc-nlp-dependencies-4.3.1.0.jar)
-APOC XLS dependencies | [install/apoc-xls-dependencies-4.3.1.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.1.0/apoc-xls-dependencies-4.3.1.0.jar)
+APOC library | [install/apoc-4.3.0.0-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.0/apoc-4.3.0.0-all.jar)
+APOC Couchbase dependencies | [install/apoc-couchbase-dependencies-4.3.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.0/apoc-couchbase-dependencies-4.3.0.0.jar)
+APOC Email dependencies | [install/apoc-email-dependencies-4.3.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.0/apoc-email-dependencies-4.3.0.0.jar)
+APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.3.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.0/apoc-mongodb-dependencies-4.3.0.0.jar)
+APOC NLP dependencies | [install/apoc-nlp-dependencies-4.3.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.0/apoc-nlp-dependencies-4.3.0.0.jar)
+APOC XLS dependencies | [install/apoc-xls-dependencies-4.3.0.0.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.0/apoc-xls-dependencies-4.3.0.0.jar)
 GDS library | [install/neo4j-graph-data-science-1.6.4-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.6.4-standalone.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
@@ -92,12 +92,12 @@ Creating 'install' folder ... Done!
 neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-4.3.3-windows.zip  ... Done!
 jre to: C:\Users\Your User\Documents\neo4j\install\zulu11.50.19-ca-jre11.0.12-win_x64.zip  ... Done!
 gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-1.6.4-standalone.zip  ... Done!
-apoc to: C:\Users\Your User\Documents\neo4j\install\apoc-4.3.1.0-all.jar  ... Done!
-apoccouchbase to: C:\Users\Your User\Documents\neo4j\install\apoc-couchbase-dependencies-4.3.1.0.jar  ... Done!
-apocemail to: C:\Users\Your User\Documents\neo4j\install\apoc-email-dependencies-4.3.1.0.jar  ... Done!
-apocmongodb to: C:\Users\Your User\Documents\neo4j\install\apoc-mongodb-dependencies-4.3.1.0.jar  ... Done!
-apocnlp to: C:\Users\Your User\Documents\neo4j\install\apoc-nlp-dependencies-4.3.1.0.jar  ... Done!
-apocxls to: C:\Users\Your User\Documents\neo4j\install\apoc-xls-dependencies-4.3.1.0.jar  ... Done!
+apoc to: C:\Users\Your User\Documents\neo4j\install\apoc-4.3.0.0-all.jar  ... Done!
+apoccouchbase to: C:\Users\Your User\Documents\neo4j\install\apoc-couchbase-dependencies-4.3.0.0.jar  ... Done!
+apocemail to: C:\Users\Your User\Documents\neo4j\install\apoc-email-dependencies-4.3.0.0.jar  ... Done!
+apocmongodb to: C:\Users\Your User\Documents\neo4j\install\apoc-mongodb-dependencies-4.3.0.0.jar  ... Done!
+apocnlp to: C:\Users\Your User\Documents\neo4j\install\apoc-nlp-dependencies-4.3.0.0.jar  ... Done!
+apocxls to: C:\Users\Your User\Documents\neo4j\install\apoc-xls-dependencies-4.3.0.0.jar  ... Done!
 apoclicense to: C:\Users\Your User\Documents\neo4j\install\license-dependency.json  ... Done!
 
 Downloading Complete
@@ -110,12 +110,12 @@ PS C:\Users\Your User\Documents\neo4j> dir .\install\
 
 ...    Length Name
 ...    ------ ----
-...  21368949 apoc-4.3.1.0-all.jar
-...  13429470 apoc-couchbase-dependencies-4.3.1.0.jar
-...    709132 apoc-email-dependencies-4.3.1.0.jar
-...   1483694 apoc-mongodb-dependencies-4.3.1.0.jar
-...  10848417 apoc-nlp-dependencies-4.3.1.0.jar
-...  13956778 apoc-xls-dependencies-4.3.1.0.jar
+...  21368949 apoc-4.3.0.0-all.jar
+...  13429470 apoc-couchbase-dependencies-4.3.0.0.jar
+...    709132 apoc-email-dependencies-4.3.0.0.jar
+...   1483694 apoc-mongodb-dependencies-4.3.0.0.jar
+...  10848417 apoc-nlp-dependencies-4.3.0.0.jar
+...  13956778 apoc-xls-dependencies-4.3.0.0.jar
 ... 160466546 neo4j-enterprise-4.3.3-windows.zip
 ...  30725676 neo4j-graph-data-science-1.6.4-standalone.zip
 ...  40461859 zulu11.50.19-ca-jre11.0.12-win_x64.zip
@@ -163,12 +163,12 @@ PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-4.3.3\plugins\
 
 ...   Length Name
 ...   ------ ----
-... 21368949 apoc-4.3.1.0-all.jar
-... 13429470 apoc-couchbase-dependencies-4.3.1.0.jar
-...   709132 apoc-email-dependencies-4.3.1.0.jar
-...  1483694 apoc-mongodb-dependencies-4.3.1.0.jar
-... 10848417 apoc-nlp-dependencies-4.3.1.0.jar
-... 13956778 apoc-xls-dependencies-4.3.1.0.jar
+... 21368949 apoc-4.3.0.0-all.jar
+... 13429470 apoc-couchbase-dependencies-4.3.0.0.jar
+...   709132 apoc-email-dependencies-4.3.0.0.jar
+...  1483694 apoc-mongodb-dependencies-4.3.0.0.jar
+... 10848417 apoc-nlp-dependencies-4.3.0.0.jar
+... 13956778 apoc-xls-dependencies-4.3.0.0.jar
 ... 34736797 neo4j-graph-data-science-1.6.4.jar
 ...     2266 README.txt
 ```
