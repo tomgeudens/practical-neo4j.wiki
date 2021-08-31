@@ -2,15 +2,17 @@
 
 **Prerequisite**: This document will assume you have a Neo4j instance running and are connected to it either with the Neo4j Browser. You also need to have the **Game of Thrones database** loaded.
 
-## Showing the model
+## Game of Thrones Database Model
 
-Make sure you're in the correct database
+**001**
 ```
+// make sure you're in the correct database
 :use gameofthrones
 ```
 
-Show the model
+**002**
 ```
+// visualize the model
 CALL db.schema.visualization();
 ```
 
