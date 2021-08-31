@@ -7,7 +7,8 @@
 **001**
 ```
 // make sure you're in the correct database
-:use gameofthrones```
+:use gameofthrones
+```
 
 **002**
 ```
