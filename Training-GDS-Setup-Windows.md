@@ -2,9 +2,9 @@
 
 **Prerequisite**: The document will assume you have done a [Setup Neo4j Enterprise on Windows (4.3)](https://github.com/tomgeudens/practical-neo4j/wiki/Setting-up-Neo4j-Enterprise-Edition-Windows) and have an instance running in a regular (non-elevated) **powershell** window.
 
-**Version**: this document is current for version **4.3.2**
+**Version**: this document is current for version **4.3.3**
 
-**Last Update**: 2021/07/19 - Update 4.3.2, GDS 1.6.2
+**Last Update**: 2021/09/01 - Update 4.3.3, GDS 1.6.4
 
 ## One - Location Location Location
 While the database is running in one **powershell** window, we are going to position ourselves in a **second** window. This document will assume you did the installation in **C:\users\<your user>\Documents\neo4j**, please adapt the instructions to your installation folder if necessary.
@@ -13,7 +13,7 @@ While the database is running in one **powershell** window, we are going to posi
 PS C:\Users\Your User> $PSVersionTable
 Name                           Value
 ----                           -----
-PSVersion                      7.1.3
+PSVersion                      7.1.4
 ...
 PS C:\Users\Your User> cd .\Documents\neo4j\
 PS C:\Users\Your User\Documents\neo4j> Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy ByPass
@@ -51,23 +51,23 @@ The beauty of the Neo4j 4.x release is that we can create new databases on the f
 
 ```
 PS C:\Users\Your User\Documents\neo4j> . .\scripts\environment.ps1
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.3.2\bin\neo4j-admin.ps1 load --from=..\dump\gds_gameofthrones.dump --database=gameofthrones
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.3.3\bin\neo4j-admin.ps1 load --from=..\dump\gds_gameofthrones.dump --database=gameofthrones
 Selecting JVM - Version:11.0.11, Name:OpenJDK 64-Bit Server VM, Vendor:Azul Systems, Inc.
 Done: 83 files, 21.97MiB processed.
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.3.2\bin\neo4j-admin.ps1 load --from=..\dump\gds_paysim.dump --database=paysim
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.3.3\bin\neo4j-admin.ps1 load --from=..\dump\gds_paysim.dump --database=paysim
 Selecting JVM - Version:11.0.11, Name:OpenJDK 64-Bit Server VM, Vendor:Azul Systems, Inc.
 Done: 111 files, 314.3MiB processed.
 
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d system "CREATE DATABASE gameofthrones;"
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d system "CREATE DATABASE paysim;"
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.3.3\bin\cypher-shell.bat -u neo4j -p trinity -d system "CREATE DATABASE gameofthrones;"
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.3.3\bin\cypher-shell.bat -u neo4j -p trinity -d system "CREATE DATABASE paysim;"
 
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d gameofthrones "MATCH () RETURN count(*);"
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.3.3\bin\cypher-shell.bat -u neo4j -p trinity -d gameofthrones "MATCH () RETURN count(*);"
 +----------+
 | count(*) |
 +----------+
 | 2641     |
 +----------+
-PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.3.2\bin\cypher-shell.bat -u neo4j -p trinity -d paysim "MATCH () RETURN count(*);"
+PS C:\Users\Your User\Documents\neo4j> .\neo4j-enterprise-4.3.3\bin\cypher-shell.bat -u neo4j -p trinity -d paysim "MATCH () RETURN count(*);"
 +----------+
 | count(*) |
 +----------+
@@ -83,9 +83,9 @@ We'll quickly test if you have access to the browser guides that'll be used duri
 
 Fire up a regular webbrowser (a recent Chrome, Firefox, Microsoft Edge or Opera GX are all fine, Microsoft IE and Safari may give issues) and browse to your [running instance](http://localhost:7474). Log on to the default database (username is **neo4j**, password is **trinity**).
 
-Paste the following (complete command with colon included, that's **not** a url) in the Neo4j Browser 
+Paste the following (complete command with colon included, that's **not** a url) in the Neo4j Browser command pane and execute with the blue arrow
 ```
-:play https://metis.tomgeudens.io
+:play https://metis.tomgeudens.io/gdstest
 ```
 and do as it says there.
 

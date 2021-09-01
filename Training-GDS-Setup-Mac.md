@@ -2,9 +2,9 @@
 
 **Prerequisite**: The document will assume you have done a [Setup Neo4j Enterprise on Mac (4.3)](https://github.com/tomgeudens/practical-neo4j/wiki/Setting-up-Neo4j-Enterprise-Edition-Mac) and have an instance running.
 
-**Version**: this document is current for version **4.3.2**
+**Version**: this document is current for version **4.3.3**
 
-**Last Update**: 2021/07/19 - Update 4.3.2, GDS 1.6.2
+**Last Update**: 2021/07/19 - Update 4.3.3, GDS 1.6.4
 
 **Important** : All of the below is executed in the Terminal app !
 
@@ -15,7 +15,7 @@ While the database is running in one shell window, we are going to position ours
 <machine>:~ <user>$ cd neo4j
 <machine>:neo4j <user>$ ls -l
 ... install
-... neo4j-enterprise-4.3.2
+... neo4j-enterprise-4.3.3
 ... scripts
 ... zulu11.48.21-ca-jre11.0.11-macosx_x64
 ```
@@ -47,23 +47,23 @@ The beauty of the Neo4j 4.x release is that we can create new databases on the f
 
 ```
 <machine>:neo4j <user>$ . ./scripts/environment.sh
-<machine>:neo4j <user>$ neo4j-enterprise-4.3.2/bin/neo4j-admin load --from=dump/gds_gameofthrones.dump --database=gameofthrones
+<machine>:neo4j <user>$ neo4j-enterprise-4.3.3/bin/neo4j-admin load --from=dump/gds_gameofthrones.dump --database=gameofthrones
 Selecting JVM - Version:11.0.11, Name:OpenJDK 64-Bit Server VM, Vendor:Azul Systems, Inc.
 Done: 83 files, 21.97MiB processed.
-<machine>:neo4j <user>$ neo4j-enterprise-4.3.2/bin/neo4j-admin load --from=dump/gds_paysim.dump --database=paysim
+<machine>:neo4j <user>$ neo4j-enterprise-4.3.3/bin/neo4j-admin load --from=dump/gds_paysim.dump --database=paysim
 Selecting JVM - Version:11.0.11, Name:OpenJDK 64-Bit Server VM, Vendor:Azul Systems, Inc.
 Done: 111 files, 314.3MiB processed.
 
-<machine>:neo4j <user>$ neo4j-enterprise-4.3.2/bin/cypher-shell -u neo4j -p trinity -d system "CREATE DATABASE gameofthrones;"
-<machine>:neo4j <user>$ neo4j-enterprise-4.3.2/bin/cypher-shell -u neo4j -p trinity -d system "CREATE DATABASE paysim;"
+<machine>:neo4j <user>$ neo4j-enterprise-4.3.3/bin/cypher-shell -u neo4j -p trinity -d system "CREATE DATABASE gameofthrones;"
+<machine>:neo4j <user>$ neo4j-enterprise-4.3.3/bin/cypher-shell -u neo4j -p trinity -d system "CREATE DATABASE paysim;"
 
-<machine>:neo4j <user>$ neo4j-enterprise-4.3.2/bin/cypher-shell -u neo4j -p trinity -d gameofthrones "MATCH () RETURN count(*);"
+<machine>:neo4j <user>$ neo4j-enterprise-4.3.3/bin/cypher-shell -u neo4j -p trinity -d gameofthrones "MATCH () RETURN count(*);"
 +----------+
 | count(*) |
 +----------+
 | 2641     |
 +----------+
-<machine>:neo4j <user>$ neo4j-enterprise-4.3.2/bin/cypher-shell -u neo4j -p trinity -d paysim "MATCH () RETURN count(*);"
+<machine>:neo4j <user>$ neo4j-enterprise-4.3.3/bin/cypher-shell -u neo4j -p trinity -d paysim "MATCH () RETURN count(*);"
 +----------+
 | count(*) |
 +----------+
@@ -79,9 +79,9 @@ We'll quickly test if you have access to the browser guides that'll be used duri
 
 Fire up a regular webbrowser (a recent Chrome, Firefox, Microsoft Edge or Opera GX are all fine, Microsoft IE and Safari may give issues) and browse to your [running instance](http://localhost:7474). Log on to the default database (username is **neo4j**, password is **trinity**).
 
-Paste the following (complete command with colon included, that's **not** a url) in the Neo4j Browser 
+Paste the following (complete command with colon included, that's **not** a url) in the Neo4j Browser command pane and execute with the blue arrow
 ```
-:play https://metis.tomgeudens.io
+:play https://metis.tomgeudens.io/gdstest
 ```
 and do as it says there.
 
