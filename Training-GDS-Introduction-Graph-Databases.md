@@ -18,148 +18,172 @@ CALL db.schema.visualization();
 
 ## Plain MATCH
 
-Finds and returns all nodes in the database
+**003**
 ```
-MATCH (n)
-RETURN n;
+// Finds and returns all nodes in the database
+MATCH (x)
+RETURN x;
 ```
 
 ## Label MATCH
 
-Find and return all House nodes in the database
+**004**
 ```
-MATCH (n:House)
-RETURN n;
+// Find and return all House nodes in the database
+MATCH (y:House)
+RETURN y;
 ```
 
-Find and return all Person nodes in the database that also have the King and the Dead label
+**005**
 ```
-MATCH (n:Person:King:Dead)
-RETURN n;
+// Find and return all Person nodes in the database that also have the King and the Dead label
+MATCH (z:Person:King:Dead)
+RETURN z;
 ```
 
 ## Relationships
 
-Which houses where present in which battles?
+**006**
 ```
-MATCH (h:House)-[]->(b:Battle)
-RETURN h.name, b.name;
+// Which houses where present in which battles?
+MATCH (x:House)-[]->(y:Battle)
+RETURN x.name, y.name;
 ```
 
-Which houses where present in which battles (condensed syntax)?
 ```
+// Which houses where present in which battles (condensed syntax)?
 MATCH (h:House)-->(b:Battle)
 RETURN h.name, b.name;
 ```
 
-Which houses attacked in which battles?
+
+**007**
 ```
-MATCH (h:House)-[a:ATTACKER]->(b:Battle)
-RETURN h,a,b LIMIT 30;
+// Which houses attacked in which battles?
+MATCH (x:House)-[y:ATTACKER]->(z:Battle)
+RETURN x,y,z 
+LIMIT 30;
 ```
 
-Which houses attacked or defended in which battles?
+**008**
 ```
-MATCH (h:House)-[ad:ATTACKER|DEFENDER]->(b:Battle)
-RETURN h,ad,b LIMIT 30;
+// Which houses attacked or defended in which battles?
+MATCH (x:House)-[y:ATTACKER|DEFENDER]->(z:Battle)
+RETURN x,y,z 
+LIMIT 30;
 ```
 
 ## Awesome Procedures On Cypher
-Generate a UUID and return it and the versions of APOC and GDS
+
+**009**
 ```
+// Generate a UUID and return it and the versions of APOC and GDS
 RETURN apoc.create.uuid() as uuid, apoc.version() as apocversion, gds.version() as gdsversion;
 ```
 
-Find out about the signature of the apoc.help procedure
+**010**
 ```
-CALL apoc.help("help") YIELD signature 
+// Find out about the signature of a procedure
+CALL apoc.help("help") YIELD signature
 RETURN signature;
 ```
 
-Show which available procedures can load data into the database
+**011**
 ```
+// Show which available procedures can bulk load data into the database
 CALL apoc.help("load") YIELD type, name, text, signature, core
 RETURN type, name, text, signature, core;
 ```
 
 ## WHERE
 
-So these are braces ...
+**012**
 ```
-MATCH (h:House {name:"Darry"})-[d:DEFENDER]->(b:Battle)
-RETURN h,d,b;
-```
-
-And they are the equivalent of checking for equality
-```
-MATCH (h:House)-[d:DEFENDER]->(b:Battle)
-WHERE h.name = "Darry"
-RETURN h,d,b;
+// So these are braces …
+MATCH (x:House {name:"Darry"})-[y:DEFENDER]->(z:Battle)
+RETURN x,y,z;
 ```
 
-In the WHERE clause you have the full range of options ...
+**013**
 ```
-MATCH (p:Person)-[:BELONGS_TO]->(h:House)
-WHERE p.death_year >= 300 AND p.death_year <= 1200
-RETURN p.name, h.name;
+// And they are the equivalent of checking for equality
+MATCH (x:House)-[y:DEFENDER]->(z:Battle)
+WHERE x.name = "Darry"
+RETURN x,y,z;
 ```
 
-Including doing a range query
+**014**
 ```
-MATCH (p:Person)-[:BELONGS_TO]->(h:House)
-WHERE p.death_year >= 300 AND p.death_year <= 1200
-RETURN p.name, h.name;
+// In the WHERE clause you have the full range of options
+MATCH (x:Person)-[:BELONGS_TO]->(y:House)
+WHERE x.death_year >= 300 AND x.death_year <= 1200
+RETURN x.name, y.name;
+```
+
+**015**
+```
+// And that includes a range query
+MATCH (x:Person)-[:BELONGS_TO]->(y:House)
+WHERE 300 <= p.death_year <= 1200
+RETURN x.name, y.name;
 ```
 
 ## Aggregation
 
-How many persons does each house have?
+**016**
 ```
-MATCH (a:Person)-[:BELONGS_TO]->(h:House)
-RETURN h.name as Housename, count(*) as Household;
+// How many persons does each house have?
+MATCH (x:Person)-[:BELONGS_TO]->(y:House)
+RETURN y.name as Housename, count(*) as Household;
 ```
 
-Which commanders didn't learn the first time?
+**017**
 ```
-MATCH (ac:Person)-[:ATTACKER_COMMANDER]->(b:Battle)<-[:DEFENDER_COMMANDER]-(dc:Person)
-RETURN ac.name, dc.name, count(b) AS commonBattles, collect(b.name) AS battlenames
-ORDER BY commonBattles DESC LIMIT 5;
+// Which commanders didn't learn the first time?
+MATCH (x:Person)-[:ATTACKER_COMMANDER]->(y:Battle)<-[:DEFENDER_COMMANDER]-(z:Person)
+RETURN x.name AS attacker, z.name as defender, count(y) AS commonBattles, collect(y.name) AS battlenames
+ORDER BY commonBattles DESC LIMIT 5
 ```
 
 ## Deduplication
 
-Just Jon, right?
+**018**
 ```
-MATCH (p:Person {name: "Jon Snow"})-[:INTERACTS]->() 
-RETURN p;
-```
-
-Counting Jon
-```
-MATCH (p:Person {name: "Jon Snow"})-[:INTERACTS]->() 
-RETURN count(p);
+// Just Jon, right?
+MATCH (x:Person {name: "Jon Snow"})-[:INTERACTS]->()
+RETURN x;
 ```
 
-I am the only Jon
+**019**
 ```
-MATCH (p:Person {name: "Jon Snow"})-[:INTERACTS]->() 
-RETURN DISTINCT p;
+// Counting Jon
+MATCH (x:Person {name: "Jon Snow"})-[:INTERACTS]->()
+RETURN count(x);
+```
+
+**020**
+```
+// I am the only Jon
+MATCH (x:Person {name: "Jon Snow"})-[:INTERACTS]->()
+RETURN DISTINCT x;
 ```
 
 ## WITH
 
-The point of the query is moot, but it shows what WITH can do ...
+**021**
 ```
-MATCH (p:Person)-[:ATTACKER_COMMANDER]->(b:Battle)
-WITH p.name as name, count(*) AS numBattles, collect(b.name) as battles
+// Who was attacking commander in exactly two battles?
+MATCH (x:Person)-[:ATTACKER_COMMANDER]->(y:Battle)
+WITH x.name as name, count(*) AS numBattles, collect(y.name) as battles
 WHERE numBattles = 2
 RETURN name, numBattles, battles;
 ```
 
 ## UNWIND
 
-How many results come out?
+**022**
 ```
+// How many results come out?
 WITH range(1,5) as acollection
 UNWIND acollection as arow
 WITH arow, acollection, apoc.coll.shuffle(acollection) as ashuffle
@@ -167,12 +191,13 @@ UNWIND ashuffle as anotherrow
 RETURN arow, anotherrow, acollection,ashuffle;
 ```
 
-An aggressive lot, these ...
+**023**
 ```
-MATCH (a:House)-[:ATTACKER]->()
-WITH collect(DISTINCT a) AS attackers
-MATCH (d:House)-[:DEFENDER]->()
-WITH attackers, collect(DISTINCT d) AS defenders
+// aggressive lot, these
+MATCH (x:House)-[:ATTACKER]->()
+WITH collect(DISTINCT x) AS attackers
+MATCH (y:House)-[:DEFENDER]->()
+WITH attackers, collect(DISTINCT y) AS defenders
 UNWIND apoc.coll.removeAll(attackers,defenders) AS houses
 RETURN  houses.name as Names;
 ```
