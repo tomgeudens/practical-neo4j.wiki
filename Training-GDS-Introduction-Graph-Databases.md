@@ -20,7 +20,7 @@ CALL db.schema.visualization();
 
 **003**
 ```
-// Finds and returns all nodes in the database
+// Find and return all nodes in the database
 MATCH (x)
 RETURN x;
 ```
@@ -56,7 +56,6 @@ MATCH (h:House)-->(b:Battle)
 RETURN h.name, b.name;
 ```
 
-
 **007**
 ```
 // Which houses attacked in which battles?
@@ -90,7 +89,7 @@ RETURN signature;
 
 **011**
 ```
-// Show which available procedures can bulk load data into the database
+// Show which procedures can bulk load data into the database
 CALL apoc.help("load") YIELD type, name, text, signature, core
 RETURN type, name, text, signature, core;
 ```
@@ -99,7 +98,7 @@ RETURN type, name, text, signature, core;
 
 **012**
 ```
-// So these are braces …
+// So these are braces ...
 MATCH (x:House {name:"Darry"})-[y:DEFENDER]->(z:Battle)
 RETURN x,y,z;
 ```
@@ -124,7 +123,7 @@ RETURN x.name, y.name;
 ```
 // And that includes a range query
 MATCH (x:Person)-[:BELONGS_TO]->(y:House)
-WHERE 300 <= p.death_year <= 1200
+WHERE 300 <= x.death_year <= 1200
 RETURN x.name, y.name;
 ```
 
@@ -142,7 +141,7 @@ RETURN y.name as Housename, count(*) as Household;
 // Which commanders didn't learn the first time?
 MATCH (x:Person)-[:ATTACKER_COMMANDER]->(y:Battle)<-[:DEFENDER_COMMANDER]-(z:Person)
 RETURN x.name AS attacker, z.name as defender, count(y) AS commonBattles, collect(y.name) AS battlenames
-ORDER BY commonBattles DESC LIMIT 5
+ORDER BY commonBattles DESC LIMIT 5;
 ```
 
 ## Deduplication
@@ -166,6 +165,12 @@ RETURN count(x);
 // I am the only Jon
 MATCH (x:Person {name: "Jon Snow"})-[:INTERACTS]->()
 RETURN DISTINCT x;
+```
+
+```
+// I am the only Jon
+MATCH (x:Person {name: "Jon Snow"})-[:INTERACTS]->()
+RETURN count(DISTINCT x);
 ```
 
 ## WITH
@@ -193,7 +198,7 @@ RETURN arow, anotherrow, acollection,ashuffle;
 
 **023**
 ```
-// aggressive lot, these
+// Aggressive lot, these
 MATCH (x:House)-[:ATTACKER]->()
 WITH collect(DISTINCT x) AS attackers
 MATCH (y:House)-[:DEFENDER]->()
