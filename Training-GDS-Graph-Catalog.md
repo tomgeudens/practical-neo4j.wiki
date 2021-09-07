@@ -4,15 +4,17 @@
 
 ## Setup
 
-Make sure you're in the correct database
+**001**
 ```
+// make sure you're in the correct database
 :use gameofthrones
 ```
 
 ## Trying Mode I
 
-Always estimate required memory first
+**002**
 ```
+// estimate required memory first
 CALL gds.pageRank.stream.estimate({
   nodeProjection: "Person",
   relationshipProjection: "INTERACTS"	
@@ -20,8 +22,9 @@ CALL gds.pageRank.stream.estimate({
 RETURN *;
 ```
 
-We want Jon Snow, we want Jon Snow ...
+**003**
 ```
+// we want Jon Snow
 CALL gds.pageRank.stream({
   nodeProjection: "Person",
   relationshipProjection: "INTERACTS"	
@@ -33,8 +36,9 @@ LIMIT 10;
 
 ## Trying Mode II
 
-Always estimate required memory first
+**004**
 ```
+// estimate required memory first
 CALL gds.pageRank.stream.estimate({
   nodeQuery: "MATCH (p:Person) RETURN id(p) AS id",
   relationshipQuery: "MATCH (p1:Person)-[]->(:Battle)<-[]-(p2:Person) RETURN id(p1) AS source, id(p2) AS target"	
@@ -42,8 +46,9 @@ CALL gds.pageRank.stream.estimate({
 RETURN *;
 ```
 
-Let the brutes come out on top ...
+**005**
 ```
+// let the brutes come out on top
 CALL gds.pageRank.stream({
   nodeQuery: "MATCH (p:Person) RETURN id(p) AS id",
   relationshipQuery: "MATCH (p1:Person)-[]->(:Battle)<-[]-(p2:Person) RETURN id(p1) AS source, id(p2) AS target"	
@@ -55,8 +60,9 @@ LIMIT 10;
 
 ## Trying Mode III
 
-Always estimate required memory first
+**006**
 ```
+// estimate required memory first
 CALL gds.graph.create.cypher.estimate(
   "MATCH (p:Person) RETURN id(p) AS id",
   "MATCH (p1:Person)-[]->(:Battle)<-[]-(p2:Person) RETURN id(p1) AS source, id(p2) AS target"
@@ -64,8 +70,9 @@ CALL gds.graph.create.cypher.estimate(
 RETURN *;
 ```
 
-Create the graph that can let the brutes come out on top ...
+**007**
 ```
+// Create the graph that lets the brutes come out on top
 CALL gds.graph.create.cypher(
   "gds-brutes",
   "MATCH (p:Person) RETURN id(p) AS id",
@@ -74,16 +81,18 @@ CALL gds.graph.create.cypher(
 RETURN *;
 ```
 
-Let the brutes come out on top ...
+**008**
 ```
+// Let the brutes come out on top ...
 CALL gds.pageRank.stream('gds-brutes') YIELD nodeId, score
 RETURN gds.util.asNode(nodeId).name AS name, score
 ORDER BY score DESC, name ASC
 LIMIT 10;
 ```
 
-And keep going ...
+**009**
 ```
+// Most central amongst the brutes
 CALL gds.betweenness.stream('gds-brutes') YIELD nodeId, score
 RETURN gds.util.asNode(nodeId).name AS name, score
 ORDER BY score DESC, name ASC
@@ -92,8 +101,9 @@ LIMIT 10;
 
 ## Trying Mode IV
 
-Always estimate required memory first
+**010**
 ```
+// estimate required memory first
 CALL gds.graph.create.estimate(
   "Person",
   "INTERACTS"
@@ -101,8 +111,9 @@ CALL gds.graph.create.estimate(
 RETURN *;
 ```
 
-Create the graph that should get us Jon Snow ...
+**011**
 ```
+// Create the graph that should get us Jon Snow
 CALL gds.graph.create(
   "gds-interaction",
   "Person",
@@ -111,16 +122,18 @@ CALL gds.graph.create(
 RETURN *;
 ```
 
-We want Jon Snow, we want Jon Snow ...
+**012**
 ```
+// pagerank doesn't give us Jon
 CALL gds.pageRank.stream('gds-interaction') YIELD nodeId, score
 RETURN gds.util.asNode(nodeId).name AS name, score
 ORDER BY score DESC, name ASC
 LIMIT 10;
 ```
 
-And at last we get him ...
+**013**
 ```
+// maybe betweenness does
 CALL gds.betweenness.stream('gds-interaction') YIELD nodeId, score
 RETURN gds.util.asNode(nodeId).name AS name, score
 ORDER BY score DESC, name ASC
@@ -129,40 +142,47 @@ LIMIT 10;
 
 ## Graph Catalog Management
 
-I wonder what **list** does ...
+**014**
 ```
+// I wonder what list() does
 CALL gds.graph.list();
 ```
 
-Examining the brutes projection ...
+**015**
 ```
+// Examining the brutes projection ...
 CALL gds.graph.list('gds-brutes');
 ```
 
-Examining the interaction projection ...
+**016**
 ```
+// Examining the interaction projection ...
 CALL gds.graph.list('gds-interaction');
 ```
 
-Drop the interaction projection
+**017**
 ```
+// Drop the interaction projection
 CALL gds.graph.drop('gds-interaction');
 ```
 
-And verify
+**018**
 ```
+// Verify the drop() worked
 CALL gds.graph.list();
 ```
 
-A peek in the kitchen
+**019**
 ```
+// A peek in the kitchen
 CALL gds.debug.sysInfo();
 ```
 
 ## Native Projection versus Cypher Projection
 
-You want Jon Snow, I give you Jon Snow (for real now) ...
+**020**
 ```
+// Plumbing 101
 CALL gds.pageRank.stream({
   nodeProjection: "Person",
   relationshipProjection: {
@@ -179,15 +199,17 @@ LIMIT 20;
 
 ## Mutability
 
-Creating a bipartite graph for houses
+**021**
 ```
+// Creating a bipartite graph for houses
 CALL gds.graph.create('house-bipartite',
     ['House','Person'],
-    { BELONGS_TO: { type: 'BELONGS_TO', orientation: 'REVERSE'}});
+    { HAS_MEMBER: { type: 'BELONGS_TO', orientation: 'REVERSE'}});
 ```
 
-How similar are the houses ... 5% is the minimum
+**022**
 ```
+// How similar are the houses ... 5% is the minimum
 CALL gds.nodeSimilarity.mutate('house-bipartite', {
     similarityCutoff: 0.05,
     mutateRelationshipType: 'SIMILAR',
@@ -195,14 +217,16 @@ CALL gds.nodeSimilarity.mutate('house-bipartite', {
 });
 ```
 
-Do these communities make sense?
+**023**
 ```
+// Write back the community number to the database
 CALL gds.louvain.write('house-bipartite', { writeProperty: 'community'});
 ```
 
-Show time
+**024**
 ```
-MATCH (h:House)
-WITH h.community as community, count(*) as members, collect(h.name) as membernames
+// Show time
+MATCH (x:House)
+WITH x.community as community, count(*) as members, collect(x.name) as membernames
 RETURN * ORDER BY members DESC LIMIT 10;
 ```
