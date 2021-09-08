@@ -6,7 +6,7 @@
 
 **001**
 ```
-// make sure you're in the correct database
+// Make sure you're in the correct database
 :use gameofthrones
 ```
 
@@ -14,7 +14,7 @@
 
 **002**
 ```
-// estimate required memory first
+// Estimate required memory first
 CALL gds.pageRank.stream.estimate({
   nodeProjection: "Person",
   relationshipProjection: "INTERACTS"	
@@ -24,7 +24,7 @@ RETURN *;
 
 **003**
 ```
-// we want Jon Snow
+// We want Jon Snow
 CALL gds.pageRank.stream({
   nodeProjection: "Person",
   relationshipProjection: "INTERACTS"	
@@ -38,7 +38,7 @@ LIMIT 10;
 
 **004**
 ```
-// estimate required memory first
+// Estimate required memory first
 CALL gds.pageRank.stream.estimate({
   nodeQuery: "MATCH (p:Person) RETURN id(p) AS id",
   relationshipQuery: "MATCH (p1:Person)-[]->(:Battle)<-[]-(p2:Person) RETURN id(p1) AS source, id(p2) AS target"	
@@ -48,7 +48,7 @@ RETURN *;
 
 **005**
 ```
-// let the brutes come out on top
+// Let the brutes come out on top ...
 CALL gds.pageRank.stream({
   nodeQuery: "MATCH (p:Person) RETURN id(p) AS id",
   relationshipQuery: "MATCH (p1:Person)-[]->(:Battle)<-[]-(p2:Person) RETURN id(p1) AS source, id(p2) AS target"	
@@ -62,7 +62,7 @@ LIMIT 10;
 
 **006**
 ```
-// estimate required memory first
+// Estimate required memory first
 CALL gds.graph.create.cypher.estimate(
   "MATCH (p:Person) RETURN id(p) AS id",
   "MATCH (p1:Person)-[]->(:Battle)<-[]-(p2:Person) RETURN id(p1) AS source, id(p2) AS target"
@@ -103,7 +103,7 @@ LIMIT 10;
 
 **010**
 ```
-// estimate required memory first
+// Estimate required memory first
 CALL gds.graph.create.estimate(
   "Person",
   "INTERACTS"
@@ -124,7 +124,7 @@ RETURN *;
 
 **012**
 ```
-// pagerank doesn't give us Jon
+// Pagerank doesn't give us Jon
 CALL gds.pageRank.stream('gds-interaction') YIELD nodeId, score
 RETURN gds.util.asNode(nodeId).name AS name, score
 ORDER BY score DESC, name ASC
@@ -133,7 +133,7 @@ LIMIT 10;
 
 **013**
 ```
-// maybe betweenness does
+// Maybe betweenness does
 CALL gds.betweenness.stream('gds-interaction') YIELD nodeId, score
 RETURN gds.util.asNode(nodeId).name AS name, score
 ORDER BY score DESC, name ASC
