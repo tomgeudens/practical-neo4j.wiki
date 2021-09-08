@@ -1,6 +1,6 @@
 **Context**: Cut-and-paste commands for the **Graph Data Science - Graph Catalog** session.
 
-**Prerequisite**: This document will assume you have a Neo4j instance running and are connected to it either with the Neo4j Browser. You also need to have the **Game of Thrones database** loaded.
+**Prerequisite**: This document will assume you have a Neo4j instance running and are connected to it with the Neo4j Browser. You also need to have the **Game of Thrones database** loaded.
 
 ## Setup
 
