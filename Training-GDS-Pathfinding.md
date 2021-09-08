@@ -22,7 +22,7 @@ CALL gds.shortestPath.dijkstra.stream({
     INTERACTS_SEASON4: {type: 'INTERACTS_4', orientation: 'UNDIRECTED'}},
   sourceNode: id(start),
   targetNode: id(end)}) YIELD totalCost, nodeIds, path
-RETURN path,nodeIds,totalCost
+RETURN path,nodeIds,totalCost;
 ```
 
 **003**
@@ -36,7 +36,7 @@ CALL gds.shortestPath.dijkstra.stream({
   targetNode: id(end),
   relationshipWeightProperty: 'weight'}) 
 YIELD totalCost, nodeIds, path
-RETURN path,nodeIds,totalCost
+RETURN path,nodeIds,totalCost;
 ```
 
 ## Yen's
@@ -52,5 +52,5 @@ CALL gds.shortestPath.yens.stream({
   targetNode: id(end),
   relationshipWeightProperty: 'weight',
   k: 3}) YIELD totalCost, nodeIds, path
-RETURN path,nodeIds,totalCost
+RETURN path,nodeIds,totalCost;
 ```

@@ -15,7 +15,7 @@
 **002**
 ```
 // Simply Jaccard (try it with some different values)
-RETURN gds.alpha.similarity.jaccard([1,2,3],[1,2,2,3])
+RETURN gds.alpha.similarity.jaccard([1,2,3],[1,2,2,3]);
 ```
 
 ## nodeSimilarity
