@@ -230,3 +230,16 @@ MATCH (x:House)
 WITH x.community as community, count(*) as members, collect(x.name) as membernames
 RETURN * ORDER BY members DESC LIMIT 10;
 ```
+
+## Cleanup
+
+**025**
+```
+// Cleaning up the projections
+CALL gds.graph.list()
+YIELD graphName AS namedGraph
+WITH namedGraph
+CALL gds.graph.drop(namedGraph)
+YIELD graphName
+RETURN graphName;
+```
