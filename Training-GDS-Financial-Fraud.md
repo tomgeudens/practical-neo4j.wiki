@@ -241,7 +241,7 @@ RETURN p
 
 Degree Centrality - Step 1 - Streaming mode and reusing what we already have
 ```
-CALL gds.alpha.degree.stream('Similarity',
+CALL gds.degree.stream('Similarity',
     {
         nodeLabels: ['Client'],
         relationshipTypes: ['SIMILAR_TO'],
@@ -254,7 +254,7 @@ ORDER BY score DESC;
 
 Degree Centrality - Step 2 - Write back to the graph
 ```
-CALL gds.alpha.degree.write('Similarity',{nodeLabels:['Client'],
+CALL gds.degree.write('Similarity',{nodeLabels:['Client'],
     relationshipTypes:['SIMILAR_TO'],
     relationshipWeightProperty:'jaccardScore',
     writeProperty:'firstPartyFraudScore'});
