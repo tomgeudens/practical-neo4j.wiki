@@ -79,6 +79,7 @@ APOC Couchbase dependencies | [install/apoc-couchbase-dependencies-4.3.0.1.jar](
 APOC Email dependencies | [install/apoc-email-dependencies-4.3.0.1.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.1/apoc-email-dependencies-4.3.0.1.jar)
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.3.0.1.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.1/apoc-mongodb-dependencies-4.3.0.1.jar)
 APOC NLP dependencies | [install/apoc-nlp-dependencies-4.3.0.1.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.1/apoc-nlp-dependencies-4.3.0.1.jar)
+APOC Redis dependencies | [install/apoc-redis-dependencies-4.3.0.1.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.1/apoc-redis-dependencies-4.3.0.1.jar)
 APOC XLS dependencies | [install/apoc-xls-dependencies-4.3.0.1.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.1/apoc-xls-dependencies-4.3.0.1.jar)
 GDS library | [install/neo4j-graph-data-science-1.6.5-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.6.5-standalone.zip)
 
