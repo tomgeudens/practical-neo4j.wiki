@@ -4,6 +4,8 @@
 
 **Last Update**: 2021/09/25 - Neo4j 4.3.4, APOC 4.3.0.2, GDS 1.7.0
 
+**BUG**: There's currently a pending issue with the APOC 4.3.0.2 redis dependency on Linux. Remove that jar from the plugins folder before starting the database.
+
 **Important** : All of the below is executed in the Terminal app !
 
 ## One - Location Location Location
