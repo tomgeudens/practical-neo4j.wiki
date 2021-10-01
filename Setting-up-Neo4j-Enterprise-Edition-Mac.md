@@ -38,9 +38,9 @@ Now, six scripts need to be put in the scripts folder. You can download these fr
 Do verify the sizes match up ...
 ```
 <machine>:neo4j <user>$ ls -l scripts/
-... 2057 ... download.sh
+... 2058 ... download.sh
 ...  189 ... environment.sh
-...  848 ... move.sh
+...  849 ... move.sh
 ... 1876 ... settings.sh
 ...  239 ... unpack.sh
 ...  141 ... version.sh
@@ -72,7 +72,7 @@ The instructions below will use a simple script to accomplish this. Note that th
 ...    1483696 ... apoc-mongodb-dependencies-4.3.0.2.jar
 ...   10848419 ... apoc-nlp-dependencies-4.3.0.2.jar
 ...   13956780 ... apoc-xls-dependencies-4.3.0.2.jar
-...  156765600 ... neo4j-enterprise-4.3.5-unix.tar.gz
+...  156754389 ... neo4j-enterprise-4.3.5-unix.tar.gz
 ...   34279129 ... neo4j-graph-data-science-1.7.0-standalone.zip
 ...   39983358 ... zulu11.50.19-ca-jre11.0.12-macosx_x64.zip
 ```
@@ -175,12 +175,12 @@ certificates: /Users/<user>/neo4j/neo4j-enterprise-4.3.5/certificates
 licenses:     /Users/<user>/neo4j/neo4j-enterprise-4.3.5/licenses
 run:          /Users/<user>/neo4j/neo4j-enterprise-4.3.5/run
 Starting Neo4j.
-2021-09-25 07:29:48.264+0000 INFO  Starting...
-2021-09-25 07:29:53.571+0000 INFO  ======== Neo4j 4.3.5 ========
-2021-09-25 07:30:39.847+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2021-09-25 07:30:40.538+0000 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
-2021-09-25 07:30:42.192+0000 INFO  Remote interface available at http://localhost:7474/
-2021-09-25 07:30:42.195+0000 INFO  Started.
+2021-10-01 09:07:26.494+0000 INFO  Starting...
+2021-10-01 09:07:31.015+0000 INFO  ======== Neo4j 4.3.5 ========
+2021-10-01 09:08:14.250+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2021-10-01 09:08:14.984+0000 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
+2021-10-01 09:08:16.520+0000 INFO  Remote interface available at http://localhost:7474/
+2021-10-01 09:08:16.523+0000 INFO  Started.
 ```
 
 **Enjoy!**
