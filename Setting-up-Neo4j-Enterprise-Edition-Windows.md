@@ -51,10 +51,10 @@ Do verify the sizes match up ...
 PS C:\Users\Your User\Documents\neo4j> dir .\scripts\
 ... Length Name
 ... ------ ----
-...   2564 download.ps1
+...   2544 download.ps1
 ...    320 environment.ps1
 ...   5856 functions.ps1
-...   2029 move.ps1
+...   2009 move.ps1
 ...   2318 settings.ps1
 ...    867 start.ps1
 ...   1496 unpack.ps1
@@ -115,7 +115,7 @@ PS C:\Users\Your User\Documents\neo4j> dir .\install\
 ...   1483696 apoc-mongodb-dependencies-4.3.0.2.jar
 ...  10848419 apoc-nlp-dependencies-4.3.0.2.jar
 ...  13956780 apoc-xls-dependencies-4.3.0.2.jar
-... 157286506 neo4j-enterprise-4.3.5-windows.zip
+... 157298610 neo4j-enterprise-4.3.5-windows.zip
 ...  34279129 neo4j-graph-data-science-1.7.0-standalone.zip
 ...  40461859 zulu11.50.19-ca-jre11.0.12-win_x64.zip
 ```
