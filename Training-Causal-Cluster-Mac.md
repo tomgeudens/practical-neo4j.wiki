@@ -207,11 +207,16 @@ dbms.backup.listen_address=127.0.0.1:6504
 
 Configuration all set? Open a terminal window for **core1** and start it ...
 
-``
+Position yourself
+```
 cd neo4j/core1
+```
+
+Set the environment and start
+```
 . ./scripts/environment.sh
 neo4j-enterprise-4.3.5/bin/neo4j console
-``
+```
 
 Immediately move on to the next core ... the cluster won't start unless all three are up ...
 
@@ -219,11 +224,16 @@ Immediately move on to the next core ... the cluster won't start unless all thre
 
 Configuration all set? Open a terminal window for **core2** and start it ...
 
-``
+Position yourself
+```
 cd neo4j/core2
+```
+
+Set the environment and start
+```
 . ./scripts/environment.sh
 neo4j-enterprise-4.3.5/bin/neo4j console
-``
+```
 
 Immediately move on to the next core ... the cluster won't start unless all three are up ...
 
@@ -231,11 +241,91 @@ Immediately move on to the next core ... the cluster won't start unless all thre
 
 Configuration all set? Open a terminal window for **core3** and start it ...
 
-``
+Position yourself
+```
 cd neo4j/core3
+```
+
+Set the environment and start
+```
 . ./scripts/environment.sh
 neo4j-enterprise-4.3.5/bin/neo4j console
-``
+```
 
 There's no rush for the read replica ... wait for the cluster to come up first ...
+
+## Testing the cluster
+
+Open yet another terminal window to verify things (and we'll use the read replica environment to show that cypher-shell is actually a standalone tool)
+
+Position yourself
+```
+cd neo4j/replica1
+```
+
+Set the environment
+```
+. ./scripts/environment.sh
+```
+
+Connect to core1
+```
+neo4j-enterprise-4.3.5/bin/cypher-shell -u neo4j -p trinity -a 127.0.0.1:7401 -d neo4j "CALL dbms.cluster.overview();"
+```
+
+The result should look something like this
+```
++------------------------------------------------------------------------------------------------------------------------------------------------+
+| id                                     | addresses                                          | databases
+                | groups |
++------------------------------------------------------------------------------------------------------------------------------------------------+
+| "843759de-e351-4ffb-a931-370feb13d618" | ["bolt://127.0.0.1:7403", "http://127.0.0.1:7603"] | {neo4j: "FOLLOWER", system: "FOLLOWER"} | []     |
+| "0fde7125-800c-484b-b839-9e26de790131" | ["bolt://127.0.0.1:7402", "http://127.0.0.1:7602"] | {neo4j: "LEADER", system: "FOLLOWER"}   | []     |
+| "7c7eaed4-49f7-4782-9626-80917df6c056" | ["bolt://127.0.0.1:7401", "http://127.0.0.1:7601"] | {neo4j: "FOLLOWER", system: "LEADER"}   | []     |
++------------------------------------------------------------------------------------------------------------------------------------------------+
+```
+
+Check the role of core1 for neo4j
+```
+neo4j-enterprise-4.3.5/bin/cypher-shell -u neo4j -p trinity -a 127.0.0.1:7401 -d neo4j "CALL dbms.cluster.role('neo4j');"
+```
+
+Check the role of core2 for neo4j
+```
+neo4j-enterprise-4.3.5/bin/cypher-shell -u neo4j -p trinity -a 127.0.0.1:7402 -d neo4j "CALL dbms.cluster.role('neo4j');"
+```
+
+Check the role of core3 for neo4j 
+```
+neo4j-enterprise-4.3.5/bin/cypher-shell -u neo4j -p trinity -a 127.0.0.1:7403 -d neo4j "CALL dbms.cluster.role('neo4j');"
+```
+
+Check the role of core1 for neo4j (without routing)
+```
+neo4j-enterprise-4.3.5/bin/cypher-shell -u neo4j -p trinity -a bolt://127.0.0.1:7401 -d neo4j "CALL dbms.cluster.role('neo4j');"
+```
+
+Check the role of core2 for neo4j (without routing)
+```
+neo4j-enterprise-4.3.5/bin/cypher-shell -u neo4j -p trinity -a bolt://127.0.0.1:7402 -d neo4j "CALL dbms.cluster.role('neo4j');"
+```
+
+Check the role of core3 for neo4j (without routing)
+```
+neo4j-enterprise-4.3.5/bin/cypher-shell -u neo4j -p trinity -a bolt://127.0.0.1:7403 -d neo4j "CALL dbms.cluster.role('neo4j');"
+```
+
+## Fire up the read replica
+
+If you did the previous you are already in the right location and the enviroment is set ...
+```
+neo4j-enterprise-4.3.5/bin/neo4j console
+```
+
+Enjoy!
+
+## Another interesting command
+
+If you want to see what capabilities each cluster member has, use the 
+**CALL dbms.cluster.routing.getRoutingTable({},'&lt;database&gt;');** command.
 
