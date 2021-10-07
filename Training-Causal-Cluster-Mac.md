@@ -326,6 +326,6 @@ Enjoy!
 
 ## Another interesting command
 
-If you want to see what capabilities each cluster member has, use the 
-**CALL dbms.cluster.routing.getRoutingTable({},'&lt;database&gt;');** command.
+If you want to see what capabilities each cluster member has, use 
+```CALL dbms.cluster.routing.getRoutingTable({},'&lt;database&gt;');```
 
