@@ -64,15 +64,15 @@ The instructions below will use a simple script to accomplish this. Note that th
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/download.sh
 <user>@<machine>:~/neo4j$ ls -l install/
-...  23553822 ... apoc-4.3.0.3-all.jar
+...  23555210 ... apoc-4.3.0.3-all.jar
 ...  13429472 ... apoc-couchbase-dependencies-4.3.0.3.jar
 ...    709134 ... apoc-email-dependencies-4.3.0.3.jar
 ...   1483696 ... apoc-mongodb-dependencies-4.3.0.3.jar
 ...  10848419 ... apoc-nlp-dependencies-4.3.0.3.jar
 ...  13956780 ... apoc-xls-dependencies-4.3.0.3.jar
-... 156754389 ... neo4j-enterprise-4.3.6-unix.tar.gz
-...  34279129 ... neo4j-graph-data-science-1.7.1-standalone.zip
-...  43875763 ... zulu11.52.13-ca-jre11.0.13-linux_x64.tar.gz
+... 156890686 ... neo4j-enterprise-4.3.6-unix.tar.gz
+...  34279093 ... neo4j-graph-data-science-1.7.1-standalone.zip
+...  43542002 ... zulu11.52.13-ca-jre11.0.13-linux_x64.tar.gz
 
 ```
 
@@ -111,14 +111,14 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 And verify that things match up ...
 ```
 <user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-4.3.6/plugins/
-...     2217 ... README.txt
-... 23553822 ... apoc-4.3.0.3-all.jar
+... 23555210 ... apoc-4.3.0.3-all.jar
 ... 13429472 ... apoc-couchbase-dependencies-4.3.0.3.jar
 ...   709134 ... apoc-email-dependencies-4.3.0.3.jar
 ...  1483696 ... apoc-mongodb-dependencies-4.3.0.3.jar
 ... 10848419 ... apoc-nlp-dependencies-4.3.0.3.jar
 ... 13956780 ... apoc-xls-dependencies-4.3.0.3.jar
-... 38705786 ... neo4j-graph-data-science-1.7.1.jar
+... 38705860 ... neo4j-graph-data-science-1.7.1.jar
+...     2217 ... README.txt
 ```
 
 With that done, it’s time for some basic customization ...
@@ -176,12 +176,12 @@ licenses:     /home/<user>/neo4j/neo4j-enterprise-4.3.6/licenses
 run:          /home/<user>/neo4j/neo4j-enterprise-4.3.6/run
 Starting Neo4j.
 WARNING: Max 4096 open files allowed, minimum of 40000 recommended. See the Neo4j manual.
-2021-10-01 09:48:33.997+0000 INFO  Starting...
-2021-10-01 09:48:35.420+0000 INFO  ======== Neo4j 4.3.5 ========
-2021-10-01 09:48:52.844+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2021-10-01 09:48:53.197+0000 INFO  Bolt enabled on [0:0:0:0:0:0:0:0%0]:7687.
-2021-10-01 09:48:53.853+0000 INFO  Remote interface available at http://localhost:7474/
-2021-10-01 09:48:53.854+0000 INFO  Started.
+2021-11-01 11:48:13.101+0000 INFO  Starting...
+2021-11-01 11:48:15.471+0000 INFO  ======== Neo4j 4.3.6 ========
+2021-11-01 11:48:44.185+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2021-11-01 11:48:44.587+0000 INFO  Bolt enabled on [0:0:0:0:0:0:0:0%0]:7687.
+2021-11-01 11:48:45.691+0000 INFO  Remote interface available at http://localhost:7474/
+2021-11-01 11:48:45.693+0000 INFO  Started.
 ```
 
 Don't worry about that **WARNING** if you get it. That's a production concern, not something to worry about for this setup.
