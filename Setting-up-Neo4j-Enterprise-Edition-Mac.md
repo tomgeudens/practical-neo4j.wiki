@@ -66,15 +66,15 @@ The instructions below will use a simple script to accomplish this. Note that th
 ```
 <machine>:neo4j <user>$ sh -x scripts/download.sh
 <machine>:neo4j <user>$ ls -l install/
-...   23553822 ... apoc-4.3.0.3-all.jar
+...   23555210 ... apoc-4.3.0.3-all.jar
 ...   13429472 ... apoc-couchbase-dependencies-4.3.0.3.jar
 ...     709134 ... apoc-email-dependencies-4.3.0.3.jar
 ...    1483696 ... apoc-mongodb-dependencies-4.3.0.3.jar
 ...   10848419 ... apoc-nlp-dependencies-4.3.0.3.jar
 ...   13956780 ... apoc-xls-dependencies-4.3.0.3.jar
-...  156754389 ... neo4j-enterprise-4.3.6-unix.tar.gz
-...   34279129 ... neo4j-graph-data-science-1.7.1-standalone.zip
-...   39983358 ... zulu11.52.13-ca-jre11.0.13-macosx_x64.zip
+...  156890686 ... neo4j-enterprise-4.3.6-unix.tar.gz
+...   34279093 ... neo4j-graph-data-science-1.7.1-standalone.zip
+...   39983209 ... zulu11.52.13-ca-jre11.0.13-macosx_x64.zip
 ```
 
 Do check that the sizes match with yours !
@@ -113,13 +113,13 @@ And verify that things match up ...
 ```
 <machine>:neo4j <user>$ ls -l neo4j-enterprise-4.3.6/plugins/
 ...      2217 ... README.txt
-...  23553822 ... apoc-4.3.0.3-all.jar
+...  23555210 ... apoc-4.3.0.3-all.jar
 ...  13429472 ... apoc-couchbase-dependencies-4.3.0.3.jar
 ...    709134 ... apoc-email-dependencies-4.3.0.3.jar
 ...   1483696 ... apoc-mongodb-dependencies-4.3.0.3.jar
 ...  10848419 ... apoc-nlp-dependencies-4.3.0.3.jar
 ...  13956780 ... apoc-xls-dependencies-4.3.0.3.jar
-...  38705786 ... neo4j-graph-data-science-1.7.1.jar
+...  38705860 ... neo4j-graph-data-science-1.7.1.jar
 ```
 
 With that done, it’s time for some basic customization ...
@@ -175,12 +175,12 @@ certificates: /Users/<user>/neo4j/neo4j-enterprise-4.3.6/certificates
 licenses:     /Users/<user>/neo4j/neo4j-enterprise-4.3.6/licenses
 run:          /Users/<user>/neo4j/neo4j-enterprise-4.3.6/run
 Starting Neo4j.
-2021-10-01 09:07:26.494+0000 INFO  Starting...
-2021-10-01 09:07:31.015+0000 INFO  ======== Neo4j 4.3.5 ========
-2021-10-01 09:08:14.250+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2021-10-01 09:08:14.984+0000 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
-2021-10-01 09:08:16.520+0000 INFO  Remote interface available at http://localhost:7474/
-2021-10-01 09:08:16.523+0000 INFO  Started.
+2021-11-03 15:33:44.607+0000 INFO  Starting...
+2021-11-03 15:33:48.533+0000 INFO  ======== Neo4j 4.3.6 ========
+2021-11-03 15:34:33.437+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2021-11-03 15:34:34.159+0000 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
+2021-11-03 15:34:35.976+0000 INFO  Remote interface available at http://localhost:7474/
+2021-11-03 15:34:35.980+0000 INFO  Started.
 ```
 
 **Enjoy!**
