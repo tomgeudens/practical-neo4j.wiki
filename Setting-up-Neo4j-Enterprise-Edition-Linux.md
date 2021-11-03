@@ -1,6 +1,6 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user single machine developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **4.3.5**
+**Version**: this document is current for version **4.3.6**
 
 **Last Update**: 2021/11/01 - Neo4j 4.3.6, GDS 1.7.1, APOC 4.3.0.3 (without redis dependency), Zulu 11.0.13
 
