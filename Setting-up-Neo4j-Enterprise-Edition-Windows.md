@@ -109,15 +109,15 @@ PS C:\Users\Your User\Documents\neo4j> dir .\install\
 
 ...    Length Name
 ...    ------ ----
-...  23553822 apoc-4.3.0.3-all.jar
+...  23555210 apoc-4.3.0.3-all.jar
 ...  13429472 apoc-couchbase-dependencies-4.3.0.3.jar
 ...    709134 apoc-email-dependencies-4.3.0.3.jar
 ...   1483696 apoc-mongodb-dependencies-4.3.0.3.jar
 ...  10848419 apoc-nlp-dependencies-4.3.0.3.jar
 ...  13956780 apoc-xls-dependencies-4.3.0.3.jar
-... 157298610 neo4j-enterprise-4.3.6-windows.zip
-...  34279129 neo4j-graph-data-science-1.7.1-standalone.zip
-...  40461859 zulu11.52.13-ca-jre11.0.13-win_x64.zip
+... 157379478 neo4j-enterprise-4.3.6-windows.zip
+...  34279093 neo4j-graph-data-science-1.7.1-standalone.zip
+...  40449440 zulu11.52.13-ca-jre11.0.13-win_x64.zip
 ```
 
 Next up ... unpacking the softwares ...
@@ -162,13 +162,13 @@ PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-4.3.6\plugins\
 
 ...   Length Name
 ...   ------ ----
-... 23553822 apoc-4.3.0.3-all.jar
+... 23555210 apoc-4.3.0.3-all.jar
 ... 13429472 apoc-couchbase-dependencies-4.3.0.3.jar
 ...   709134 apoc-email-dependencies-4.3.0.3.jar
 ...  1483696 apoc-mongodb-dependencies-4.3.0.3.jar
 ... 10848419 apoc-nlp-dependencies-4.3.0.3.jar
 ... 13956780 apoc-xls-dependencies-4.3.0.3.jar
-... 38705786 neo4j-graph-data-science-1.7.1.jar
+... 38705860 neo4j-graph-data-science-1.7.1.jar
 ...     2266 README.txt
 ```
 
@@ -234,12 +234,12 @@ certificates: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.3.6\certific
 licenses:     C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.3.6\licenses
 run:          C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.3.6\run
 Starting Neo4j.
-2021-09-23 07:44:05.840+0000 INFO  Starting...
-2021-09-23 07:44:08.157+0000 INFO  ======== Neo4j 4.3.5 ========
-2021-09-23 07:44:27.177+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2021-09-23 07:44:27.601+0000 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
-2021-09-23 07:44:28.250+0000 INFO  Remote interface available at http://localhost:7474/
-2021-09-23 07:44:28.252+0000 INFO  Started.
+2021-11-03 15:02:33.551+0000 INFO  Starting...
+2021-11-03 15:02:36.460+0000 INFO  ======== Neo4j 4.3.6 ========
+2021-11-03 15:02:58.839+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2021-11-03 15:02:59.304+0000 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
+2021-11-03 15:03:00.093+0000 INFO  Remote interface available at http://localhost:7474/
+2021-11-03 15:03:00.094+0000 INFO  Started.
 ```
 
 **Enjoy!**
