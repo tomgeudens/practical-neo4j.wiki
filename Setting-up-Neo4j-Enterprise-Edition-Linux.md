@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **4.3.6**
 
-**Last Update**: 2021/11/01 - Neo4j 4.3.6, GDS 1.7.1, APOC 4.3.0.3 (without redis dependency), Zulu 11.0.13
+**Last Update**: 2021/11/04 - GDS 1.7.2
 
 ## One - Location Location Location
 
@@ -57,7 +57,7 @@ APOC Email dependencies | [install/apoc-email-dependencies-4.3.0.3.jar](https://
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.3.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.3/apoc-mongodb-dependencies-4.3.0.3.jar)
 APOC NLP dependencies | [install/apoc-nlp-dependencies-4.3.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.3/apoc-nlp-dependencies-4.3.0.3.jar)
 APOC XLS dependencies | [install/apoc-xls-dependencies-4.3.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.3/apoc-xls-dependencies-4.3.0.3.jar)
-GDS library | [install/neo4j-graph-data-science-1.7.1-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.7.1-standalone.zip)
+GDS library | [install/neo4j-graph-data-science-1.7.2-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.7.2-standalone.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -71,7 +71,7 @@ The instructions below will use a simple script to accomplish this. Note that th
 ...  10848419 ... apoc-nlp-dependencies-4.3.0.3.jar
 ...  13956780 ... apoc-xls-dependencies-4.3.0.3.jar
 ... 156890686 ... neo4j-enterprise-4.3.6-unix.tar.gz
-...  34279093 ... neo4j-graph-data-science-1.7.1-standalone.zip
+...  34281217 ... neo4j-graph-data-science-1.7.2-standalone.zip
 ...  43542002 ... zulu11.52.13-ca-jre11.0.13-linux_x64.tar.gz
 
 ```
@@ -86,7 +86,7 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
 + tar -xzf install/zulu11.52.13-ca-jre11.0.13-linux_x64.tar.gz
 + tar -xzf install/neo4j-enterprise-4.3.6-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-1.7.1-standalone.zip -d install
++ unzip -q install/neo4j-graph-data-science-1.7.2-standalone.zip -d install
 
 <user>@<machine>:~/neo4j$ ls -l
 ... install
@@ -106,7 +106,7 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 + mv install/apoc-mongodb-dependencies-4.3.0.3.jar neo4j-enterprise-4.3.6/plugins
 + mv install/apoc-nlp-dependencies-4.3.0.3.jar neo4j-enterprise-4.3.6/plugins
 + mv install/apoc-xls-dependencies-4.3.0.3.jar neo4j-enterprise-4.3.6/plugins
-+ mv install/neo4j-graph-data-science-1.7.1.jar neo4j-enterprise-4.3.6/plugins
++ mv install/neo4j-graph-data-science-1.7.2.jar neo4j-enterprise-4.3.6/plugins
 ```
 And verify that things match up ...
 ```
@@ -117,7 +117,7 @@ And verify that things match up ...
 ...  1483696 ... apoc-mongodb-dependencies-4.3.0.3.jar
 ... 10848419 ... apoc-nlp-dependencies-4.3.0.3.jar
 ... 13956780 ... apoc-xls-dependencies-4.3.0.3.jar
-... 38705860 ... neo4j-graph-data-science-1.7.1.jar
+... 38708310 ... neo4j-graph-data-science-1.7.2.jar
 ...     2217 ... README.txt
 ```
 
