@@ -2,9 +2,9 @@
 
 **Version**: this document is current for version **4.3.6**
 
-**Last Update**: 2021/11/01 - Neo4j 4.3.6, GDS 1.7.1, APOC 4.3.0.3 (without redis dependency), Zulu 11.0.13
+**Last Update**: 2021/11/04 - GDS 1.7.2
 
-**Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.1.5](https://github.com/PowerShell/PowerShell/releases/download/v7.1.4/PowerShell-7.1.5-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 5 and up is usually fine).
+**Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.2.0](https://github.com/PowerShell/PowerShell/releases/download/v7.2.0/PowerShell-7.2.0-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 5 and up is usually fine).
 
 ## One - Location Location Location
 
@@ -14,7 +14,7 @@ This document will assume everything (software, installation, database) is going
 PS C:\Users\Your User> $PSVersionTable
 Name                           Value
 ----                           -----
-PSVersion                      7.1.5
+PSVersion                      7.2.0
 ...
 PS C:\Users\Your User> cd .\Documents\
 PS C:\Users\Your User\Documents> mkdir neo4j
@@ -80,7 +80,7 @@ APOC Email dependencies | [install/apoc-email-dependencies-4.3.0.3.jar](https://
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.3.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.3/apoc-mongodb-dependencies-4.3.0.3.jar)
 APOC NLP dependencies | [install/apoc-nlp-dependencies-4.3.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.3/apoc-nlp-dependencies-4.3.0.3.jar)
 APOC XLS dependencies | [install/apoc-xls-dependencies-4.3.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.3.0.3/apoc-xls-dependencies-4.3.0.3.jar)
-GDS library | [install/neo4j-graph-data-science-1.7.1-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.7.1-standalone.zip)
+GDS library | [install/neo4j-graph-data-science-1.7.2-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.7.2-standalone.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -91,7 +91,7 @@ Downloading - there is no progress indicator! Please be patient!
 Creating 'install' folder ... Done!
 Downloading neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-4.3.6-windows.zip  ... Done!
 Downloading jre to: C:\Users\Your User\Documents\neo4j\install\zulu11.52.13-ca-jre11.0.13-win_x64.zip  ... Done!
-Downloading gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-1.7.1-standalone.zip  ... Done!
+Downloading gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-1.7.2-standalone.zip  ... Done!
 Downloading apoc to: C:\Users\Your User\Documents\neo4j\install\apoc-4.3.0.3-all.jar  ... Done!
 Downloading apoccouchbase to: C:\Users\Your User\Documents\neo4j\install\apoc-couchbase-dependencies-4.3.0.3.jar  ... Done!
 Downloading apocemail to: C:\Users\Your User\Documents\neo4j\install\apoc-email-dependencies-4.3.0.3.jar  ... Done!
@@ -116,7 +116,7 @@ PS C:\Users\Your User\Documents\neo4j> dir .\install\
 ...  10848419 apoc-nlp-dependencies-4.3.0.3.jar
 ...  13956780 apoc-xls-dependencies-4.3.0.3.jar
 ... 157379478 neo4j-enterprise-4.3.6-windows.zip
-...  34279093 neo4j-graph-data-science-1.7.1-standalone.zip
+...  34281217 neo4j-graph-data-science-1.7.2-standalone.zip
 ...  40449440 zulu11.52.13-ca-jre11.0.13-win_x64.zip
 ```
 
@@ -168,7 +168,7 @@ PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-4.3.6\plugins\
 ...  1483696 apoc-mongodb-dependencies-4.3.0.3.jar
 ... 10848419 apoc-nlp-dependencies-4.3.0.3.jar
 ... 13956780 apoc-xls-dependencies-4.3.0.3.jar
-... 38705860 neo4j-graph-data-science-1.7.1.jar
+... 38708310 neo4j-graph-data-science-1.7.2.jar
 ...     2266 README.txt
 ```
 
