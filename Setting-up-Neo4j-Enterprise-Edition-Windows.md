@@ -55,7 +55,7 @@ PS C:\Users\Your User\Documents\neo4j> dir .\scripts\
 ...    320 environment.ps1
 ...   5856 functions.ps1
 ...   2009 move.ps1
-...   2349 settings.ps1
+...   2393 settings.ps1
 ...    867 start.ps1
 ...   1496 unpack.ps1
 ...    216 version.ps1
