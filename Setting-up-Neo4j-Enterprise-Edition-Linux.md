@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **4.4.3**
 
-**Last Update**: 2022/01/19 - Neo4j 4.4.3, GDS 1.8.2, APOC 4.4.0.2, Zulu 11.0.14
+**Last Update**: 2022/02/04 - GDS 1.8.3, APOC 4.4.0.3
 
 ## One - Location Location Location
 
@@ -51,27 +51,27 @@ What | Location
 ---- | --------
 Java JRE | [install/zulu11.54.23-ca-jre11.0.14-linux_x64.tar.gz](https://cdn.azul.com/zulu/bin/zulu11.54.23-ca-jre11.0.14-linux_x64.tar.gz)
 Neo4j Enterprise Server | [install/neo4j-enterprise-4.4.3-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.4.3-unix.tar.gz)
-APOC library | [install/apoc-4.4.0.2-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.2/apoc-4.4.0.2-all.jar)
-APOC Couchbase dependencies | [install/apoc-couchbase-dependencies-4.4.0.2.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.2/apoc-couchbase-dependencies-4.4.0.2.jar)
-APOC Email dependencies | [install/apoc-email-dependencies-4.4.0.2.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.2/apoc-email-dependencies-4.4.0.2.jar)
-APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.4.0.2.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.2/apoc-mongodb-dependencies-4.4.0.2.jar)
-APOC NLP dependencies | [install/apoc-nlp-dependencies-4.4.0.2.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.2/apoc-nlp-dependencies-4.4.0.2.jar)
-APOC XLS dependencies | [install/apoc-xls-dependencies-4.4.0.2.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.2/apoc-xls-dependencies-4.4.0.2.jar)
-GDS library | [install/neo4j-graph-data-science-1.8.2-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.8.2-standalone.zip)
+APOC library | [install/apoc-4.4.0.3-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-4.4.0.3-all.jar)
+APOC Couchbase dependencies | [install/apoc-couchbase-dependencies-4.4.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-couchbase-dependencies-4.4.0.3.jar)
+APOC Email dependencies | [install/apoc-email-dependencies-4.4.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-email-dependencies-4.4.0.3.jar)
+APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.4.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-mongodb-dependencies-4.4.0.3.jar)
+APOC NLP dependencies | [install/apoc-nlp-dependencies-4.4.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-nlp-dependencies-4.4.0.3.jar)
+APOC XLS dependencies | [install/apoc-xls-dependencies-4.4.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-xls-dependencies-4.4.0.3.jar)
+GDS library | [install/neo4j-graph-data-science-1.8.3-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.8.3-standalone.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/download.sh
 <user>@<machine>:~/neo4j$ ls -l install/
-...  23304176 ... apoc-4.4.0.2-all.jar
-...  13429472 ... apoc-couchbase-dependencies-4.4.0.2.jar
-...    709134 ... apoc-email-dependencies-4.4.0.2.jar
-...   1483696 ... apoc-mongodb-dependencies-4.4.0.2.jar
-...  10848419 ... apoc-nlp-dependencies-4.4.0.2.jar
-...  13956780 ... apoc-xls-dependencies-4.4.0.2.jar
+...  24184751 ... apoc-4.4.0.3-all.jar
+...  14720892 ... apoc-couchbase-dependencies-4.4.0.3.jar
+...    709134 ... apoc-email-dependencies-4.4.0.3.jar
+...   1483696 ... apoc-mongodb-dependencies-4.4.0.3.jar
+...  10848419 ... apoc-nlp-dependencies-4.4.0.3.jar
+...  13956780 ... apoc-xls-dependencies-4.4.0.3.jar
 ... 206075615 ... neo4j-enterprise-4.4.3-unix.tar.gz
-...  32329277 ... neo4j-graph-data-science-1.8.2-standalone.zip
+...  32332028 ... neo4j-graph-data-science-1.8.3-standalone.zip
 ...  42588670 ... zulu11.54.23-ca-jre11.0.14-linux_x64.tar.gz
 
 ```
@@ -86,7 +86,7 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
 + tar -xzf install/zulu11.54.23-ca-jre11.0.14-linux_x64.tar.gz
 + tar -xzf install/neo4j-enterprise-4.4.3-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-1.8.2-standalone.zip -d install
++ unzip -q install/neo4j-graph-data-science-1.8.3-standalone.zip -d install
 
 <user>@<machine>:~/neo4j$ ls -l
 ... install
@@ -100,24 +100,24 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/move.sh
-+ mv install/apoc-4.4.0.2-all.jar neo4j-enterprise-4.4.3/plugins
-+ mv install/apoc-couchbase-dependencies-4.4.0.2.jar neo4j-enterprise-4.4.3/plugins
-+ mv install/apoc-email-dependencies-4.4.0.2.jar neo4j-enterprise-4.4.3/plugins
-+ mv install/apoc-mongodb-dependencies-4.4.0.2.jar neo4j-enterprise-4.4.3/plugins
-+ mv install/apoc-nlp-dependencies-4.4.0.2.jar neo4j-enterprise-4.4.3/plugins
-+ mv install/apoc-xls-dependencies-4.4.0.2.jar neo4j-enterprise-4.4.3/plugins
-+ mv install/neo4j-graph-data-science-1.8.2.jar neo4j-enterprise-4.4.3/plugins
++ mv install/apoc-4.4.0.3-all.jar neo4j-enterprise-4.4.3/plugins
++ mv install/apoc-couchbase-dependencies-4.4.0.3.jar neo4j-enterprise-4.4.3/plugins
++ mv install/apoc-email-dependencies-4.4.0.3.jar neo4j-enterprise-4.4.3/plugins
++ mv install/apoc-mongodb-dependencies-4.4.0.3.jar neo4j-enterprise-4.4.3/plugins
++ mv install/apoc-nlp-dependencies-4.4.0.3.jar neo4j-enterprise-4.4.3/plugins
++ mv install/apoc-xls-dependencies-4.4.0.3.jar neo4j-enterprise-4.4.3/plugins
++ mv install/neo4j-graph-data-science-1.8.3.jar neo4j-enterprise-4.4.3/plugins
 ```
 And verify that things match up ...
 ```
 <user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-4.4.3/plugins/
-... 23304176 ... apoc-4.4.0.2-all.jar
-... 13429472 ... apoc-couchbase-dependencies-4.4.0.2.jar
-...   709134 ... apoc-email-dependencies-4.4.0.2.jar
-...  1483696 ... apoc-mongodb-dependencies-4.4.0.2.jar
-... 10848419 ... apoc-nlp-dependencies-4.4.0.2.jar
-... 13956780 ... apoc-xls-dependencies-4.4.0.2.jar
-... 36446758 ... neo4j-graph-data-science-1.8.2.jar
+... 24184751 ... apoc-4.4.0.3-all.jar
+... 14720892 ... apoc-couchbase-dependencies-4.4.0.3.jar
+...   709134 ... apoc-email-dependencies-4.4.0.3.jar
+...  1483696 ... apoc-mongodb-dependencies-4.4.0.3.jar
+... 10848419 ... apoc-nlp-dependencies-4.4.0.3.jar
+... 13956780 ... apoc-xls-dependencies-4.4.0.3.jar
+... 36450465 ... neo4j-graph-data-science-1.8.3.jar
 ...     2217 ... README.txt
 ```
 
