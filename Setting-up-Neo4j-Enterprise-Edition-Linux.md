@@ -178,16 +178,16 @@ licenses:     /home/<user>/neo4j/neo4j-enterprise-4.4.3/licenses
 run:          /home/<user>/neo4j/neo4j-enterprise-4.4.3/run
 Starting Neo4j.
 WARNING: Max 4096 open files allowed, minimum of 40000 recommended. See the Neo4j manual.
-2022-01-19 20:56:24.903+0100 INFO  Starting...
-2022-01-19 20:56:25.228+0100 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2022-01-19 20:56:26.386+0100 INFO  ======== Neo4j 4.4.3 ========
-2022-01-19 20:56:46.242+0100 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2022-01-19 20:56:46.671+0100 INFO  Bolt enabled on [0:0:0:0:0:0:0:0%0]:7687.
-2022-01-19 20:56:47.421+0100 INFO  Remote interface available at http://localhost:7474/
-2022-01-19 20:56:47.425+0100 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2022-01-19 20:56:47.425+0100 INFO  name: system
-2022-01-19 20:56:47.425+0100 INFO  creationDate: 2022-01-19T20:56:27.206+01:00
-2022-01-19 20:56:47.425+0100 INFO  Started.
+2022-02-04 14:23:04.637+0000 INFO  Starting...
+2022-02-04 14:23:05.627+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2022-02-04 14:23:07.831+0000 INFO  ======== Neo4j 4.4.3 ========
+2022-02-04 14:23:40.359+0000 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2022-02-04 14:23:40.842+0000 INFO  Bolt enabled on [0:0:0:0:0:0:0:0%0]:7687.
+2022-02-04 14:23:42.168+0000 INFO  Remote interface available at https://neo4jtraining.tomgeudens.io:7473/
+2022-02-04 14:23:42.173+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2022-02-04 14:23:42.174+0000 INFO  name: system
+2022-02-04 14:23:42.174+0000 INFO  creationDate: 2022-02-04T14:23:09.199Z
+2022-02-04 14:23:42.174+0000 INFO  Started.
 ```
 
 Don't worry about that **WARNING** if you get it. That's a production concern, not something to worry about for this setup.
