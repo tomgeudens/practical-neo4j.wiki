@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **4.4.6**
 
-**Last Update**: 2022/04/24 - Neo4j 4.4.6, GDS 2.0.2, Zulu 11.56.19
+**Last Update**: 2022/05/04 - GDS 2.0.3
 
 ## One - Location Location Location
 
@@ -57,7 +57,7 @@ APOC Email dependencies | [install/apoc-email-dependencies-4.4.0.3.jar](https://
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.4.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-mongodb-dependencies-4.4.0.3.jar)
 APOC NLP dependencies | [install/apoc-nlp-dependencies-4.4.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-nlp-dependencies-4.4.0.3.jar)
 APOC XLS dependencies | [install/apoc-xls-dependencies-4.4.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-xls-dependencies-4.4.0.3.jar)
-GDS library | [install/neo4j-graph-data-science-2.0.2.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.0.2.zip)
+GDS library | [install/neo4j-graph-data-science-2.0.3.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.0.3.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -71,7 +71,7 @@ The instructions below will use a simple script to accomplish this. Note that th
 ...  10848419 ... apoc-nlp-dependencies-4.4.0.3.jar
 ...  13956780 ... apoc-xls-dependencies-4.4.0.3.jar
 ... 207926001 ... neo4j-enterprise-4.4.6-unix.tar.gz
-...  32361802 ... neo4j-graph-data-science-2.0.2.zip
+...  32362609 ... neo4j-graph-data-science-2.0.3.zip
 ...  42630472 ... zulu11.56.19-ca-jre11.0.15-linux_x64.tar.gz
 
 ```
@@ -86,7 +86,7 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
 + tar -xzf install/zulu11.56.19-ca-jre11.0.15-linux_x64.tar.gz
 + tar -xzf install/neo4j-enterprise-4.4.6-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-2.0.2.zip -d install
++ unzip -q install/neo4j-graph-data-science-2.0.3.zip -d install
 
 <user>@<machine>:~/neo4j$ ls -l
 ... install
@@ -106,7 +106,7 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 + mv install/apoc-mongodb-dependencies-4.4.0.3.jar neo4j-enterprise-4.4.6/plugins
 + mv install/apoc-nlp-dependencies-4.4.0.3.jar neo4j-enterprise-4.4.6/plugins
 + mv install/apoc-xls-dependencies-4.4.0.3.jar neo4j-enterprise-4.4.6/plugins
-+ mv install/neo4j-graph-data-science-2.0.2.jar neo4j-enterprise-4.4.6/plugins
++ mv install/neo4j-graph-data-science-2.0.3.jar neo4j-enterprise-4.4.6/plugins
 ```
 And verify that things match up ...
 ```
@@ -117,7 +117,7 @@ And verify that things match up ...
 ...  1483696 ... apoc-mongodb-dependencies-4.4.0.3.jar
 ... 10848419 ... apoc-nlp-dependencies-4.4.0.3.jar
 ... 13956780 ... apoc-xls-dependencies-4.4.0.3.jar
-... 36545924 ... neo4j-graph-data-science-2.0.2.jar
+... 36546775 ... neo4j-graph-data-science-2.0.3.jar
 ...     2217 ... README.txt
 ```
 
