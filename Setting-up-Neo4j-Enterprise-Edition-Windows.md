@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **4.4.6**
 
-**Last Update**: 2022/04/24 - Neo4j 4.4.6, GDS 2.0.2, Zulu 11.56.19
+**Last Update**: 2022/05/13 - GDS 2.0.4
 
 **Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.2.2](https://github.com/PowerShell/PowerShell/releases/download/v7.2.2/PowerShell-7.2.2-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 5 and up is usually fine).
 
@@ -14,7 +14,7 @@ This document will assume everything (software, installation, database) is going
 PS C:\Users\Your User> $PSVersionTable
 Name                           Value
 ----                           -----
-PSVersion                      7.2.2
+PSVersion                      7.2.3
 ...
 PS C:\Users\Your User> cd .\Documents\
 PS C:\Users\Your User\Documents> mkdir neo4j
@@ -80,7 +80,7 @@ APOC Email dependencies | [install/apoc-email-dependencies-4.4.0.3.jar](https://
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.4.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-mongodb-dependencies-4.4.0.3.jar)
 APOC NLP dependencies | [install/apoc-nlp-dependencies-4.4.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-nlp-dependencies-4.4.0.3.jar)
 APOC XLS dependencies | [install/apoc-xls-dependencies-4.4.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-xls-dependencies-4.4.0.3.jar)
-GDS library | [install/neo4j-graph-data-science-2.0.2.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.0.2.zip)
+GDS library | [install/neo4j-graph-data-science-2.0.4.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.0.4.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -91,7 +91,7 @@ Downloading - there is no progress indicator! Please be patient!
 Creating 'install' folder ... Done!
 Downloading neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-4.4.6-windows.zip  ... Done!
 Downloading jre to: C:\Users\Your User\Documents\neo4j\install\zulu11.56.19-ca-jre11.0.15-win_x64.zip  ... Done!
-Downloading gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-2.0.2.zip  ... Done!
+Downloading gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-2.0.4.zip  ... Done!
 Downloading apoc to: C:\Users\Your User\Documents\neo4j\install\apoc-4.4.0.3-all.jar  ... Done!
 Downloading apoccouchbase to: C:\Users\Your User\Documents\neo4j\install\apoc-couchbase-dependencies-4.4.0.3.jar  ... Done!
 Downloading apocemail to: C:\Users\Your User\Documents\neo4j\install\apoc-email-dependencies-4.4.0.3.jar  ... Done!
@@ -116,7 +116,7 @@ PS C:\Users\Your User\Documents\neo4j> dir .\install\
 ...  10848419 apoc-nlp-dependencies-4.4.0.3.jar
 ...  13956780 apoc-xls-dependencies-4.4.0.3.jar
 ... 208535045 neo4j-enterprise-4.4.6-windows.zip
-...  32361802 neo4j-graph-data-science-2.0.2.zip
+...  32362393 neo4j-graph-data-science-2.0.4.zip
 ...  39990250 zulu11.56.19-ca-jre11.0.15-win_x64.zip
 ```
 
@@ -168,7 +168,7 @@ PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-4.4.6\plugins\
 ...  1483696 apoc-mongodb-dependencies-4.4.0.3.jar
 ... 10848419 apoc-nlp-dependencies-4.4.0.3.jar
 ... 13956780 apoc-xls-dependencies-4.4.0.3.jar
-... 36545924 neo4j-graph-data-science-2.0.2.jar
+... 36546774 neo4j-graph-data-science-2.0.4.jar
 ...     2266 README.txt
 ```
 
@@ -236,16 +236,16 @@ certificates: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.6\certific
 licenses:     C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.6\licenses
 run:          C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.6\run
 Starting Neo4j.
-2022-04-24 09:33:45.235+0200 INFO  Starting...
-2022-04-24 09:33:46.164+0200 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2022-04-24 09:33:47.290+0200 INFO  ======== Neo4j 4.4.6 ========
-2022-04-24 09:34:05.514+0200 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2022-04-24 09:34:05.943+0200 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
-2022-04-24 09:34:06.664+0200 INFO  Remote interface available at http://localhost:7474/
-2022-04-24 09:34:06.668+0200 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2022-04-24 09:34:06.668+0200 INFO  name: system
-2022-04-24 09:34:06.668+0200 INFO  creationDate: 2022-04-24T09:33:47.971+02:00
-2022-04-24 09:34:06.668+0200 INFO  Started.
+2022-05-13 12:24:30.141+0200 INFO  Starting...
+2022-05-13 12:24:31.125+0200 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2022-05-13 12:24:32.264+0200 INFO  ======== Neo4j 4.4.6 ========
+2022-05-13 12:24:51.317+0200 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2022-05-13 12:24:51.700+0200 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
+2022-05-13 12:24:52.401+0200 INFO  Remote interface available at http://localhost:7474/
+2022-05-13 12:24:52.406+0200 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2022-05-13 12:24:52.406+0200 INFO  name: system
+2022-05-13 12:24:52.406+0200 INFO  creationDate: 2022-05-13T12:24:32.954+02:00
+2022-05-13 12:24:52.406+0200 INFO  Started.
 ```
 
 **Enjoy!**
