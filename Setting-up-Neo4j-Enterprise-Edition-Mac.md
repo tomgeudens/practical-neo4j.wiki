@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **4.4.6**
 
-**Last Update**: 2022/04/24 - Neo4j 4.4.6, GDS 2.0.2, Zulu 11.56.19
+**Last Update**: 2022/05/13 - GDS 2.0.4
 
 **Important** : All of the below is executed in the Terminal app !
 
@@ -38,9 +38,9 @@ Now, six scripts need to be put in the scripts folder. You can download these fr
 Do verify the sizes match up ...
 ```
 <machine>:neo4j <user>$ ls -l scripts/
-... 1982 ... download.sh
+... 1628 ... download.sh
 ...  189 ... environment.sh
-...  849 ... move.sh
+...  676 ... move.sh
 ... 2055 ... settings.sh
 ...  228 ... unpack.sh
 ...  141 ... version.sh
@@ -59,7 +59,7 @@ APOC Email dependencies | [install/apoc-email-dependencies-4.4.0.3.jar](https://
 APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.4.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-mongodb-dependencies-4.4.0.3.jar)
 APOC NLP dependencies | [install/apoc-nlp-dependencies-4.4.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-nlp-dependencies-4.4.0.3.jar)
 APOC XLS dependencies | [install/apoc-xls-dependencies-4.4.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-xls-dependencies-4.4.0.3.jar)
-GDS library | [install/neo4j-graph-data-science-2.0.2.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.0.2.zip)
+GDS library | [install/neo4j-graph-data-science-2.0.4.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.0.4.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -73,7 +73,7 @@ The instructions below will use a simple script to accomplish this. Note that th
 ...   10848419 ... apoc-nlp-dependencies-4.4.0.3.jar
 ...   13956780 ... apoc-xls-dependencies-4.4.0.3.jar
 ...  207926001 ... neo4j-enterprise-4.4.6-unix.tar.gz
-...   32361802 ... neo4j-graph-data-science-2.0.2.zip
+...   32362393 ... neo4j-graph-data-science-2.0.4.zip
 ...   39527287 ... zulu11.56.19-ca-jre11.0.15-macosx_x64.zip
 ```
 
@@ -87,7 +87,7 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 <machine>:neo4j <user>$ sh -x scripts/unpack.sh
 + unzip -q install/zulu11.56.19-ca-jre11.0.15-macosx_x64.zip
 + tar -xzf install/neo4j-enterprise-4.4.6-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-2.0.2.zip -d install
++ unzip -q install/neo4j-graph-data-science-2.0.4.zip -d install
 
 <machine>:neo4j <user>$ ls -l
 ... install
@@ -107,7 +107,7 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 + mv install/apoc-mongodb-dependencies-4.4.0.3.jar neo4j-enterprise-4.4.6/plugins
 + mv install/apoc-nlp-dependencies-4.4.0.3.jar neo4j-enterprise-4.4.6/plugins
 + mv install/apoc-xls-dependencies-4.4.0.3.jar neo4j-enterprise-4.4.6/plugins
-+ mv install/neo4j-graph-data-science-2.0.2.jar neo4j-enterprise-4.4.6/plugins
++ mv install/neo4j-graph-data-science-2.0.4.jar neo4j-enterprise-4.4.6/plugins
 ```
 And verify that things match up ...
 ```
@@ -119,7 +119,7 @@ And verify that things match up ...
 ...   1483696 ... apoc-mongodb-dependencies-4.4.0.3.jar
 ...  10848419 ... apoc-nlp-dependencies-4.4.0.3.jar
 ...  13956780 ... apoc-xls-dependencies-4.4.0.3.jar
-...  36545924 ... neo4j-graph-data-science-2.0.2.jar
+...  36546774 ... neo4j-graph-data-science-2.0.4.jar
 ```
 
 With that done, it’s time for some basic customization ...
@@ -177,16 +177,16 @@ certificates: /Users/<user>/neo4j/neo4j-enterprise-4.4.6/certificates
 licenses:     /Users/<user>/neo4j/neo4j-enterprise-4.4.6/licenses
 run:          /Users/<user>/neo4j/neo4j-enterprise-4.4.6/run
 Starting Neo4j.
-2022-04-24 09:47:01.863+0200 INFO  Starting...
-2022-04-24 09:47:02.726+0200 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2022-04-24 09:47:05.976+0200 INFO  ======== Neo4j 4.4.6 ========
-2022-04-24 09:47:58.399+0200 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2022-04-24 09:47:59.262+0200 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
-2022-04-24 09:48:01.138+0200 INFO  Remote interface available at http://localhost:7474/
-2022-04-24 09:48:01.148+0200 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2022-04-24 09:48:01.148+0200 INFO  name: system
-2022-04-24 09:48:01.148+0200 INFO  creationDate: 2022-04-24T09:47:07.982+02:00
-2022-04-24 09:48:01.149+0200 INFO  Started.
+2022-05-13 21:16:11.324+0200 INFO  Starting...
+2022-05-13 21:16:12.194+0200 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2022-05-13 21:16:15.387+0200 INFO  ======== Neo4j 4.4.6 ========
+2022-05-13 21:17:03.023+0200 INFO  Called db.clearQueryCaches(): Query cache already empty.
+2022-05-13 21:17:03.902+0200 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
+2022-05-13 21:17:05.739+0200 INFO  Remote interface available at http://localhost:7474/
+2022-05-13 21:17:05.747+0200 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2022-05-13 21:17:05.747+0200 INFO  name: system
+2022-05-13 21:17:05.748+0200 INFO  creationDate: 2022-05-13T21:16:17.237+02:00
+2022-05-13 21:17:05.748+0200 INFO  Started.
 ```
 
 **Enjoy!**
