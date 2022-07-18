@@ -1,8 +1,8 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **4.4.6**
+**Version**: this document is current for version **4.4.8**
 
-**Last Update**: 2022/05/13 - GDS 2.0.4
+**Last Update**: 2022/07/18 - Neo4j 4.4.8, GDS 2.1.5
 
 **Important** : All of the below is executed in the Terminal app !
 
@@ -38,12 +38,12 @@ Now, six scripts need to be put in the scripts folder. You can download these fr
 Do verify the sizes match up ...
 ```
 <machine>:neo4j <user>$ ls -l scripts/
-... 1628 ... download.sh
+...  484 ... download.sh
 ...  189 ... environment.sh
-...  676 ... move.sh
-... 2055 ... settings.sh
+...  215 ... move.sh
+... 2221 ... settings.sh
 ...  228 ... unpack.sh
-...  141 ... version.sh
+...  112 ... version.sh
 ```
 
 ## Two - Downloading the softwares
@@ -52,28 +52,16 @@ In this step a subfolder **install** will be created and the following softwares
 What | Location
 ---- | --------
 Java JRE | [install/zulu11.56.19-ca-jre11.0.15-macosx_x64.zip](https://cdn.azul.com/zulu/bin/zulu11.56.19-ca-jre11.0.15-macosx_x64.zip)
-Neo4j Enterprise Server | [install/neo4j-enterprise-4.4.6-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.4.6-unix.tar.gz)
-APOC library | [install/apoc-4.4.0.3-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-4.4.0.3-all.jar)
-APOC Couchbase dependencies | [install/apoc-couchbase-dependencies-4.4.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-couchbase-dependencies-4.4.0.3.jar)
-APOC Email dependencies | [install/apoc-email-dependencies-4.4.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-email-dependencies-4.4.0.3.jar)
-APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-4.4.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-mongodb-dependencies-4.4.0.3.jar)
-APOC NLP dependencies | [install/apoc-nlp-dependencies-4.4.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-nlp-dependencies-4.4.0.3.jar)
-APOC XLS dependencies | [install/apoc-xls-dependencies-4.4.0.3.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-xls-dependencies-4.4.0.3.jar)
-GDS library | [install/neo4j-graph-data-science-2.0.4.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.0.4.zip)
+Neo4j Enterprise Server | [install/neo4j-enterprise-4.4.8-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.4.8-unix.tar.gz)
+GDS library | [install/neo4j-graph-data-science-2.1.5.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.1.5.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
 ```
 <machine>:neo4j <user>$ sh -x scripts/download.sh
 <machine>:neo4j <user>$ ls -l install/
-...   24184751 ... apoc-4.4.0.3-all.jar
-...   14720892 ... apoc-couchbase-dependencies-4.4.0.3.jar
-...     709134 ... apoc-email-dependencies-4.4.0.3.jar
-...    1483696 ... apoc-mongodb-dependencies-4.4.0.3.jar
-...   10848419 ... apoc-nlp-dependencies-4.4.0.3.jar
-...   13956780 ... apoc-xls-dependencies-4.4.0.3.jar
-...  207926001 ... neo4j-enterprise-4.4.6-unix.tar.gz
-...   32362393 ... neo4j-graph-data-science-2.0.4.zip
+...  205744657 ... neo4j-enterprise-4.4.8-unix.tar.gz
+...   49985467 ... neo4j-graph-data-science-2.1.5.zip
 ...   39527287 ... zulu11.56.19-ca-jre11.0.15-macosx_x64.zip
 ```
 
@@ -86,12 +74,12 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 ```
 <machine>:neo4j <user>$ sh -x scripts/unpack.sh
 + unzip -q install/zulu11.56.19-ca-jre11.0.15-macosx_x64.zip
-+ tar -xzf install/neo4j-enterprise-4.4.6-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-2.0.4.zip -d install
++ tar -xzf install/neo4j-enterprise-4.4.8-unix.tar.gz
++ unzip -q install/neo4j-graph-data-science-2.1.5.zip -d install
 
 <machine>:neo4j <user>$ ls -l
 ... install
-... neo4j-enterprise-4.4.6
+... neo4j-enterprise-4.4.8
 ... scripts
 ... zulu11.56.19-ca-jre11.0.15-macosx_x64
 ```
@@ -101,25 +89,15 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 
 ```
 <machine>:neo4j <user>$ sh -x scripts/move.sh
-+ mv install/apoc-4.4.0.3-all.jar neo4j-enterprise-4.4.6/plugins
-+ mv install/apoc-couchbase-dependencies-4.4.0.3.jar neo4j-enterprise-4.4.6/plugins
-+ mv install/apoc-email-dependencies-4.4.0.3.jar neo4j-enterprise-4.4.6/plugins
-+ mv install/apoc-mongodb-dependencies-4.4.0.3.jar neo4j-enterprise-4.4.6/plugins
-+ mv install/apoc-nlp-dependencies-4.4.0.3.jar neo4j-enterprise-4.4.6/plugins
-+ mv install/apoc-xls-dependencies-4.4.0.3.jar neo4j-enterprise-4.4.6/plugins
-+ mv install/neo4j-graph-data-science-2.0.4.jar neo4j-enterprise-4.4.6/plugins
++ mv neo4j-enterprise-4.4.8/labs/apoc-4.4.0.5-core.jar neo4j-enterprise-4.4.8/plugins
++ mv install/neo4j-graph-data-science-2.1.5.jar neo4j-enterprise-4.4.8/plugins
 ```
 And verify that things match up ...
 ```
-<machine>:neo4j <user>$ ls -l neo4j-enterprise-4.4.6/plugins/
+<machine>:neo4j <user>$ ls -l neo4j-enterprise-4.4.8/plugins/
 ...      2217 ... README.txt
-...  24184751 ... apoc-4.4.0.3-all.jar
-...  14720892 ... apoc-couchbase-dependencies-4.4.0.3.jar
-...    709134 ... apoc-email-dependencies-4.4.0.3.jar
-...   1483696 ... apoc-mongodb-dependencies-4.4.0.3.jar
-...  10848419 ... apoc-nlp-dependencies-4.4.0.3.jar
-...  13956780 ... apoc-xls-dependencies-4.4.0.3.jar
-...  36546774 ... neo4j-graph-data-science-2.0.4.jar
+...  17924418 ... apoc-4.4.0.5-core.jar
+...  56354142 ... neo4j-graph-data-science-2.1.5.jar
 ```
 
 With that done, it’s time for some basic customization ...
@@ -130,10 +108,12 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 ```
 <machine>:neo4j <user>$ sh -x scripts/settings.sh
 Selecting JVM - Version:11.0.15+10-LTS, Name:OpenJDK 64-Bit Server VM, Vendor:Azul Systems, Inc.
-Changed password for user 'neo4j'.
+Changed password for user 'neo4j'. IMPORTANT: this change will only take effect if performed before the database is started for the first time.
 
-<machine>:neo4j <user>$ tail -n 16 neo4j-enterprise-4.4.6/conf/neo4j.conf
+<machine>:neo4j <user>$ tail -n 18 neo4j-enterprise-4.4.8/conf/neo4j.conf
 metrics.enabled=true
+metrics.namespaces.enabled=true
+metrics.filter=*
 metrics.csv.enabled=false
 metrics.prometheus.enabled=false
 metrics.graphite.enabled=false
@@ -147,10 +127,10 @@ dbms.memory.pagecache.size=1g
 dbms.memory.transaction.global_max_size=2000m
 dbms.tx_log.rotation.retention_policy=1G size
 dbms.db.timezone=SYSTEM
-#dbms.logs.user.stdout_enabled=false
+dbms.logs.user.stdout_enabled=false
 browser.remote_content_hostname_whitelist=*
 
-<machine>:neo4j <user>$ cat neo4j-enterprise-4.4.6/conf/apoc.conf 
+<machine>:neo4j <user>$ cat neo4j-enterprise-4.4.8/conf/apoc.conf 
 apoc.export.file.enabled=true
 apoc.import.file.enabled=true
 apoc.import.file.use_neo4j_config=true
@@ -165,28 +145,27 @@ We are going to be running the database in console mode. That means that the com
 <machine>:neo4j <user>$ . ./scripts/environment.sh
 <machine>:neo4j <user>$ echo $JAVA_HOME
 <yourlocation>/neo4j/zulu11.56.19-ca-jre11.0.15-macosx_x64
-<machine>:neo4j <user>$ neo4j-enterprise-4.4.6/bin/neo4j console
+<machine>:neo4j <user>$ neo4j-enterprise-4.4.8/bin/neo4j console
 Directories in use:
-home:         /Users/<user>/neo4j/neo4j-enterprise-4.4.6
-config:       /Users/<user>/neo4j/neo4j-enterprise-4.4.6/conf
-logs:         /Users/<user>/neo4j/neo4j-enterprise-4.4.6/logs
-plugins:      /Users/<user>/neo4j/neo4j-enterprise-4.4.6/plugins
-import:       /Users/<user>/neo4j/neo4j-enterprise-4.4.6/import
-data:         /Users/<user>/neo4j/neo4j-enterprise-4.4.6/data
-certificates: /Users/<user>/neo4j/neo4j-enterprise-4.4.6/certificates
-licenses:     /Users/<user>/neo4j/neo4j-enterprise-4.4.6/licenses
-run:          /Users/<user>/neo4j/neo4j-enterprise-4.4.6/run
+home:         /Users/<user>/neo4j/neo4j-enterprise-4.4.8
+config:       /Users/<user>/neo4j/neo4j-enterprise-4.4.8/conf
+logs:         /Users/<user>/neo4j/neo4j-enterprise-4.4.8/logs
+plugins:      /Users/<user>/neo4j/neo4j-enterprise-4.4.8/plugins
+import:       /Users/<user>/neo4j/neo4j-enterprise-4.4.8/import
+data:         /Users/<user>/neo4j/neo4j-enterprise-4.4.8/data
+certificates: /Users/<user>/neo4j/neo4j-enterprise-4.4.8/certificates
+licenses:     /Users/<user>/neo4j/neo4j-enterprise-4.4.8/licenses
+run:          /Users/<user>/neo4j/neo4j-enterprise-4.4.8/run
 Starting Neo4j.
-2022-05-13 21:16:11.324+0200 INFO  Starting...
-2022-05-13 21:16:12.194+0200 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2022-05-13 21:16:15.387+0200 INFO  ======== Neo4j 4.4.6 ========
-2022-05-13 21:17:03.023+0200 INFO  Called db.clearQueryCaches(): Query cache already empty.
-2022-05-13 21:17:03.902+0200 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
-2022-05-13 21:17:05.739+0200 INFO  Remote interface available at http://localhost:7474/
-2022-05-13 21:17:05.747+0200 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2022-05-13 21:17:05.747+0200 INFO  name: system
-2022-05-13 21:17:05.748+0200 INFO  creationDate: 2022-05-13T21:16:17.237+02:00
-2022-05-13 21:17:05.748+0200 INFO  Started.
+2022-07-18 07:13:16.350+0200 INFO  Starting...
+2022-07-18 07:13:17.201+0200 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2022-07-18 07:13:20.339+0200 INFO  ======== Neo4j 4.4.8 ========
+2022-07-18 07:13:59.655+0200 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
+2022-07-18 07:14:03.067+0200 INFO  Remote interface available at http://localhost:7474/
+2022-07-18 07:14:03.080+0200 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2022-07-18 07:14:03.080+0200 INFO  name: system
+2022-07-18 07:14:03.081+0200 INFO  creationDate: 2022-07-18T07:13:22.148+02:00
+2022-07-18 07:14:03.081+0200 INFO  Started.
 ```
 
 **Enjoy!**
@@ -227,5 +206,5 @@ Whereas **Setup** and **Installation** are only executed once, this one is repea
 
 ```
 . ./scripts/environment.sh
-neo4j-enterprise-4.4.6/bin/neo4j console
+neo4j-enterprise-4.4.8/bin/neo4j console
 ```
