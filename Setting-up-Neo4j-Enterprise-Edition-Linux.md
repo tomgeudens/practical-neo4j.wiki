@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **4.4.8**
 
-**Last Update**: 2022/06/19 - Neo4j 4.4.8, GDS 2.1.2
+**Last Update**: 2022/07/18 - GDS 2.1.5
 
 ## One - Location Location Location
 
@@ -51,7 +51,7 @@ What | Location
 ---- | --------
 Java JRE | [install/zulu11.56.19-ca-jre11.0.15-linux_x64.tar.gz](https://cdn.azul.com/zulu/bin/zulu11.56.19-ca-jre11.0.15-linux_x64.tar.gz)
 Neo4j Enterprise Server | [install/neo4j-enterprise-4.4.8-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.4.8-unix.tar.gz)
-GDS library | [install/neo4j-graph-data-science-2.1.2.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.1.2.zip)
+GDS library | [install/neo4j-graph-data-science-2.1.5.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.1.5.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -59,7 +59,7 @@ The instructions below will use a simple script to accomplish this. Note that th
 <user>@<machine>:~/neo4j$ sh -x scripts/download.sh
 <user>@<machine>:~/neo4j$ ls -l install/
 ... 205744657 ... neo4j-enterprise-4.4.8-unix.tar.gz
-...  49975484 ... neo4j-graph-data-science-2.1.2.zip
+...  49985467 ... neo4j-graph-data-science-2.1.5.zip
 ...  42630472 ... zulu11.56.19-ca-jre11.0.15-linux_x64.tar.gz
 ```
 
@@ -73,7 +73,7 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
 + tar -xzf install/zulu11.56.19-ca-jre11.0.15-linux_x64.tar.gz
 + tar -xzf install/neo4j-enterprise-4.4.8-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-2.1.2.zip -d install
++ unzip -q install/neo4j-graph-data-science-2.1.5.zip -d install
 
 <user>@<machine>:~/neo4j$ ls -l
 ... install
@@ -88,13 +88,13 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/move.sh
 + mv neo4j-enterprise-4.4.8/labs/apoc-4.4.0.5-core.jar neo4j-enterprise-4.4.8/plugins
-+ mv install/neo4j-graph-data-science-2.1.2.jar neo4j-enterprise-4.4.8/plugins
++ mv install/neo4j-graph-data-science-2.1.5.jar neo4j-enterprise-4.4.8/plugins
 ```
 And verify that things match up ...
 ```
 <user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-4.4.8/plugins/
 ... 17924418 ... apoc-4.4.0.5-all.jar
-... 56343129 ... neo4j-graph-data-science-2.1.2.jar
+... 56343129 ... neo4j-graph-data-science-2.1.5.jar
 ...     2217 ... README.txt
 ```
 
@@ -156,19 +156,19 @@ certificates: /home/<user>/neo4j/neo4j-enterprise-4.4.8/certificates
 licenses:     /home/<user>/neo4j/neo4j-enterprise-4.4.8/licenses
 run:          /home/<user>/neo4j/neo4j-enterprise-4.4.8/run
 Starting Neo4j.
-2022-06-19 19:49:26.109+0000 INFO  Starting...
-2022-06-19 19:49:26.749+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2022-06-19 19:49:29.037+0000 INFO  ======== Neo4j 4.4.8 ========
-2022-06-19 19:49:54.961+0000 INFO  Bolt enabled on [0:0:0:0:0:0:0:0%0]:7687.
-2022-06-19 19:49:56.562+0000 INFO  Remote interface available at http://localhost:7474/
-2022-06-19 19:49:56.568+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2022-06-19 19:49:56.569+0000 INFO  name: system
-2022-06-19 19:49:56.569+0000 INFO  creationDate: 2022-06-19T19:49:30.289Z
-2022-06-19 19:49:56.569+0000 INFO  Started.
+2022-07-18 04:41:31.458+0000 INFO  Starting...
+2022-07-18 04:41:32.123+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2022-07-18 04:41:34.630+0000 INFO  ======== Neo4j 4.4.8 ========
+2022-07-18 04:42:00.782+0000 INFO  Bolt enabled on [0:0:0:0:0:0:0:0%0]:7687.
+2022-07-18 04:42:02.640+0000 INFO  Remote interface available at http://localhost:7474/
+2022-07-18 04:42:02.647+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2022-07-18 04:42:02.648+0000 INFO  name: system
+2022-07-18 04:42:02.648+0000 INFO  creationDate: 2022-07-18T04:41:36.14Z
+2022-07-18 04:42:02.648+0000 INFO  Started.
 
 ```
 
-Don't worry about that **WARNING** if you get it. That's a production concern, not something to worry about for this setup.
+Don't worry about that ulimit **WARNING** if you get it. That's a production concern, not something to worry about for this setup.
 
 **Enjoy!**
 
