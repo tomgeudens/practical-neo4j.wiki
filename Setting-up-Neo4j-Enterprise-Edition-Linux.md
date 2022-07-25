@@ -109,7 +109,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 Selecting JVM - Version:11.0.16+8-LTS, Name:OpenJDK 64-Bit Server VM, Vendor:Azul Systems, Inc.
 2022-07-25 09:30:53.555+0000 INFO  Java vendor: Azul Systems, Inc.
 2022-07-25 09:30:53.556+0000 INFO  Java version: 11.0.16
-2022-07-25 09:30:53.556+0000 INFO  Java home: /neo4j/zulu11.58.15-ca-jre11.0.16-linux_x64
+2022-07-25 09:30:53.556+0000 INFO  Java home: <yourlocation>/neo4j/zulu11.58.15-ca-jre11.0.16-linux_x64
 2022-07-25 09:30:53.561+0000 INFO  Detected Neo4j version: 4.4
 2022-07-25 09:30:53.566+0000 INFO  GDS compatibility for org.neo4j.gds.compat._44.SettingProxyFactoryImpl@1a5b8489: available
 2022-07-25 09:30:53.568+0000 INFO  Loaded compatibility proxy layer: org.neo4j.gds.compat._44.SettingProxyImpl@cda0432
@@ -164,7 +164,7 @@ run:          /home/<user>/neo4j/neo4j-enterprise-4.4.9/run
 Starting Neo4j.
 2022-07-25 09:59:16.095+0000 INFO  Java vendor: Azul Systems, Inc.
 2022-07-25 09:59:16.097+0000 INFO  Java version: 11.0.16
-2022-07-25 09:59:16.097+0000 INFO  Java home: /neo4j/zulu11.58.15-ca-jre11.0.16-linux_x64
+2022-07-25 09:59:16.097+0000 INFO  Java home: <yourlocation>/neo4j/zulu11.58.15-ca-jre11.0.16-linux_x64
 2022-07-25 09:59:16.103+0000 INFO  Detected Neo4j version: 4.4
 2022-07-25 09:59:16.107+0000 INFO  GDS compatibility for org.neo4j.gds.compat._44.SettingProxyFactoryImpl@780ec4a5: available
 2022-07-25 09:59:16.109+0000 INFO  Loaded compatibility proxy layer: org.neo4j.gds.compat._44.SettingProxyImpl@1ac85b0c
@@ -173,7 +173,7 @@ Starting Neo4j.
 2022-07-25 09:59:19.919+0000 INFO  ======== Neo4j 4.4.9 ========
 2022-07-25 09:59:20.711+0000 INFO  Java vendor: Azul Systems, Inc.
 2022-07-25 09:59:20.711+0000 INFO  Java version: 11.0.16
-2022-07-25 09:59:20.712+0000 INFO  Java home: /neo4j/zulu11.58.15-ca-jre11.0.16-linux_x64
+2022-07-25 09:59:20.712+0000 INFO  Java home: <yourlocation>/neo4j/zulu11.58.15-ca-jre11.0.16-linux_x64
 2022-07-25 09:59:20.712+0000 INFO  Detected Neo4j version: 4.4
 2022-07-25 09:59:20.714+0000 INFO  GDS compatibility for org.neo4j.gds.compat._43.Neo4jProxyFactoryImpl@76ad71c1: not available
 2022-07-25 09:59:20.715+0000 INFO  GDS compatibility for org.neo4j.gds.compat._44.Neo4jProxyFactoryImpl@4a694a93: available
