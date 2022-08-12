@@ -108,14 +108,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 ```
 <machine>:neo4j <user>$ sh -x scripts/settings.sh
 Selecting JVM - Version:11.0.16+8-LTS, Name:OpenJDK 64-Bit Server VM, Vendor:Azul Systems, Inc.
-2022-07-25 11:58:15.371+0000 INFO  Java vendor: Azul Systems, Inc.
-2022-07-25 11:58:15.372+0000 INFO  Java version: 11.0.16
-2022-07-25 11:58:15.372+0000 INFO  Java home: <yourlocation>/neo4j/zulu11.58.15-ca-jre11.0.16-macosx_x64/zulu-11.jre/Contents/Home
-2022-07-25 11:58:15.378+0000 INFO  Detected Neo4j version: 4.4
-2022-07-25 11:58:15.384+0000 INFO  GDS compatibility for org.neo4j.gds.compat._44.SettingProxyFactoryImpl@7c28c1: available
-2022-07-25 11:58:15.387+0000 INFO  Loaded compatibility proxy layer: org.neo4j.gds.compat._44.SettingProxyImpl@34cf5a97
-Changed password for user 'neo4j'. IMPORTANT: this change will only take effect if performed before the database is started for the first time.
-Selecting JVM - Version:11.0.16+10-LTS, Name:OpenJDK 64-Bit Server VM, Vendor:Azul Systems, Inc.
+2022-08-12 05:24:06.278+0000 INFO  GDS compatibility: for Neo4j Settings 4.x -- available, selected: Neo4j Settings 4.x
 Changed password for user 'neo4j'. IMPORTANT: this change will only take effect if performed before the database is started for the first time.
 
 <machine>:neo4j <user>$ tail -n 18 neo4j-enterprise-4.4.10/conf/neo4j.conf
@@ -165,28 +158,17 @@ certificates: <yourlocation>/neo4j/neo4j-enterprise-4.4.10/certificates
 licenses:     <yourlocation>/neo4j/neo4j-enterprise-4.4.10/licenses
 run:          <yourlocation>/neo4j/neo4j-enterprise-4.4.10/run
 Starting Neo4j.
-2022-07-25 12:01:21.837+0000 INFO  Java vendor: Azul Systems, Inc.
-2022-07-25 12:01:21.839+0000 INFO  Java version: 11.0.16
-2022-07-25 12:01:21.839+0000 INFO  Java home: <yourlocation>/neo4j/zulu11.58.15-ca-jre11.0.16-macosx_x64/zulu-11.jre/Contents/Home
-2022-07-25 12:01:21.847+0000 INFO  Detected Neo4j version: 4.4
-2022-07-25 12:01:21.851+0000 INFO  GDS compatibility for org.neo4j.gds.compat._44.SettingProxyFactoryImpl@6f70f32f: available
-2022-07-25 12:01:21.853+0000 INFO  Loaded compatibility proxy layer: org.neo4j.gds.compat._44.SettingProxyImpl@3aa3193a
-2022-07-25 14:01:22.772+0200 INFO  Starting...
-2022-07-25 14:01:23.608+0200 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2022-07-25 14:01:26.743+0200 INFO  ======== Neo4j 4.4.9 ========
-2022-07-25 12:01:27.789+0000 INFO  Java vendor: Azul Systems, Inc.
-2022-07-25 12:01:27.790+0000 INFO  Java version: 11.0.16
-2022-07-25 12:01:27.790+0000 INFO  Java home: <yourlocation>/neo4j/zulu11.58.15-ca-jre11.0.16-macosx_x64/zulu-11.jre/Contents/Home
-2022-07-25 12:01:27.790+0000 INFO  Detected Neo4j version: 4.4
-2022-07-25 12:01:27.793+0000 INFO  GDS compatibility for org.neo4j.gds.compat._43.Neo4jProxyFactoryImpl@2bd72ac0: not available
-2022-07-25 12:01:27.797+0000 INFO  GDS compatibility for org.neo4j.gds.compat._44.Neo4jProxyFactoryImpl@5a200d8d: available
-2022-07-25 12:01:27.809+0000 INFO  Loaded compatibility proxy layer: org.neo4j.gds.compat._44.Neo4jProxyImpl@5ab23e4
-2022-07-25 14:01:59.252+0200 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
-2022-07-25 14:02:01.366+0200 INFO  Remote interface available at http://localhost:7474/
-2022-07-25 14:02:01.374+0200 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2022-07-25 14:02:01.374+0200 INFO  name: system
-2022-07-25 14:02:01.374+0200 INFO  creationDate: 2022-07-25T14:01:28.564+02:00
-2022-07-25 14:02:01.374+0200 INFO  Started.
+2022-08-12 05:29:43.262+0000 INFO  GDS compatibility: for Neo4j Settings 4.x -- available, selected: Neo4j Settings 4.x
+2022-08-12 07:29:44.166+0200 INFO  Starting...
+2022-08-12 07:29:44.954+0200 INFO  This instance is ServerId{a6bff1d9} (a6bff1d9-7d03-4c61-905c-322a98bbc3e1)
+2022-08-12 07:29:48.063+0200 INFO  ======== Neo4j 4.4.10 ========
+2022-08-12 05:29:49.153+0000 INFO  GDS compatibility: for Neo4j 4.3 -- not available, for Neo4j 4.4 -- available, selected: Neo4j 4.4
+2022-08-12 07:30:21.764+0200 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
+2022-08-12 07:30:24.022+0200 INFO  Remote interface available at http://localhost:7474/
+2022-08-12 07:30:24.030+0200 INFO  id: 5A7956AE3CE3CA1A6578B116BDC9F34865CFD38906A3E2C326185DF32D6ACFC3
+2022-08-12 07:30:24.030+0200 INFO  name: system
+2022-08-12 07:30:24.031+0200 INFO  creationDate: 2022-08-12T07:29:49.918+02:00
+2022-08-12 07:30:24.031+0200 INFO  Started.
 ```
 
 **Enjoy!**
