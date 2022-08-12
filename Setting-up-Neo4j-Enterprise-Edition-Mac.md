@@ -1,8 +1,8 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **4.4.9**
+**Version**: this document is current for version **4.4.10**
 
-**Last Update**: 2022/07/25 - Neo4j 4.4.9, GDS 2.1.6, Java 11.0.16
+**Last Update**: 2022/08/12 - Neo4j 4.4.10, GDS 2.1.8
 
 **Important** : All of the below is executed in the Terminal app !
 
@@ -43,7 +43,7 @@ Do verify the sizes match up ...
 ...  215 ... move.sh
 ... 2221 ... settings.sh
 ...  228 ... unpack.sh
-...  112 ... version.sh
+...  113 ... version.sh
 ```
 
 ## Two - Downloading the softwares
@@ -52,16 +52,16 @@ In this step a subfolder **install** will be created and the following softwares
 What | Location
 ---- | --------
 Java JRE | [install/zulu11.58.15-ca-jre11.0.16-macosx_x64.zip](https://cdn.azul.com/zulu/bin/zulu11.58.15-ca-jre11.0.16-macosx_x64.zip)
-Neo4j Enterprise Server | [install/neo4j-enterprise-4.4.9-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.4.9-unix.tar.gz)
-GDS library | [install/neo4j-graph-data-science-2.1.6.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.1.6.zip)
+Neo4j Enterprise Server | [install/neo4j-enterprise-4.4.10-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.4.10-unix.tar.gz)
+GDS library | [install/neo4j-graph-data-science-2.1.8.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.1.8.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
 ```
 <machine>:neo4j <user>$ sh -x scripts/download.sh
 <machine>:neo4j <user>$ ls -l install/
-...  223480760 ... neo4j-enterprise-4.4.9-unix.tar.gz
-...   45717527 ... neo4j-graph-data-science-2.1.6.zip
+...  227855792 ... neo4j-enterprise-4.4.10-unix.tar.gz
+...   46522686 ... neo4j-graph-data-science-2.1.8.zip
 ...   39555379 ... zulu11.58.15-ca-jre11.0.16-macosx_x64.zip
 ```
 
@@ -74,12 +74,12 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 ```
 <machine>:neo4j <user>$ sh -x scripts/unpack.sh
 + unzip -q install/zulu11.58.15-ca-jre11.0.16-macosx_x64.zip
-+ tar -xzf install/neo4j-enterprise-4.4.9-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-2.1.6.zip -d install
++ tar -xzf install/neo4j-enterprise-4.4.10-unix.tar.gz
++ unzip -q install/neo4j-graph-data-science-2.1.8.zip -d install
 
 <machine>:neo4j <user>$ ls -l
 ... install
-... neo4j-enterprise-4.4.9
+... neo4j-enterprise-4.4.10
 ... scripts
 ... zulu11.58.15-ca-jre11.0.16-macosx_x64
 ```
@@ -89,15 +89,15 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 
 ```
 <machine>:neo4j <user>$ sh -x scripts/move.sh
-+ mv neo4j-enterprise-4.4.9/labs/apoc-4.4.0.6-core.jar neo4j-enterprise-4.4.9/plugins
-+ mv install/neo4j-graph-data-science-2.1.6.jar neo4j-enterprise-4.4.9/plugins
++ mv neo4j-enterprise-4.4.10/labs/apoc-4.4.0.7-core.jar neo4j-enterprise-4.4.10/plugins
++ mv install/neo4j-graph-data-science-2.1.8.jar neo4j-enterprise-4.4.10/plugins
 ```
 And verify that things match up ...
 ```
-<machine>:neo4j <user>$ ls -l neo4j-enterprise-4.4.9/plugins/
+<machine>:neo4j <user>$ ls -l neo4j-enterprise-4.4.10/plugins/
 ...      2217 ... README.txt
-...  17925437 ... apoc-4.4.0.6-core.jar
-...  51528856 ... neo4j-graph-data-science-2.1.6.jar
+...  18030684 ... apoc-4.4.0.7-core.jar
+...  52485119 ... neo4j-graph-data-science-2.1.8.jar
 ```
 
 With that done, it’s time for some basic customization ...
@@ -118,7 +118,7 @@ Changed password for user 'neo4j'. IMPORTANT: this change will only take effect 
 Selecting JVM - Version:11.0.16+10-LTS, Name:OpenJDK 64-Bit Server VM, Vendor:Azul Systems, Inc.
 Changed password for user 'neo4j'. IMPORTANT: this change will only take effect if performed before the database is started for the first time.
 
-<machine>:neo4j <user>$ tail -n 18 neo4j-enterprise-4.4.9/conf/neo4j.conf
+<machine>:neo4j <user>$ tail -n 18 neo4j-enterprise-4.4.10/conf/neo4j.conf
 metrics.enabled=true
 metrics.namespaces.enabled=true
 metrics.filter=*
@@ -138,7 +138,7 @@ dbms.db.timezone=SYSTEM
 dbms.logs.user.stdout_enabled=false
 browser.remote_content_hostname_whitelist=*
 
-<machine>:neo4j <user>$ cat neo4j-enterprise-4.4.9/conf/apoc.conf 
+<machine>:neo4j <user>$ cat neo4j-enterprise-4.4.10/conf/apoc.conf 
 apoc.export.file.enabled=true
 apoc.import.file.enabled=true
 apoc.import.file.use_neo4j_config=true
@@ -153,17 +153,17 @@ We are going to be running the database in console mode. That means that the com
 <machine>:neo4j <user>$ . ./scripts/environment.sh
 <machine>:neo4j <user>$ echo $JAVA_HOME
 <yourlocation>/neo4j/zulu11.58.15-ca-jre11.0.16-macosx_x64
-<machine>:neo4j <user>$ neo4j-enterprise-4.4.9/bin/neo4j console
+<machine>:neo4j <user>$ neo4j-enterprise-4.4.10/bin/neo4j console
 Directories in use:
-home:         <yourlocation>/neo4j/neo4j-enterprise-4.4.9
-config:       <yourlocation>/neo4j/neo4j-enterprise-4.4.9/conf
-logs:         <yourlocation>/neo4j/neo4j-enterprise-4.4.9/logs
-plugins:      <yourlocation>/neo4j/neo4j-enterprise-4.4.9/plugins
-import:       <yourlocation>/neo4j/neo4j-enterprise-4.4.9/import
-data:         <yourlocation>/neo4j/neo4j-enterprise-4.4.9/data
-certificates: <yourlocation>/neo4j/neo4j-enterprise-4.4.9/certificates
-licenses:     <yourlocation>/neo4j/neo4j-enterprise-4.4.9/licenses
-run:          <yourlocation>/neo4j/neo4j-enterprise-4.4.9/run
+home:         <yourlocation>/neo4j/neo4j-enterprise-4.4.10
+config:       <yourlocation>/neo4j/neo4j-enterprise-4.4.10/conf
+logs:         <yourlocation>/neo4j/neo4j-enterprise-4.4.10/logs
+plugins:      <yourlocation>/neo4j/neo4j-enterprise-4.4.10/plugins
+import:       <yourlocation>/neo4j/neo4j-enterprise-4.4.10/import
+data:         <yourlocation>/neo4j/neo4j-enterprise-4.4.10/data
+certificates: <yourlocation>/neo4j/neo4j-enterprise-4.4.10/certificates
+licenses:     <yourlocation>/neo4j/neo4j-enterprise-4.4.10/licenses
+run:          <yourlocation>/neo4j/neo4j-enterprise-4.4.10/run
 Starting Neo4j.
 2022-07-25 12:01:21.837+0000 INFO  Java vendor: Azul Systems, Inc.
 2022-07-25 12:01:21.839+0000 INFO  Java version: 11.0.16
@@ -227,5 +227,5 @@ Whereas **Setup** and **Installation** are only executed once, this one is repea
 
 ```
 . ./scripts/environment.sh
-neo4j-enterprise-4.4.9/bin/neo4j console
+neo4j-enterprise-4.4.10/bin/neo4j console
 ```
