@@ -160,12 +160,12 @@ run:          <yourlocation>/neo4j/neo4j-enterprise-4.4.10/run
 Starting Neo4j.
 2022-08-12 05:29:43.262+0000 INFO  GDS compatibility: for Neo4j Settings 4.x -- available, selected: Neo4j Settings 4.x
 2022-08-12 07:29:44.166+0200 INFO  Starting...
-2022-08-12 07:29:44.954+0200 INFO  This instance is ServerId{a6bff1d9} (a6bff1d9-7d03-4c61-905c-322a98bbc3e1)
+2022-08-12 07:29:44.954+0200 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
 2022-08-12 07:29:48.063+0200 INFO  ======== Neo4j 4.4.10 ========
 2022-08-12 05:29:49.153+0000 INFO  GDS compatibility: for Neo4j 4.3 -- not available, for Neo4j 4.4 -- available, selected: Neo4j 4.4
 2022-08-12 07:30:21.764+0200 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
 2022-08-12 07:30:24.022+0200 INFO  Remote interface available at http://localhost:7474/
-2022-08-12 07:30:24.030+0200 INFO  id: 5A7956AE3CE3CA1A6578B116BDC9F34865CFD38906A3E2C326185DF32D6ACFC3
+2022-08-12 07:30:24.030+0200 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 2022-08-12 07:30:24.030+0200 INFO  name: system
 2022-08-12 07:30:24.031+0200 INFO  creationDate: 2022-08-12T07:29:49.918+02:00
 2022-08-12 07:30:24.031+0200 INFO  Started.
