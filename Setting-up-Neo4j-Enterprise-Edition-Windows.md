@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **4.4.11**
 
-**Last Update**: 2022/09/12 - Neo4j 4.4.11, GDS 2.1.11
+**Last Update**: 2022/09/12 - Neo4j 4.4.11, GDS 2.1.11, Java 11.0.16.1
 
 **Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.2.6](https://github.com/PowerShell/PowerShell/releases/download/v7.2.6/PowerShell-7.2.6-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 5 and up is usually fine).
 
