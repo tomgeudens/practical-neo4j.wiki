@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **4.4.11**
 
-**Last Update**: 2022/09/12 - Neo4j 4.4.11, GDS 2.1.11, Java 11.0.16.1.1
+**Last Update**: 2022/09/12 - Neo4j 4.4.11, GDS 2.1.11, Java 11.0.16.1
 
 **Important** : All of the below is executed in the Terminal app !
 
