@@ -1,0 +1,243 @@
+**Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user single machine developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
+
+**Version**: this document is current for version **5.1.0**
+
+**Last Update**: 2022/10/24 - Neo4j 5.1.0, GDS 2.2.2, Adoptium Java 17.0.4.1+1
+
+## One - Location Location Location
+
+This document will assume everything (software, installation, database) is going to happen in a single **neo4j** folder (which is created below). This folder must reside in a location that is writable for the user with which you are logged on. No elevated rights will be needed (and try to avoid using root). The **/home/<user>** folder is perfect.
+```
+<user>@<machine>:~$
+<user>@<machine>:~$ mkdir neo4j
+<user>@<machine>:~$ mkdir neo4j/scripts
+<user>@<machine>:~$ cd neo4j
+<user>@<machine>:~/neo4j$
+```
+
+Everything that follows will assume that you are positioned in the neo4j folder !
+
+Now, six scripts need to be put in the scripts folder. You can download these from here :
+* [version.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/linux/version.sh)
+* [download.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/linux/download.sh)
+* [unpack.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/linux/unpack.sh)
+* [move.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/linux/move.sh)
+* [settings.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/linux/settings.sh)
+* [environment.sh](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/linux/environment.sh)
+
+```
+<user>@<machine>:~/neo4j$ wget -O "scripts/version.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/linux/version.sh
+<user>@<machine>:~/neo4j$ wget -O "scripts/download.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/linux/download.sh
+<user>@<machine>:~/neo4j$ wget -O "scripts/unpack.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/linux/unpack.sh
+<user>@<machine>:~/neo4j$ wget -O "scripts/move.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/linux/move.sh
+<user>@<machine>:~/neo4j$ wget -O "scripts/settings.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/linux/settings.sh
+<user>@<machine>:~/neo4j$ wget -O "scripts/environment.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/linux/environment.sh
+```
+Do verify the sizes match up ...
+```
+<user>@<machine>:~/neo4j$ ls -l scripts/
+...  673 ... download.sh
+...  219 ... environment.sh
+...  215 ... move.sh
+... 2827 ... settings.sh
+...  248 ... unpack.sh
+...  196 ... version.sh
+```
+
+## Two - Downloading the softwares
+In this step a subfolder **install** will be created and the following softwares will be put into it :
+
+What | Location
+---- | --------
+Java JRE | [install/OpenJDK17U-jre_x64_linux_hotspot_17.0.4.1_1.tar.gz](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.4.1%2B1/OpenJDK17U-jre_x64_linux_hotspot_17.0.4.1_1.tar.gz)
+Neo4j Enterprise Server | [install/neo4j-enterprise-5.1.0-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-5.1.0-unix.tar.gz)
+GDS library | [install/neo4j-graph-data-science-2.2.2.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.2.2.zip)
+
+The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
+
+```
+<user>@<machine>:~/neo4j$ sh -x scripts/download.sh
+<user>@<machine>:~/neo4j$ ls -l install/
+... 202796512 ... neo4j-enterprise-5.1.0-unix.tar.gz
+...  44222014 ... neo4j-graph-data-science-2.2.2.zip
+...  45941557 ... OpenJDK17U-jre_x64_linux_hotspot_17.0.4.1_1.tar.gz
+```
+
+Do check that the sizes match with yours !
+
+## Three - Unpacking the softwares
+
+In this step, everything that is compressed will be unpacked. Typically that's the Neo4j software, the Java software and the Graph Data Science zip.
+
+```
+<user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
++ tar -xzf install/OpenJDK17U-jre_x64_linux_hotspot_17.0.4.1_1.tar.gz
++ tar -xzf install/neo4j-enterprise-5.1.0-unix.tar.gz
++ unzip -q install/neo4j-graph-data-science-2.2.2.zip -d install
+
+<user>@<machine>:~/neo4j$ ls -l
+... install
+... jdk-17.0.4.1+1-jre
+... neo4j-enterprise-5.1.0
+... scripts
+```
+
+## Four - Move plugins in place
+With all the plugins now in jar form, it's time to move them into the plugins folder.
+
+```
+<user>@<machine>:~/neo4j$ sh -x scripts/move.sh
++ mv neo4j-enterprise-5.1.0/labs/apoc-5.1.0-core.jar neo4j-enterprise-5.1.0/plugins
++ mv install/neo4j-graph-data-science-2.2.2.jar neo4j-enterprise-5.1.0/plugins
+```
+And verify that things match up ...
+```
+<user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-5.1.0/plugins/
+... 15701717 ... apoc-5.1.0-core.jar
+... 49690733 ... neo4j-graph-data-science-2.2.2.jar
+...     2217 ... README.txt
+```
+
+With that done, it’s time for some basic customization ...
+
+
+## Five - Settings
+Most of the default settings of Neo4j are fine for the purposes of a training or experimentation, but not all. The script below (that you downloaded earlier) fixes what needs fixing and also sets the initial password for the database to **trinity**. Alternatively you can also modify the **neo4j.conf** and **apoc.conf** files manually, the statement shows all the changes you need to make.
+
+```
+<user>@<machine>:~/neo4j$ sh -x scripts/settings.sh
+Changed password for user 'neo4j'. IMPORTANT: this change will only take effect if performed before the database is started for the first time.
+
+<user>@<machine>:~/neo4j$ tail -n 25 neo4j-enterprise-5.1.0/conf/neo4j.conf
+# Custom - Generic
+server.config.strict_validation.enabled=false
+# Custom - Metrics
+server.metrics.enabled=true
+server.metrics.filter=*
+server.metrics.csv.enabled=false
+server.metrics.prometheus.enabled=false
+server.metrics.graphite.enabled=false
+server.metrics.jmx.enabled=true
+# Custom - Query Log
+db.logs.query.enabled=OFF
+# Custom - Miscellaneous
+dbms.db.timezone=SYSTEM
+dbms.security.procedures.unrestricted=apoc*,gds*
+browser.remote_content_hostname_whitelist=*
+# Custom - Memory
+server.memory.heap.initial_size=2g
+server.memory.heap.max_size=2g
+server.memory.pagecache.size=1g
+dbms.memory.transaction.total.max=2000m
+db.memory.transaction.max=1g
+# Custom - Network Settings
+server.default_listen_address=0.0.0.0
+# Custom - Transaction Log
+db.tx_log.rotation.retention_policy=1G size
+
+<user>@<machine>:~/neo4j$ cat neo4j-enterprise-5.1.0/conf/apoc.conf
+apoc.export.file.enabled=true
+apoc.import.file.enabled=true
+apoc.import.file.use_neo4j_config=true
+```
+
+Ready to start now ...
+
+## Six - Starting
+We are going to be running the database in console mode. That means that the command we are going to issue will continue running in the foreground (so do not close the shell unless you want to bring down the database). An important thing here is that you need to have the correct (11 for Neo4j 4.x.x) Java environment. And the final script you downloaded earlier does just that ...
+
+```
+<user>@<machine>:~/neo4j$ . ./scripts/environment.sh
+<user>@<machine>:~/neo4j$ echo $JAVA_HOME
+<yourlocation>/neo4j/jdk-17.0.4.1+1-jre
+<user>@<machine>:~/neo4j$ neo4j-enterprise-5.1.0/bin/neo4j console
+Directories in use:
+home:         /home/<user>/neo4j-enterprise-5.1.0
+config:       /home/<user>/neo4j-enterprise-5.1.0/conf
+logs:         /home/<user>/neo4j-enterprise-5.1.0/logs
+plugins:      /home/<user>/neo4j-enterprise-5.1.0/plugins
+import:       /home/<user>/neo4j-enterprise-5.1.0/import
+data:         /home/<user>/neo4j-enterprise-5.1.0/data
+certificates: /home/<user>/neo4j-enterprise-5.1.0/certificates
+licenses:     /home/<user>/neo4j-enterprise-5.1.0/licenses
+run:          /home/<user>/neo4j-enterprise-5.1.0/run
+Starting Neo4j.
+2022-10-24 09:06:38.809+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
+
+The license agreement is available https://neo4j.com/terms/licensing/
+
+If you do not have a commercial license and want to evaluate the Software
+please read the terms of the evaluation agreement before you accept.
+https://neo4j.com/terms/enterprise_us/
+
+(c) Neo4j Sweden AB. All Rights Reserved.
+Use of this Software without a proper commercial license, or evaluation license
+with Neo4j,Inc. or its affiliates is prohibited.
+Neo4j has the right to terminate your usage if you are not compliant.
+
+Email inquiries can be directed to: licensing@neo4j.com
+
+More information is also available at: https://neo4j.com/licensing/
+
+2022-10-24 09:06:38.828+0000 INFO  Starting...
+2022-10-24 09:06:40.873+0000 INFO  ======== Neo4j 5.1.0 ========
+2022-10-24 09:06:40.923+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2022-10-24 09:06:41.148+0000 INFO  GDS compatibility: for Neo4j Settings 4.x -- not available, for Neo4j Settings 5.1 -- available, selected: Neo4j Settings 5.1
+2022-10-24 09:06:41.149+0000 INFO  GDS compatibility: for Neo4j 4.3 -- not available, for Neo4j 4.4 -- not available, for Neo4j 5.1 -- available, selected: Neo4j 5.1
+2022-10-24 09:06:57.784+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2022-10-24 09:06:57.786+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
+2022-10-24 09:06:58.851+0000 INFO  Remote interface available at http://localhost:7474/
+2022-10-24 09:06:58.855+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2022-10-24 09:06:58.855+0000 INFO  name: system
+2022-10-24 09:06:58.856+0000 INFO  creationDate: 2022-10-24T09:06:43.033Z
+2022-10-24 09:06:58.856+0000 INFO  Started.
+```
+
+Don't worry about the following (possible) issues:
+
+--> An ulimit **WARNING**. That's a production concern, not something to worry about for this setup.
+
+--> SLF4J messages. Has to do with APOC, will be fixed in the next release.
+
+--> TopologyGraphException. Only happens on first startup, will be fixed in the next release
+
+**Enjoy!**
+
+## Appendix - Just the commands
+
+The observation has been made that it can be hard to correctly cut-and-paste the commands from in between the output and the explanation. Below you'll therefore find just the necessary commands.
+
+**Setup**
+
+The assumption is that you have positioned yourself in the location where the self-contained setup needs to go
+
+```
+mkdir neo4j
+mkdir neo4j/scripts
+cd neo4j
+wget -O "scripts/version.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/linux/version.sh
+wget -O "scripts/download.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/linux/download.sh
+wget -O "scripts/unpack.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/linux/unpack.sh
+wget -O "scripts/move.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/linux/move.sh
+wget -O "scripts/settings.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/linux/settings.sh
+wget -O "scripts/environment.sh" https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/linux/environment.sh
+```
+
+**Installation**
+
+The assumption is that you have positioned yourself in the **neo4j** folder (created in **Setup**)
+```
+sh -x scripts/download.sh
+sh -x scripts/unpack.sh
+sh -x scripts/move.sh
+sh -x scripts/settings.sh
+```
+
+**Running**
+
+Whereas **Setup** and **Installation** are only executed once, this one is repeated every time you want to start the database. The assumption is that you have positioned yourself in the **neo4j** folder (created in **Setup**)
+
+```
+. ./scripts/environment.sh
+neo4j-enterprise-5.1.0/bin/neo4j console
+```
