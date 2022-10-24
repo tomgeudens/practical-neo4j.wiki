@@ -96,7 +96,7 @@ And verify that things match up ...
 ```
 <machine>:neo4j <user>$ ls -l neo4j-enterprise-4.4.12/plugins/
 ...      2217 ... README.txt
-...  18056528 ... apoc-4.4.0.8-core.jar
+...  18056528 ... apoc-4.4.0.9-core.jar
 ...  49690733 ... neo4j-graph-data-science-2.2.2.jar
 ```
 

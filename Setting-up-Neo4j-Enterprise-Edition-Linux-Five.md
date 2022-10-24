@@ -36,7 +36,7 @@ Now, six scripts need to be put in the scripts folder. You can download these fr
 Do verify the sizes match up ...
 ```
 <user>@<machine>:~/neo4j$ ls -l scripts/
-...  673 ... download.sh
+...  587 ... download.sh
 ...  219 ... environment.sh
 ...  215 ... move.sh
 ... 2827 ... settings.sh
