@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **5.1.0**
 
-**Last Update**: 2022/10/24 - Neo4j 5.1.0, GDS 2.2.2, Adoptium Java 17.0.4.1+1
+**Last Update**: 2022/11/11 - GDS 2.2.3, Adoptium Java 17.0.5+8
 
 ## One - Location Location Location
 
@@ -41,7 +41,7 @@ Do verify the sizes match up ...
 ...  215 ... move.sh
 ... 2827 ... settings.sh
 ...  248 ... unpack.sh
-...  196 ... version.sh
+...  190 ... version.sh
 ```
 
 ## Two - Downloading the softwares
@@ -49,9 +49,9 @@ In this step a subfolder **install** will be created and the following softwares
 
 What | Location
 ---- | --------
-Java JRE | [install/OpenJDK17U-jre_x64_linux_hotspot_17.0.4.1_1.tar.gz](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.4.1%2B1/OpenJDK17U-jre_x64_linux_hotspot_17.0.4.1_1.tar.gz)
+Java JRE | [install/OpenJDK17U-jre_x64_linux_hotspot_17.0.5_8.tar.gz](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.5%2B8/OpenJDK17U-jre_x64_linux_hotspot_17.0.5_8.tar.gz)
 Neo4j Enterprise Server | [install/neo4j-enterprise-5.1.0-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-5.1.0-unix.tar.gz)
-GDS library | [install/neo4j-graph-data-science-2.2.2.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.2.2.zip)
+GDS library | [install/neo4j-graph-data-science-2.2.3.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.2.3.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -59,8 +59,8 @@ The instructions below will use a simple script to accomplish this. Note that th
 <user>@<machine>:~/neo4j$ sh -x scripts/download.sh
 <user>@<machine>:~/neo4j$ ls -l install/
 ... 202796512 ... neo4j-enterprise-5.1.0-unix.tar.gz
-...  44222014 ... neo4j-graph-data-science-2.2.2.zip
-...  45941557 ... OpenJDK17U-jre_x64_linux_hotspot_17.0.4.1_1.tar.gz
+...  44220716 ... neo4j-graph-data-science-2.2.3.zip
+...  46080826 ... OpenJDK17U-jre_x64_linux_hotspot_17.0.5_8.tar.gz
 ```
 
 Do check that the sizes match with yours !
@@ -71,13 +71,13 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
-+ tar -xzf install/OpenJDK17U-jre_x64_linux_hotspot_17.0.4.1_1.tar.gz
++ tar -xzf install/OpenJDK17U-jre_x64_linux_hotspot_17.0.5_8.tar.gz
 + tar -xzf install/neo4j-enterprise-5.1.0-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-2.2.2.zip -d install
++ unzip -q install/neo4j-graph-data-science-2.2.3.zip -d install
 
 <user>@<machine>:~/neo4j$ ls -l
 ... install
-... jdk-17.0.4.1+1-jre
+... jdk-17.0.5+8-jre
 ... neo4j-enterprise-5.1.0
 ... scripts
 ```
@@ -88,13 +88,13 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/move.sh
 + mv neo4j-enterprise-5.1.0/labs/apoc-5.1.0-core.jar neo4j-enterprise-5.1.0/plugins
-+ mv install/neo4j-graph-data-science-2.2.2.jar neo4j-enterprise-5.1.0/plugins
++ mv install/neo4j-graph-data-science-2.2.3.jar neo4j-enterprise-5.1.0/plugins
 ```
 And verify that things match up ...
 ```
 <user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-5.1.0/plugins/
 ... 15701717 ... apoc-5.1.0-core.jar
-... 49690733 ... neo4j-graph-data-science-2.2.2.jar
+... 49694699 ... neo4j-graph-data-science-2.2.3.jar
 ...     2217 ... README.txt
 ```
 
@@ -149,7 +149,7 @@ We are going to be running the database in console mode. That means that the com
 ```
 <user>@<machine>:~/neo4j$ . ./scripts/environment.sh
 <user>@<machine>:~/neo4j$ echo $JAVA_HOME
-<yourlocation>/neo4j/jdk-17.0.4.1+1-jre
+<yourlocation>/neo4j/jdk-17.0.5+8-jre
 <user>@<machine>:~/neo4j$ neo4j-enterprise-5.1.0/bin/neo4j console
 Directories in use:
 home:         /home/<user>/neo4j-enterprise-5.1.0
@@ -162,7 +162,7 @@ certificates: /home/<user>/neo4j-enterprise-5.1.0/certificates
 licenses:     /home/<user>/neo4j-enterprise-5.1.0/licenses
 run:          /home/<user>/neo4j-enterprise-5.1.0/run
 Starting Neo4j.
-2022-10-24 09:06:38.809+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
+2022-11-11 05:54:44.578+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
 
 The license agreement is available https://neo4j.com/terms/licensing/
 
@@ -179,18 +179,19 @@ Email inquiries can be directed to: licensing@neo4j.com
 
 More information is also available at: https://neo4j.com/licensing/
 
-2022-10-24 09:06:38.828+0000 INFO  Starting...
-2022-10-24 09:06:40.873+0000 INFO  ======== Neo4j 5.1.0 ========
-2022-10-24 09:06:40.923+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2022-10-24 09:06:41.148+0000 INFO  GDS compatibility: for Neo4j Settings 4.x -- not available, for Neo4j Settings 5.1 -- available, selected: Neo4j Settings 5.1
-2022-10-24 09:06:41.149+0000 INFO  GDS compatibility: for Neo4j 4.3 -- not available, for Neo4j 4.4 -- not available, for Neo4j 5.1 -- available, selected: Neo4j 5.1
-2022-10-24 09:06:57.784+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2022-10-24 09:06:57.786+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
-2022-10-24 09:06:58.851+0000 INFO  Remote interface available at http://localhost:7474/
-2022-10-24 09:06:58.855+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2022-10-24 09:06:58.855+0000 INFO  name: system
-2022-10-24 09:06:58.856+0000 INFO  creationDate: 2022-10-24T09:06:43.033Z
-2022-10-24 09:06:58.856+0000 INFO  Started.
+2022-11-11 05:54:44.595+0000 INFO  Starting...
+2022-11-11 05:54:46.634+0000 INFO  ======== Neo4j 5.1.0 ========
+2022-11-11 05:54:46.673+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2022-11-11 05:54:46.906+0000 INFO  GDS compatibility: for Neo4j Settings 4.x -- not available, for Neo4j Settings 5.1 -- available, selected: Neo4j Settings 5.1
+2022-11-11 05:54:46.907+0000 INFO  GDS compatibility: for Neo4j 4.3 -- not available, for Neo4j 4.4 -- not available, for Neo4j 5.1 -- available, selected: Neo4j 5.1
+2022-11-11 05:55:03.045+0000 INFO  Default database 'neo4j' is created
+2022-11-11 05:55:03.399+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2022-11-11 05:55:03.401+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
+2022-11-11 05:55:04.442+0000 INFO  Remote interface available at http://localhost:7474/
+2022-11-11 05:55:04.446+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2022-11-11 05:55:04.447+0000 INFO  name: system
+2022-11-11 05:55:04.447+0000 INFO  creationDate: 2022-11-11T05:54:48.752Z
+2022-11-11 05:55:04.447+0000 INFO  Started.
 ```
 
 Don't worry about the following (possible) issues:
