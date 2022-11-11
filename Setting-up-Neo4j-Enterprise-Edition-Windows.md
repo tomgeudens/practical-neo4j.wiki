@@ -1,10 +1,10 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **4.4.13**
+**Version**: this document is current for version **4.4.14**
 
-**Last Update**: 2022/11/10 - Neo4j 4.4.13, GDS 2.2.3, Java 11.0.17
+**Last Update**: 2022/11/11 - Neo4j 4.4.14
 
-**Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.2.7](https://github.com/PowerShell/PowerShell/releases/download/v7.2.7/PowerShell-7.2.7-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 5 and up is usually fine).
+**Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.3.0](https://github.com/PowerShell/PowerShell/releases/download/v7.3.0/PowerShell-7.3.0-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 5 and up is usually fine).
 
 ## One - Location Location Location
 
@@ -14,7 +14,7 @@ This document will assume everything (software, installation, database) is going
 PS C:\Users\Your User> $PSVersionTable
 Name                           Value
 ----                           -----
-PSVersion                      7.2.7
+PSVersion                      7.3.0
 ...
 PS C:\Users\Your User> cd .\Documents\
 PS C:\Users\Your User\Documents> mkdir neo4j
@@ -73,7 +73,7 @@ In this step a subfolder **install** will be created and the following softwares
 What | Location
 ---- | --------
 Java JRE | [install/zulu11.60.19-ca-jre11.0.17-win_x64.zip](https://cdn.azul.com/zulu/bin/zulu11.60.19-ca-jre11.0.17-win_x64.zip)
-Neo4j Enterprise Server | [install/neo4j-enterprise-4.4.13-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.4.13-windows.zip)
+Neo4j Enterprise Server | [install/neo4j-enterprise-4.4.14-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.4.14-windows.zip)
 GDS library | [install/neo4j-graph-data-science-2.2.3.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.2.3.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
@@ -83,7 +83,7 @@ PS C:\Users\Your User\Documents\neo4j> .\scripts\download.ps1
 Setting the versions ... Done!
 Downloading - there is no progress indicator! Please be patient!
 Creating 'install' folder ... Done!
-Downloading neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-4.4.13-windows.zip  ... Done!
+Downloading neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-4.4.14-windows.zip  ... Done!
 Downloading jre to: C:\Users\Your User\Documents\neo4j\install\zulu11.60.19-ca-jre11.0.17-win_x64.zip  ... Done!
 Downloading gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-2.2.3.zip  ... Done!
 
@@ -97,7 +97,7 @@ PS C:\Users\Your User\Documents\neo4j> dir .\install\
 
 ...    Length Name
 ...    ------ ----
-... 218725841 neo4j-enterprise-4.4.13-windows.zip
+... 218810199 neo4j-enterprise-4.4.14-windows.zip
 ...  44220716 neo4j-graph-data-science-2.2.3.zip
 ...  40148384 zulu11.60.19-ca-jre11.0.17-win_x64.zip
 ```
@@ -126,8 +126,8 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 PS C:\Users\Your User\Documents\neo4j> .\scripts\move.ps1
 Moving the plugins...
 Setting the versions ... Done!
-Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.13\plugins  ... Done!
-Moving apoc-core to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.13\plugins  ... Done!
+Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.14\plugins  ... Done!
+Moving apoc-core to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.14\plugins  ... Done!
 
 Moving Complete
 ```
@@ -135,11 +135,11 @@ Moving Complete
 Do check that the sizes match with yours !
 
 ```
-PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-4.4.13\plugins\
+PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-4.4.14\plugins\
 
 ...   Length Name
 ...   ------ ----
-... 18065562 apoc-4.4.0.10-core.jar
+... 18165182 apoc-4.4.0.11-core.jar
 ... 49694699 neo4j-graph-data-science-2.2.3.jar
 ...     2266 README.txt
 ```
@@ -152,7 +152,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 PS C:\Users\Your User\Documents\neo4j> .\scripts\settings.ps1
 Changing Settings...
 Setting the versions ... Done!
-Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.13\conf\neo4j.conf
+Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.14\conf\neo4j.conf
          * metrics.enabled=true
          * metrics.namespaces.enabled=true
          * metrics.filter=*
@@ -172,7 +172,7 @@ Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.13\con
          * #dbms.logs.user.stdout_enabled=false
          * browser.remote_content_hostname_whitelist=*
 Done!
-Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.13\conf\apoc.conf
+Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.14\conf\apoc.conf
          * apoc.export.file.enabled=true
          * apoc.import.file.enabled=true
          * apoc.import.file.use_neo4j_config=true
@@ -200,27 +200,27 @@ Setting the versions ... Done!
 Setting Java Environment for this session ... Done!
 Importing Neo4j Modules ... Done!
 Directories in use:
-home:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.13
-config:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.13\conf
-logs:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.13\logs
-plugins:      C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.13\plugins
-import:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.13\import
-data:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.13\data
-certificates: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.13\certificates
-licenses:     C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.13\licenses
-run:          C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.13\run
+home:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.14
+config:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.14\conf
+logs:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.14\logs
+plugins:      C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.14\plugins
+import:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.14\import
+data:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.14\data
+certificates: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.14\certificates
+licenses:     C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.14\licenses
+run:          C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.14\run
 Starting Neo4j.
-2022-11-10 07:37:13.866+0100 INFO  Starting...
-2022-11-10 07:37:15.048+0100 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2022-11-10 07:37:16.268+0100 INFO  ======== Neo4j 4.4.13 ========
-2022-11-10 07:37:16.646+0100 INFO  GDS compatibility: for Neo4j Settings 4.x -- available, for Neo4j Settings 5.1 (placeholder) -- not available, selected: Neo4j Settings 4.x
-2022-11-10 07:37:16.646+0100 INFO  GDS compatibility: for Neo4j 4.3 -- not available, for Neo4j 4.4 -- available, for Neo4j 5.1 (placeholder) -- not available, selected: Neo4j 4.4
-2022-11-10 07:37:28.835+0100 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
-2022-11-10 07:37:29.629+0100 INFO  Remote interface available at http://localhost:7474/
-2022-11-10 07:37:29.632+0100 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2022-11-10 07:37:29.633+0100 INFO  name: system
-2022-11-10 07:37:29.633+0100 INFO  creationDate: 2022-11-10T07:37:17.056+01:00
-2022-11-10 07:37:29.633+0100 INFO  Started.
+2022-11-11 09:48:49.635+0100 INFO  Starting...
+2022-11-11 09:48:50.652+0100 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2022-11-11 09:48:51.887+0100 INFO  ======== Neo4j 4.4.14 ========
+2022-11-11 09:48:52.238+0100 INFO  GDS compatibility: for Neo4j Settings 4.x -- available, for Neo4j Settings 5.1 (placeholder) -- not available, selected: Neo4j Settings 4.x
+2022-11-11 09:48:52.238+0100 INFO  GDS compatibility: for Neo4j 4.3 -- not available, for Neo4j 4.4 -- available, for Neo4j 5.1 (placeholder) -- not available, selected: Neo4j 4.4
+2022-11-11 09:49:04.712+0100 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
+2022-11-11 09:49:05.435+0100 INFO  Remote interface available at http://localhost:7474/
+2022-11-11 09:49:05.438+0100 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2022-11-11 09:49:05.439+0100 INFO  name: system
+2022-11-11 09:49:05.439+0100 INFO  creationDate: 2022-11-11T09:48:52.645+01:00
+2022-11-11 09:49:05.439+0100 INFO  Started.
 ```
 
 **Enjoy!**
