@@ -58,7 +58,7 @@ PS C:\Users\Your User\Documents\neo4j> dir .\scripts\
 ...   2698 settings.ps1
 ...    893 start.ps1
 ...   1507 unpack.ps1
-...    259 version.ps1
+...    253 version.ps1
 ```
 
 **Yes** it is possible to do things completely manual, however :
