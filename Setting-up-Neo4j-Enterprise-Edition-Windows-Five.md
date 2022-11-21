@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **5.2.0**
 
-**Last Update**: 2022/11/21 - Neo4j 5.2.0, GDS 2.2.4, Adoptium Java 17.0.4.1+1
+**Last Update**: 2022/11/21 - Neo4j 5.2.0, GDS 2.2.4, Adoptium Java 17.0.5+8
 
 **Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.3.0](https://github.com/PowerShell/PowerShell/releases/download/v7.3.0/PowerShell-7.3.0-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 5 and up is usually fine).
 
@@ -72,7 +72,7 @@ In this step a subfolder **install** will be created and the following softwares
 
 What | Location
 ---- | --------
-Java JRE | [install/OpenJDK17U-jre_x64_windows_hotspot_17.0.4.1_1.zip](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.4.1%2B1/OpenJDK17U-jre_x64_windows_hotspot_17.0.4.1_1.zip)
+Java JRE | [install/OpenJDK17U-jre_x64_windows_hotspot_17.0.5_8.zip](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.5%2B8/OpenJDK17U-jre_x64_windows_hotspot_17.0.5_8.zip)
 Neo4j Enterprise Server | [install/neo4j-enterprise-5.2.0-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-5.2.0-windows.zip)
 GDS library | [install/neo4j-graph-data-science-2.2.4.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.2.4.zip)
 
@@ -84,7 +84,7 @@ Setting the versions ... Done!
 Downloading - there is no progress indicator! Please be patient!
 Creating 'install' folder ... Done!
 Downloading neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-5.2.0-windows.zip  ... Done!
-Downloading jre to: C:\Users\Your User\Documents\neo4j\install\OpenJDK17U-jre_x64_windows_hotspot_17.0.4.1_1.zip  ... Done!
+Downloading jre to: C:\Users\Your User\Documents\neo4j\install\OpenJDK17U-jre_x64_windows_hotspot_17.0.5_8.zip  ... Done!
 Downloading gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-2.2.4.zip  ... Done!
 
 Downloading Complete
@@ -99,7 +99,7 @@ PS C:\Users\Your User\Documents\neo4j> dir .\install\
 ...    ------ ----
 ... 197358532 neo4j-enterprise-5.2.0-windows.zip
 ...  44447223 neo4j-graph-data-science-2.2.4.zip
-...  43328899 OpenJDK17U-jre_x64_windows_hotspot_17.0.4.1_1.zip
+...  43364742 OpenJDK17U-jre_x64_windows_hotspot_17.0.5_8.zip
 ```
 
 Next up ... unpacking the softwares ...
