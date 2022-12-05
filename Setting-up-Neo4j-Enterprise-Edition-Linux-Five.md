@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **5.2.0**
 
-**Last Update**: 2022/11/21 - Neo4j 5.2.0, GDS 2.2.3
+**Last Update**: 2022/11/21 - Neo4j 5.2.0, GDS 2.2.4
 
 ## One - Location Location Location
 
