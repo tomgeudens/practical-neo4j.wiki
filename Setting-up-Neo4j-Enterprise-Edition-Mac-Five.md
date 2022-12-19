@@ -163,7 +163,7 @@ certificates: <yourlocation>/neo4j/neo4j-enterprise-5.3.0/certificates
 licenses:     <yourlocation>/neo4j/neo4j-enterprise-5.3.0/licenses
 run:          <yourlocation>/neo4j/neo4j-enterprise-5.3.0/run
 Starting Neo4j.
-2022-10-24 12:24:26.316+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
+2022-12-19 06:14:22.158+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
 
 The license agreement is available https://neo4j.com/terms/licensing/
 
@@ -180,19 +180,22 @@ Email inquiries can be directed to: licensing@neo4j.com
 
 More information is also available at: https://neo4j.com/licensing/
 
-2022-11-21 18:23:15.747+0000 INFO  Starting...
-2022-11-21 18:23:18.673+0000 INFO  ======== Neo4j 5.2.0 ========
-2022-11-21 18:23:18.738+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2022-11-21 18:23:19.083+0000 INFO  GDS compatibility: for Neo4j Settings 4.x -- not available, for Neo4j Settings 5.1 -- not available, for Neo4j Settings 5.2.0 -- available, selected: Neo4j Settings 5.2.0
-2022-11-21 18:23:19.083+0000 INFO  GDS compatibility: for Neo4j 4.3 -- not available, for Neo4j 4.4 -- not available, for Neo4j 5.1 -- not available, for Neo4j 5.2.0 -- available, selected: Neo4j 5.2.0
-2022-11-21 18:23:42.521+0000 INFO  Default database 'neo4j' is created
-2022-11-21 18:23:43.048+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2022-11-21 18:23:43.051+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
-2022-11-21 18:23:44.479+0000 INFO  Remote interface available at http://localhost:7474/
-2022-11-21 18:23:44.486+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2022-11-21 18:23:44.487+0000 INFO  name: system
-2022-11-21 18:23:44.488+0000 INFO  creationDate: 2022-11-21T19:23:21.755+01:00
-2022-11-21 18:23:44.488+0000 INFO  Started.
+2022-12-19 06:14:22.169+0000 INFO  Starting...
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+2022-12-19 06:14:25.141+0000 INFO  ======== Neo4j 5.3.0 ========
+2022-12-19 06:14:25.202+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2022-12-19 06:14:25.549+0000 INFO  GDS compatibility: for Neo4j Settings 4.x -- not available, for Neo4j Settings 5.1 -- not available, for Neo4j Settings 5.2.0 -- not available, for Neo4j Settings 5.3 -- available, selected: Neo4j Settings 5.3
+2022-12-19 06:14:25.549+0000 INFO  GDS compatibility: for Neo4j 4.3 -- not available, for Neo4j 4.4 -- not available, for Neo4j 5.1 -- not available, for Neo4j 5.2.0 -- not available, for Neo4j 5.3 -- available, selected: Neo4j 5.3
+2022-12-19 06:14:49.506+0000 INFO  Default database 'neo4j' is created
+2022-12-19 06:14:50.164+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2022-12-19 06:14:50.167+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
+2022-12-19 06:14:51.497+0000 INFO  Remote interface available at http://localhost:7474/
+2022-12-19 06:14:51.503+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2022-12-19 06:14:51.504+0000 INFO  name: system
+2022-12-19 06:14:51.504+0000 INFO  creationDate: 2022-12-19T07:14:28.234+01:00
+2022-12-19 06:14:51.505+0000 INFO  Started.
 ```
 
 Don't worry about the following (possible) issues:
