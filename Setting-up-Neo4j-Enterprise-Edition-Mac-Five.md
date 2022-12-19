@@ -1,8 +1,8 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **5.2.0**
+**Version**: this document is current for version **5.3.0**
 
-**Last Update**: 2022/11/21 - Neo4j 5.2.0, GDS 2.2.4, Adoptium Java 17.0.5+8
+**Last Update**: 2022/12/19 - Neo4j 5.3.0, GDS 2.2.6
 
 **Important** : All of the below is executed in the Terminal app !
 
@@ -41,7 +41,7 @@ Do verify the sizes match up ...
 ...  592 ... download.sh
 ...  233 ... environment.sh
 ...  215 ... move.sh
-... 2841 ... settings.sh
+... 2842 ... settings.sh
 ...  246 ... unpack.sh
 ...  190 ... version.sh
 ```
@@ -52,8 +52,8 @@ In this step a subfolder **install** will be created and the following softwares
 What | Location
 ---- | --------
 Java JRE | [install/OpenJDK17U-jre_x64_mac_hotspot_17.0.5_8.tar.gz](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.5%2B8/OpenJDK17U-jre_x64_mac_hotspot_17.0.5_8.tar.gz)
-Neo4j Enterprise Server | [install/neo4j-enterprise-5.2.0-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-5.2.0-unix.tar.gz)
-GDS library | [install/neo4j-graph-data-science-2.2.4.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.2.4.zip)
+Neo4j Enterprise Server | [install/neo4j-enterprise-5.3.0-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-5.3.0-unix.tar.gz)
+GDS library | [install/neo4j-graph-data-science-2.2.6.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.2.6.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -61,8 +61,8 @@ The instructions below will use a simple script to accomplish this. Note that th
 <machine>:neo4j <user>$ sh -x scripts/download.sh
 <machine>:neo4j <user>$ ls -l install/
 ...   43762214 ... OpenJDK17U-jre_x64_mac_hotspot_17.0.5_8.tar.gz
-...  205514984 ... neo4j-enterprise-5.2.0-unix.tar.gz
-...   44447223 ... neo4j-graph-data-science-2.2.4.zip
+...  207486855 ... neo4j-enterprise-5.3.0-unix.tar.gz
+...   45050267 ... neo4j-graph-data-science-2.2.6.zip
 ```
 
 Do check that the sizes match with yours !
@@ -74,13 +74,13 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 ```
 <machine>:neo4j <user>$ sh -x scripts/unpack.sh
 + tar -xzf install/OpenJDK17U-jre_x64_mac_hotspot_17.0.5_8.tar.gz
-+ tar -xzf install/neo4j-enterprise-5.2.0-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-2.2.4.zip -d install
++ tar -xzf install/neo4j-enterprise-5.3.0-unix.tar.gz
++ unzip -q install/neo4j-graph-data-science-2.2.6.zip -d install
 
 <machine>:neo4j <user>$ ls -l
 ... install
 ... jdk-17.0.5+8-jre
-... neo4j-enterprise-5.2.0
+... neo4j-enterprise-5.3.0
 ... scripts
 ```
 
@@ -89,15 +89,15 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 
 ```
 <machine>:neo4j <user>$ sh -x scripts/move.sh
-+ mv neo4j-enterprise-5.2.0/labs/apoc-5.2.1-core.jar neo4j-enterprise-5.2.0/plugins
-+ mv install/neo4j-graph-data-science-2.2.4.jar neo4j-enterprise-5.2.0/plugins
++ mv neo4j-enterprise-5.3.0/labs/apoc-5.3.0-core.jar neo4j-enterprise-5.3.0/plugins
++ mv install/neo4j-graph-data-science-2.2.6.jar neo4j-enterprise-5.3.0/plugins
 ```
 And verify that things match up ...
 ```
-<machine>:neo4j <user>$ ls -l neo4j-enterprise-5.2.0/plugins/
+<machine>:neo4j <user>$ ls -l neo4j-enterprise-5.3.0/plugins/
 ...      2217 ... README.txt
-...  15174736 ... apoc-5.1.0-core.jar
-...  49952358 ... neo4j-graph-data-science-2.2.4.jar
+...  15173724 ... apoc-5.3.0-core.jar
+...  50602505 ... neo4j-graph-data-science-2.2.6.jar
 ```
 
 With that done, it’s time for some basic customization ...
@@ -109,7 +109,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 <machine>:neo4j <user>$ sh -x scripts/settings.sh
 Changed password for user 'neo4j'. IMPORTANT: this change will only take effect if performed before the database is started for the first time.
 
-<machine>:neo4j <user>$ tail -n 25 neo4j-enterprise-5.2.0/conf/neo4j.conf
+<machine>:neo4j <user>$ tail -n 25 neo4j-enterprise-5.3.0/conf/neo4j.conf
 # Custom - Generic
 server.config.strict_validation.enabled=false
 # Custom - Metrics
@@ -136,7 +136,7 @@ server.default_listen_address=0.0.0.0
 # Custom - Transaction Log
 db.tx_log.rotation.retention_policy=1G size
 
-<machine>:neo4j <user>$ cat neo4j-enterprise-5.2.0/conf/apoc.conf 
+<machine>:neo4j <user>$ cat neo4j-enterprise-5.3.0/conf/apoc.conf 
 apoc.export.file.enabled=true
 apoc.import.file.enabled=true
 apoc.import.file.use_neo4j_config=true
@@ -151,17 +151,17 @@ We are going to be running the database in console mode. That means that the com
 <machine>:neo4j <user>$ . ./scripts/environment.sh
 <machine>:neo4j <user>$ echo $JAVA_HOME
 <yourlocation>/neo4j/jdk-17.0.5+8-jre/Contents/Home
-<machine>:neo4j <user>$ neo4j-enterprise-5.2.0/bin/neo4j console
+<machine>:neo4j <user>$ neo4j-enterprise-5.3.0/bin/neo4j console
 Directories in use:
-home:         <yourlocation>/neo4j/neo4j-enterprise-5.2.0
-config:       <yourlocation>/neo4j/neo4j-enterprise-5.2.0/conf
-logs:         <yourlocation>/neo4j/neo4j-enterprise-5.2.0/logs
-plugins:      <yourlocation>/neo4j/neo4j-enterprise-5.2.0/plugins
-import:       <yourlocation>/neo4j/neo4j-enterprise-5.2.0/import
-data:         <yourlocation>/neo4j/neo4j-enterprise-5.2.0/data
-certificates: <yourlocation>/neo4j/neo4j-enterprise-5.2.0/certificates
-licenses:     <yourlocation>/neo4j/neo4j-enterprise-5.2.0/licenses
-run:          <yourlocation>/neo4j/neo4j-enterprise-5.2.0/run
+home:         <yourlocation>/neo4j/neo4j-enterprise-5.3.0
+config:       <yourlocation>/neo4j/neo4j-enterprise-5.3.0/conf
+logs:         <yourlocation>/neo4j/neo4j-enterprise-5.3.0/logs
+plugins:      <yourlocation>/neo4j/neo4j-enterprise-5.3.0/plugins
+import:       <yourlocation>/neo4j/neo4j-enterprise-5.3.0/import
+data:         <yourlocation>/neo4j/neo4j-enterprise-5.3.0/data
+certificates: <yourlocation>/neo4j/neo4j-enterprise-5.3.0/certificates
+licenses:     <yourlocation>/neo4j/neo4j-enterprise-5.3.0/licenses
+run:          <yourlocation>/neo4j/neo4j-enterprise-5.3.0/run
 Starting Neo4j.
 2022-10-24 12:24:26.316+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
 
@@ -239,5 +239,5 @@ Whereas **Setup** and **Installation** are only executed once, this one is repea
 
 ```
 . ./scripts/environment.sh
-neo4j-enterprise-5.2.0/bin/neo4j console
+neo4j-enterprise-5.3.0/bin/neo4j console
 ```
