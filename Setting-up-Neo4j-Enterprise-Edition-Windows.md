@@ -146,7 +146,7 @@ PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-4.4.15\plugins\
 
 ## Five - Settings
 
-Most of the default settings of Neo4j are fine for the purposes of a training or experimentation, but not all. The script below fixes what needs fixing and also sets the initial password for the database to **trinity**. Alternatively you can also modify the **neo4j.conf** file manually, the statement shows all the changes you need to make.
+Most of the default settings of Neo4j are fine for the purposes of a training or experimentation, but not all. The script below fixes what needs fixing and also sets the initial password for the database to **morpheus**. Alternatively you can also modify the **neo4j.conf** file manually, the statement shows all the changes you need to make.
 
 ```
 PS C:\Users\Your User\Documents\neo4j> .\scripts\settings.ps1
