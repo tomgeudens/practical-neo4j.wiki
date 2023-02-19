@@ -1,8 +1,8 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user single machine developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **5.4.0**
+**Version**: this document is current for version **5.5.0**
 
-**Last Update**: 2023/02/07 - Neo4j 5.4.0, GDS 2.3.0, Java 17.0.6
+**Last Update**: 2023/02/19 - Neo4j 5.5.0, GDS 2.3.1
 
 ## One - Location Location Location
 
@@ -50,16 +50,16 @@ In this step a subfolder **install** will be created and the following softwares
 What | Location
 ---- | --------
 Java JRE | [install/OpenJDK17U-jre_x64_linux_hotspot_17.0.6_10.tar.gz](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.6%2B10/OpenJDK17U-jre_x64_linux_hotspot_17.0.6_10.tar.gz)
-Neo4j Enterprise Server | [install/neo4j-enterprise-5.4.0-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-5.4.0-unix.tar.gz)
-GDS library | [install/neo4j-graph-data-science-2.3.0.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.3.0.zip)
+Neo4j Enterprise Server | [install/neo4j-enterprise-5.5.0-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-5.5.0-unix.tar.gz)
+GDS library | [install/neo4j-graph-data-science-2.3.1.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.3.1.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/download.sh
 <user>@<machine>:~/neo4j$ ls -l install/
-... 207887840 ... neo4j-enterprise-5.4.0-unix.tar.gz
-...  46856038 ... neo4j-graph-data-science-2.3.0.zip
+... 316590019 ... neo4j-enterprise-5.5.0-unix.tar.gz
+...  47033144 ... neo4j-graph-data-science-2.3.1.zip
 ...  46078462 ... OpenJDK17U-jre_x64_linux_hotspot_17.0.6_10.tar.gz
 ```
 
@@ -72,13 +72,13 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
 + tar -xzf install/OpenJDK17U-jre_x64_linux_hotspot_17.0.6_10.tar.gz
-+ tar -xzf install/neo4j-enterprise-5.4.0-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-2.3.0.zip -d install
++ tar -xzf install/neo4j-enterprise-5.5.0-unix.tar.gz
++ unzip -q install/neo4j-graph-data-science-2.3.1.zip -d install
 
 <user>@<machine>:~/neo4j$ ls -l
 ... install
 ... jdk-17.0.6+10-jre
-... neo4j-enterprise-5.4.0
+... neo4j-enterprise-5.5.0
 ... scripts
 ```
 
@@ -87,14 +87,14 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/move.sh
-+ mv neo4j-enterprise-5.4.0/labs/apoc-5.4.1-core.jar neo4j-enterprise-5.4.0/plugins
-+ mv install/neo4j-graph-data-science-2.3.0.jar neo4j-enterprise-5.4.0/plugins
++ mv neo4j-enterprise-5.5.0/labs/apoc-5.5.0-core.jar neo4j-enterprise-5.5.0/plugins
++ mv install/neo4j-graph-data-science-2.3.1.jar neo4j-enterprise-5.5.0/plugins
 ```
 And verify that things match up ...
 ```
-<user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-5.4.0/plugins/
-... 15178513 ... apoc-5.4.1-core.jar
-... 52653914 ... neo4j-graph-data-science-2.3.0.jar
+<user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-5.5.0/plugins/
+... 15336259 ... apoc-5.5.0-core.jar
+... 52841820 ... neo4j-graph-data-science-2.3.1.jar
 ...     2217 ... README.txt
 ```
 
@@ -108,7 +108,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 <user>@<machine>:~/neo4j$ sh -x scripts/settings.sh
 Changed password for user 'neo4j'. IMPORTANT: this change will only take effect if performed before the database is started for the first time.
 
-<user>@<machine>:~/neo4j$ tail -n 25 neo4j-enterprise-5.4.0/conf/neo4j.conf
+<user>@<machine>:~/neo4j$ tail -n 25 neo4j-enterprise-5.5.0/conf/neo4j.conf
 # Custom - Generic
 server.config.strict_validation.enabled=false
 # Custom - Metrics
@@ -135,7 +135,7 @@ server.default_listen_address=0.0.0.0
 # Custom - Transaction Log
 db.tx_log.rotation.retention_policy=1G size
 
-<user>@<machine>:~/neo4j$ cat neo4j-enterprise-5.4.0/conf/apoc.conf
+<user>@<machine>:~/neo4j$ cat neo4j-enterprise-5.5.0/conf/apoc.conf
 apoc.export.file.enabled=true
 apoc.import.file.enabled=true
 apoc.import.file.use_neo4j_config=true
@@ -150,34 +150,34 @@ We are going to be running the database in console mode. That means that the com
 <user>@<machine>:~/neo4j$ . ./scripts/environment.sh
 <user>@<machine>:~/neo4j$ echo $JAVA_HOME
 <yourlocation>/neo4j/jdk-17.0.6+10-jre
-<user>@<machine>:~/neo4j$ neo4j-enterprise-5.4.0/bin/neo4j console
+<user>@<machine>:~/neo4j$ neo4j-enterprise-5.5.0/bin/neo4j console
 Directories in use:
-home:         /home/<user>/neo4j-enterprise-5.4.0
-config:       /home/<user>/neo4j-enterprise-5.4.0/conf
-logs:         /home/<user>/neo4j-enterprise-5.4.0/logs
-plugins:      /home/<user>/neo4j-enterprise-5.4.0/plugins
-import:       /home/<user>/neo4j-enterprise-5.4.0/import
-data:         /home/<user>/neo4j-enterprise-5.4.0/data
-certificates: /home/<user>/neo4j-enterprise-5.4.0/certificates
-licenses:     /home/<user>/neo4j-enterprise-5.4.0/licenses
-run:          /home/<user>/neo4j-enterprise-5.4.0/run
+home:         /home/<user>/neo4j-enterprise-5.5.0
+config:       /home/<user>/neo4j-enterprise-5.5.0/conf
+logs:         /home/<user>/neo4j-enterprise-5.5.0/logs
+plugins:      /home/<user>/neo4j-enterprise-5.5.0/plugins
+import:       /home/<user>/neo4j-enterprise-5.5.0/import
+data:         /home/<user>/neo4j-enterprise-5.5.0/data
+certificates: /home/<user>/neo4j-enterprise-5.5.0/certificates
+licenses:     /home/<user>/neo4j-enterprise-5.5.0/licenses
+run:          /home/<user>/neo4j-enterprise-5.5.0/run
 Starting Neo4j.
-2023-02-07 08:54:59.198+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
+2023-02-19 12:28:32.761+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
 
 
-2023-02-07 08:54:59.213+0000 INFO  Starting...
-2023-02-07 08:55:01.362+0000 INFO  ======== Neo4j 5.4.0 ========
-2023-02-07 08:55:01.402+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2023-02-07 08:55:01.654+0000 INFO  GDS compatibility: for Neo4j Settings 4.4 -- not available, for Neo4j Settings 5.1 -- not available, for Neo4j Settings 5.2.0 -- not available, for Neo4j Settings 5.3 -- not available, for Neo4j Settings 5.4 -- available, selected: Neo4j Settings 5.4
-2023-02-07 08:55:01.655+0000 INFO  GDS compatibility: for Neo4j 4.4 -- not available, for Neo4j 5.1 -- not available, for Neo4j 5.2.0 -- not available, for Neo4j 5.3 -- not available, for Neo4j 5.4 -- available, selected: Neo4j 5.4
-2023-02-07 08:55:04.607+0000 INFO  Default database 'neo4j' is created
-2023-02-07 08:55:18.659+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2023-02-07 08:55:18.662+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
-2023-02-07 08:55:19.492+0000 INFO  Remote interface available at http://localhost:7474/
-2023-02-07 08:55:19.496+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2023-02-07 08:55:19.496+0000 INFO  name: system
-2023-02-07 08:55:19.497+0000 INFO  creationDate: 2023-02-07T08:55:03.498Z
-2023-02-07 08:55:19.497+0000 INFO  Started.
+2023-02-19 12:28:32.778+0000 INFO  Starting...
+2023-02-19 12:28:35.072+0000 INFO  ======== Neo4j 5.5.0 ========
+2023-02-19 12:28:35.118+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2023-02-19 12:28:35.379+0000 INFO  GDS compatibility: for Neo4j Settings 4.4 -- not available, for Neo4j Settings 5.1 -- not available, for Neo4j Settings 5.2.0 -- not available, for Neo4j Settings 5.3 -- not available, for Neo4j Settings 5.4 -- not available, for Neo4j Settings 5.5 -- available, selected: Neo4j Settings 5.5
+2023-02-19 12:28:35.380+0000 INFO  GDS compatibility: for Neo4j 4.4 -- not available, for Neo4j 5.1 -- not available, for Neo4j 5.2.0 -- not available, for Neo4j 5.3 -- not available, for Neo4j 5.4 -- not available, for Neo4j 5.5 -- available, selected: Neo4j 5.5
+2023-02-19 12:28:38.481+0000 INFO  Default database 'neo4j' is created
+2023-02-19 12:28:53.084+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2023-02-19 12:28:53.087+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
+2023-02-19 12:28:53.955+0000 INFO  Remote interface available at http://localhost:7474/
+2023-02-19 12:28:53.960+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2023-02-19 12:28:53.960+0000 INFO  name: system
+2023-02-19 12:28:53.960+0000 INFO  creationDate: 2023-02-19T12:28:37.235Z
+2023-02-19 12:28:53.960+0000 INFO  Started.
 ```
 
 Don't worry about the following (possible) issues:
@@ -222,5 +222,5 @@ Whereas **Setup** and **Installation** are only executed once, this one is repea
 
 ```
 . ./scripts/environment.sh
-neo4j-enterprise-5.4.0/bin/neo4j console
+neo4j-enterprise-5.5.0/bin/neo4j console
 ```
