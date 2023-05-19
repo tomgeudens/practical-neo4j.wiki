@@ -51,18 +51,18 @@ In this step a subfolder **install** will be created and the following softwares
 
 What | Location
 ---- | --------
-Java JRE | [install/zulu11.62.17-ca-jre11.0.18-macosx_x64.zip](https://cdn.azul.com/zulu/bin/zulu11.62.17-ca-jre11.0.18-macosx_x64.zip)
-Neo4j Enterprise Server | [install/neo4j-enterprise-4.4.18-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.4.18-unix.tar.gz)
-GDS library | [install/neo4j-graph-data-science-2.3.1.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.3.1.zip)
+Java JRE | [install/zulu11.64.19-ca-jre11.0.19-macosx_x64.zip](https://cdn.azul.com/zulu/bin/zulu11.64.19-ca-jre11.0.19-macosx_x64.zip)
+Neo4j Enterprise Server | [install/neo4j-enterprise-4.4.20-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.4.20-unix.tar.gz)
+GDS library | [install/neo4j-graph-data-science-2.3.3.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.3.3.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
 ```
 <machine>:neo4j <user>$ sh -x scripts/download.sh
 <machine>:neo4j <user>$ ls -l install/
-...  229768588 ... neo4j-enterprise-4.4.18-unix.tar.gz
-...   47033144 ... neo4j-graph-data-science-2.3.1.zip
-...   39700177 ... zulu11.62.17-ca-jre11.0.18-macosx_x64.zip
+...  213190639 ... neo4j-enterprise-4.4.20-unix.tar.gz
+...   47233662 ... neo4j-graph-data-science-2.3.3.zip
+...   39712804 ... zulu11.64.19-ca-jre11.0.19-macosx_x64.zip
 ```
 
 Do check that the sizes match with yours !
@@ -73,15 +73,15 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 
 ```
 <machine>:neo4j <user>$ sh -x scripts/unpack.sh
-+ unzip -q install/zulu11.62.17-ca-jre11.0.18-macosx_x64.zip
-+ tar -xzf install/neo4j-enterprise-4.4.18-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-2.3.1.zip -d install
++ unzip -q install/zulu11.64.19-ca-jre11.0.19-macosx_x64.zip
++ tar -xzf install/neo4j-enterprise-4.4.20-unix.tar.gz
++ unzip -q install/neo4j-graph-data-science-2.3.3.zip -d install
 
 <machine>:neo4j <user>$ ls -l
 ... install
-... neo4j-enterprise-4.4.18
+... neo4j-enterprise-4.4.20
 ... scripts
-... zulu11.62.17-ca-jre11.0.18-macosx_x64
+... zulu11.64.19-ca-jre11.0.19-macosx_x64
 ```
 
 ## Four - Move plugins in place
@@ -89,15 +89,15 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 
 ```
 <machine>:neo4j <user>$ sh -x scripts/move.sh
-+ mv neo4j-enterprise-4.4.18/labs/apoc-4.4.0.14-core.jar neo4j-enterprise-4.4.18/plugins
-+ mv install/neo4j-graph-data-science-2.3.1.jar neo4j-enterprise-4.4.18/plugins
++ mv neo4j-enterprise-4.4.20/labs/apoc-4.4.0.16-core.jar neo4j-enterprise-4.4.20/plugins
++ mv install/neo4j-graph-data-science-2.3.3.jar neo4j-enterprise-4.4.20/plugins
 ```
 And verify that things match up ...
 ```
-<machine>:neo4j <user>$ ls -l neo4j-enterprise-4.4.18/plugins/
+<machine>:neo4j <user>$ ls -l neo4j-enterprise-4.4.20/plugins/
 ...      2217 ... README.txt
-...  18391280 ... apoc-4.4.0.14-core.jar
-...  52841820 ... neo4j-graph-data-science-2.3.1.jar
+...  18088297 ... apoc-4.4.0.16-core.jar
+...  53068866 ... neo4j-graph-data-science-2.3.3.jar
 ```
 
 With that done, it’s time for some basic customization ...
@@ -107,10 +107,10 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 
 ```
 <machine>:neo4j <user>$ sh -x scripts/settings.sh
-Selecting JVM - Version:11.0.18+10-LTS, Name:OpenJDK 64-Bit Server VM, Vendor:Azul Systems, Inc.
+Selecting JVM - Version:11.0.19+7-LTS, Name:OpenJDK 64-Bit Server VM, Vendor:Azul Systems, Inc.
 Changed password for user 'neo4j'. IMPORTANT: this change will only take effect if performed before the database is started for the first time.
 
-<machine>:neo4j <user>$ tail -n 18 neo4j-enterprise-4.4.18/conf/neo4j.conf
+<machine>:neo4j <user>$ tail -n 18 neo4j-enterprise-4.4.20/conf/neo4j.conf
 metrics.enabled=true
 metrics.namespaces.enabled=true
 metrics.filter=*
@@ -130,7 +130,7 @@ dbms.db.timezone=SYSTEM
 dbms.logs.user.stdout_enabled=false
 browser.remote_content_hostname_whitelist=*
 
-<machine>:neo4j <user>$ cat neo4j-enterprise-4.4.18/conf/apoc.conf 
+<machine>:neo4j <user>$ cat neo4j-enterprise-4.4.20/conf/apoc.conf 
 apoc.export.file.enabled=true
 apoc.import.file.enabled=true
 apoc.import.file.use_neo4j_config=true
@@ -144,30 +144,30 @@ We are going to be running the database in console mode. That means that the com
 ```
 <machine>:neo4j <user>$ . ./scripts/environment.sh
 <machine>:neo4j <user>$ echo $JAVA_HOME
-<yourlocation>/neo4j/zulu11.62.17-ca-jre11.0.18-macosx_x64
-<machine>:neo4j <user>$ neo4j-enterprise-4.4.18/bin/neo4j console
+<yourlocation>/neo4j/zulu11.64.19-ca-jre11.0.19-macosx_x64
+<machine>:neo4j <user>$ neo4j-enterprise-4.4.20/bin/neo4j console
 Directories in use:
-home:         <yourlocation>/neo4j/neo4j-enterprise-4.4.18
-config:       <yourlocation>/neo4j/neo4j-enterprise-4.4.18/conf
-logs:         <yourlocation>/neo4j/neo4j-enterprise-4.4.18/logs
-plugins:      <yourlocation>/neo4j/neo4j-enterprise-4.4.18/plugins
-import:       <yourlocation>/neo4j/neo4j-enterprise-4.4.18/import
-data:         <yourlocation>/neo4j/neo4j-enterprise-4.4.18/data
-certificates: <yourlocation>/neo4j/neo4j-enterprise-4.4.18/certificates
-licenses:     <yourlocation>/neo4j/neo4j-enterprise-4.4.18/licenses
-run:          <yourlocation>/neo4j/neo4j-enterprise-4.4.18/run
+home:         <yourlocation>/neo4j/neo4j-enterprise-4.4.20
+config:       <yourlocation>/neo4j/neo4j-enterprise-4.4.20/conf
+logs:         <yourlocation>/neo4j/neo4j-enterprise-4.4.20/logs
+plugins:      <yourlocation>/neo4j/neo4j-enterprise-4.4.20/plugins
+import:       <yourlocation>/neo4j/neo4j-enterprise-4.4.20/import
+data:         <yourlocation>/neo4j/neo4j-enterprise-4.4.20/data
+certificates: <yourlocation>/neo4j/neo4j-enterprise-4.4.20/certificates
+licenses:     <yourlocation>/neo4j/neo4j-enterprise-4.4.20/licenses
+run:          <yourlocation>/neo4j/neo4j-enterprise-4.4.20/run
 Starting Neo4j.
-2023-02-27 07:17:15.607+0100 INFO  Starting...
-2023-02-27 07:17:16.016+0100 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2023-02-27 07:17:17.653+0100 INFO  ======== Neo4j 4.4.18 ========
-2023-02-27 07:17:18.046+0100 INFO  GDS compatibility: for Neo4j Settings 4.4 -- available, for Neo4j Settings 5.1 (placeholder) -- not available, for Neo4j Settings 5.2.0 (placeholder) -- not available, for Neo4j Settings 5.3 (placeholder) -- not available, for Neo4j Settings 5.4 (placeholder) -- not available, for Neo4j Settings 5.5 (placeholder) -- not available, selected: Neo4j Settings 4.4
-2023-02-27 07:17:18.046+0100 INFO  GDS compatibility: for Neo4j 4.4 -- available, for Neo4j 5.1 (placeholder) -- not available, for Neo4j 5.2.0 (placeholder) -- not available, for Neo4j 5.3 (placeholder) -- not available, for Neo4j 5.4 (placeholder) -- not available, for Neo4j 5.5 (placeholder) -- not available, selected: Neo4j 4.4
-2023-02-27 07:17:35.299+0100 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
-2023-02-27 07:17:36.338+0100 INFO  Remote interface available at http://localhost:7474/
-2023-02-27 07:17:36.342+0100 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2023-02-27 07:17:36.342+0100 INFO  name: system
-2023-02-27 07:17:36.342+0100 INFO  creationDate: 2023-02-27T07:15:09.165+01:00
-2023-02-27 07:17:36.343+0100 INFO  Started.
+2023-05-19 07:12:50.416+0200 INFO  Starting...
+2023-05-19 07:12:50.826+0200 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2023-05-19 07:12:52.594+0200 INFO  ======== Neo4j 4.4.20 ========
+2023-05-19 07:12:52.970+0200 INFO  GDS compatibility: for Neo4j Settings 4.4 -- available, for Neo4j Settings 5.1 (placeholder) -- not available, for Neo4j Settings 5.2.0 (placeholder) -- not available, for Neo4j Settings 5.3 (placeholder) -- not available, for Neo4j Settings 5.4 (placeholder) -- not available, for Neo4j Settings 5.5 (placeholder) -- not available, for Neo4j Settings 5.6 (placeholder) -- not available, for Neo4j Settings 5.7 (placeholder) -- not available, selected: Neo4j Settings 4.4
+2023-05-19 07:12:52.970+0200 INFO  GDS compatibility: for Neo4j 4.4 -- available, for Neo4j 5.1 (placeholder) -- not available, for Neo4j 5.2.0 (placeholder) -- not available, for Neo4j 5.3 (placeholder) -- not available, for Neo4j 5.4 (placeholder) -- not available, for Neo4j 5.5 (placeholder) -- not available, for Neo4j 5.6 (placeholder) -- not available, for Neo4j 5.7 (placeholder) -- not available, selected: Neo4j 4.4
+2023-05-19 07:13:10.770+0200 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
+2023-05-19 07:13:11.823+0200 INFO  Remote interface available at http://localhost:7474/
+2023-05-19 07:13:11.827+0200 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2023-05-19 07:13:11.827+0200 INFO  name: system
+2023-05-19 07:13:11.828+0200 INFO  creationDate: 2023-05-19T07:07:58.607+02:00
+2023-05-19 07:13:11.828+0200 INFO  Started.
 ```
 
 **Enjoy!**
@@ -208,5 +208,5 @@ Whereas **Setup** and **Installation** are only executed once, this one is repea
 
 ```
 . ./scripts/environment.sh
-neo4j-enterprise-4.4.18/bin/neo4j console
+neo4j-enterprise-4.4.20/bin/neo4j console
 ```
