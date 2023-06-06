@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **5.8.0**
 
-**Last Update**: 2023/05/22 - Neo4j 5.8.0, GDS 2.3.3, Java 17.0.7
+**Last Update**: 2023/06/06 - GDS 2.3.8
 
 ## One - Location Location Location
 
@@ -51,7 +51,7 @@ What | Location
 ---- | --------
 Java JRE | [install/OpenJDK17U-jre_x64_linux_hotspot_17.0.7_7.tar.gz](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.7%2B7/OpenJDK17U-jre_x64_linux_hotspot_17.0.7_7.tar.gz)
 Neo4j Enterprise Server | [install/neo4j-enterprise-5.8.0-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-5.8.0-unix.tar.gz)
-GDS library | [install/neo4j-graph-data-science-2.3.6.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.3.6.zip)
+GDS library | [install/neo4j-graph-data-science-2.3.8.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.3.8.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -59,7 +59,7 @@ The instructions below will use a simple script to accomplish this. Note that th
 <user>@<machine>:~/neo4j$ sh -x scripts/download.sh
 <user>@<machine>:~/neo4j$ ls -l install/
 ... 376150814 ... neo4j-enterprise-5.8.0-unix.tar.gz
-...  47455192 ... neo4j-graph-data-science-2.3.6.zip
+...  47345327 ... neo4j-graph-data-science-2.3.8.zip
 ...  46138011 ... OpenJDK17U-jre_x64_linux_hotspot_17.0.7_7.tar.gz
 ```
 
@@ -73,7 +73,7 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
 + tar -xzf install/OpenJDK17U-jre_x64_linux_hotspot_17.0.7_7.tar.gz
 + tar -xzf install/neo4j-enterprise-5.8.0-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-2.3.6.zip -d install
++ unzip -q install/neo4j-graph-data-science-2.3.8.zip -d install
 
 <user>@<machine>:~/neo4j$ ls -l
 ... install
@@ -88,13 +88,13 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/move.sh
 + mv neo4j-enterprise-5.8.0/labs/apoc-5.8.0-core.jar neo4j-enterprise-5.8.0/plugins
-+ mv install/neo4j-graph-data-science-2.3.6.jar neo4j-enterprise-5.8.0/plugins
++ mv install/neo4j-graph-data-science-2.3.8.jar neo4j-enterprise-5.8.0/plugins
 ```
 And verify that things match up ...
 ```
 <user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-5.8.0/plugins/
 ... 13405713 ... apoc-5.8.0-core.jar
-... 53320641 ... neo4j-graph-data-science-2.3.6.jar
+... 53194640 ... neo4j-graph-data-science-2.3.8.jar
 ...     2217 ... README.txt
 ```
 
@@ -162,22 +162,22 @@ certificates: /home/<user>/neo4j-enterprise-5.8.0/certificates
 licenses:     /home/<user>/neo4j-enterprise-5.8.0/licenses
 run:          /home/<user>/neo4j-enterprise-5.8.0/run
 Starting Neo4j.
-2023-05-22 08:58:58.990+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
+2023-06-06 15:01:21.523+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
 
 
-2023-05-22 08:58:59.064+0000 INFO  Starting...
-2023-05-22 08:59:01.859+0000 INFO  ======== Neo4j 5.8.0 ========
-2023-05-22 08:59:01.883+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2023-05-22 08:59:02.183+0000 INFO  GDS compatibility: for Neo4j Settings 4.4 -- not available, for Neo4j Settings 5.1 -- not available, for Neo4j Settings 5.2.0 -- not available, for Neo4j Settings 5.3 -- not available, for Neo4j Settings 5.4 -- not available, for Neo4j Settings 5.5 -- not available, for Neo4j Settings 5.6 -- not available, for Neo4j Settings 5.7 -- not available, for Neo4j Settings 5.8 -- available, selected: Neo4j Settings 5.8
-2023-05-22 08:59:02.184+0000 INFO  GDS compatibility: for Neo4j 4.4 -- not available, for Neo4j 5.1 -- not available, for Neo4j 5.2.0 -- not available, for Neo4j 5.3 -- not available, for Neo4j 5.4 -- not available, for Neo4j 5.5 -- not available, for Neo4j 5.6 -- not available, for Neo4j 5.7 -- not available, for Neo4j 5.8 -- available, selected: Neo4j 5.8
-2023-05-22 08:59:02.216+0000 WARN  Skipping registering GDS metrics as Neo4j metrics are not available
-2023-05-22 08:59:19.644+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2023-05-22 08:59:19.646+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
-2023-05-22 08:59:20.544+0000 INFO  Remote interface available at http://localhost:7474/
-2023-05-22 08:59:20.548+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2023-05-22 08:59:20.549+0000 INFO  name: system
-2023-05-22 08:59:20.549+0000 INFO  creationDate: 2023-05-22T08:50:10.423Z
-2023-05-22 08:59:20.550+0000 INFO  Started.
+2023-06-06 15:01:21.593+0000 INFO  Starting...
+2023-06-06 15:01:24.337+0000 INFO  ======== Neo4j 5.8.0 ========
+2023-06-06 15:01:24.367+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2023-06-06 15:01:24.688+0000 INFO  GDS compatibility: for Neo4j Settings 4.4 -- not available, for Neo4j Settings 5.1 -- not available, for Neo4j Settings 5.2.0 -- not available, for Neo4j Settings 5.3 -- not available, for Neo4j Settings 5.4 -- not available, for Neo4j Settings 5.5 -- not available, for Neo4j Settings 5.6 -- not available, for Neo4j Settings 5.7 -- not available, for Neo4j Settings 5.8 -- available, selected: Neo4j Settings 5.8
+2023-06-06 15:01:24.690+0000 INFO  GDS compatibility: for Neo4j 4.4 -- not available, for Neo4j 5.1 -- not available, for Neo4j 5.2.0 -- not available, for Neo4j 5.3 -- not available, for Neo4j 5.4 -- not available, for Neo4j 5.5 -- not available, for Neo4j 5.6 -- not available, for Neo4j 5.7 -- not available, for Neo4j 5.8 -- available, selected: Neo4j 5.8
+2023-06-06 15:01:27.931+0000 INFO  Default database 'neo4j' is created
+2023-06-06 15:01:41.899+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2023-06-06 15:01:41.902+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
+2023-06-06 15:01:42.746+0000 INFO  Remote interface available at http://localhost:7474/
+2023-06-06 15:01:42.749+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2023-06-06 15:01:42.749+0000 INFO  name: system
+2023-06-06 15:01:42.750+0000 INFO  creationDate: 2023-06-06T15:01:26.669Z
+2023-06-06 15:01:42.750+0000 INFO  Started.
 ```
 
 Don't worry about the following (possible) issues:
