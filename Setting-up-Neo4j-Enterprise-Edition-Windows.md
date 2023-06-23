@@ -1,8 +1,8 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **4.4.20**
+**Version**: this document is current for version **4.4.21**
 
-**Last Update**: 2022/05/18 - Neo4j 4.4.20, GDS 2.3.3, Java 11.0.19
+**Last Update**: 2023/06/23 - Neo4j 4.4.21, GDS 2.4.0
 
 **Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.3.4](https://github.com/PowerShell/PowerShell/releases/download/v7.3.4/PowerShell-7.3.4-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 5 and up is usually fine).
 
@@ -73,8 +73,8 @@ In this step a subfolder **install** will be created and the following softwares
 What | Location
 ---- | --------
 Java JRE | [install/zulu11.64.19-ca-jre11.0.19-win_x64.zip](https://cdn.azul.com/zulu/bin/zulu11.64.19-ca-jre11.0.19-win_x64.zip)
-Neo4j Enterprise Server | [install/neo4j-enterprise-4.4.20-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.4.20-windows.zip)
-GDS library | [install/neo4j-graph-data-science-2.3.3.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.3.3.zip)
+Neo4j Enterprise Server | [install/neo4j-enterprise-4.4.21-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.4.21-windows.zip)
+GDS library | [install/neo4j-graph-data-science-2.4.0.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.4.0.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -83,9 +83,9 @@ PS C:\Users\Your User\Documents\neo4j> .\scripts\download.ps1
 Setting the versions ... Done!
 Downloading - there is no progress indicator! Please be patient!
 Creating 'install' folder ... Done!
-Downloading neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-4.4.20-windows.zip  ... Done!
+Downloading neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-4.4.21-windows.zip  ... Done!
 Downloading jre to: C:\Users\Your User\Documents\neo4j\install\zulu11.64.19-ca-jre11.0.19-win_x64.zip  ... Done!
-Downloading gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-2.3.3.zip  ... Done!
+Downloading gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-2.4.0.zip  ... Done!
 
 Downloading Complete
 ```
@@ -97,8 +97,8 @@ PS C:\Users\Your User\Documents\neo4j> dir .\install\
 
 ...    Length Name
 ...    ------ ----
-... 213679249 neo4j-enterprise-4.4.20-windows.zip
-...  47233662 neo4j-graph-data-science-2.3.3.zip
+... 214203390 neo4j-enterprise-4.4.21-windows.zip
+...  53517867 neo4j-graph-data-science-2.4.0.zip
 ...  40181043 zulu11.64.19-ca-jre11.0.19-win_x64.zip
 ```
 
@@ -126,8 +126,8 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 PS C:\Users\Your User\Documents\neo4j> .\scripts\move.ps1
 Moving the plugins...
 Setting the versions ... Done!
-Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.20\plugins  ... Done!
-Moving apoc-core to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.20\plugins  ... Done!
+Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.21\plugins  ... Done!
+Moving apoc-core to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.21\plugins  ... Done!
 
 Moving Complete
 ```
@@ -135,12 +135,12 @@ Moving Complete
 Do check that the sizes match with yours !
 
 ```
-PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-4.4.20\plugins\
+PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-4.4.21\plugins\
 
 ...   Length Name
 ...   ------ ----
-... 18088297 apoc-4.4.0.14-core.jar
-... 53068866 neo4j-graph-data-science-2.3.3.jar
+... 16103943 apoc-4.4.0.18-core.jar
+... 59690137 neo4j-graph-data-science-2.4.0.jar
 ...     2266 README.txt
 ```
 
@@ -152,7 +152,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 PS C:\Users\Your User\Documents\neo4j> .\scripts\settings.ps1
 Changing Settings...
 Setting the versions ... Done!
-Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.20\conf\neo4j.conf
+Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.21\conf\neo4j.conf
          * metrics.enabled=true
          * metrics.namespaces.enabled=true
          * metrics.filter=*
@@ -172,7 +172,7 @@ Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.20\con
          * #dbms.logs.user.stdout_enabled=false
          * browser.remote_content_hostname_whitelist=*
 Done!
-Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.20\conf\apoc.conf
+Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.21\conf\apoc.conf
          * apoc.export.file.enabled=true
          * apoc.import.file.enabled=true
          * apoc.import.file.use_neo4j_config=true
@@ -200,27 +200,27 @@ Setting the versions ... Done!
 Setting Java Environment for this session ... Done!
 Importing Neo4j Modules ... Done!
 Directories in use:
-home:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.20
-config:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.20\conf
-logs:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.20\logs
-plugins:      C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.20\plugins
-import:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.20\import
-data:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.20\data
-certificates: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.20\certificates
-licenses:     C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.20\licenses
-run:          C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.20\run
+home:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.21
+config:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.21\conf
+logs:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.21\logs
+plugins:      C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.21\plugins
+import:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.21\import
+data:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.21\data
+certificates: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.21\certificates
+licenses:     C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.21\licenses
+run:          C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.21\run
 Starting Neo4j.
-2023-05-18 11:42:14.277+0200 INFO  Starting...
-2023-05-18 11:42:15.340+0200 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2023-05-18 11:42:16.553+0200 INFO  ======== Neo4j 4.4.20 ========
-2023-05-18 11:42:16.922+0200 INFO  GDS compatibility: for Neo4j Settings 4.4 -- available, for Neo4j Settings 5.1 (placeholder) -- not available, for Neo4j Settings 5.2.0 (placeholder) -- not available, for Neo4j Settings 5.3 (placeholder) -- not available, for Neo4j Settings 5.4 (placeholder) -- not available, for Neo4j Settings 5.5 (placeholder) -- not available, for Neo4j Settings 5.6 (placeholder) -- not available, for Neo4j Settings 5.7 (placeholder) -- not available, selected: Neo4j Settings 4.4
-2023-05-18 11:42:16.923+0200 INFO  GDS compatibility: for Neo4j 4.4 -- available, for Neo4j 5.1 (placeholder) -- not available, for Neo4j 5.2.0 (placeholder) -- not available, for Neo4j 5.3 (placeholder) -- not available, for Neo4j 5.4 (placeholder) -- not available, for Neo4j 5.5 (placeholder) -- not available, for Neo4j 5.6 (placeholder) -- not available, for Neo4j 5.7 (placeholder) -- not available, selected: Neo4j 4.4
-2023-05-18 11:42:31.836+0200 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
-2023-05-18 11:42:32.743+0200 INFO  Remote interface available at http://localhost:7474/
-2023-05-18 11:42:32.748+0200 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2023-05-18 11:42:32.748+0200 INFO  name: system
-2023-05-18 11:42:32.748+0200 INFO  creationDate: 2023-05-18T11:42:17.321+02:00
-2023-05-18 11:42:32.749+0200 INFO  Started.
+2023-06-23 07:43:20.365+0200 INFO  Starting...
+2023-06-23 07:43:21.776+0200 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2023-06-23 07:43:23.028+0200 INFO  ======== Neo4j 4.4.21 ========
+2023-06-23 07:43:23.423+0200 INFO  GDS compatibility: for Neo4j Settings 4.4 -- available, for Neo4j Settings 5.1 (placeholder) -- not available, for Neo4j Settings 5.2.0 (placeholder) -- not available, for Neo4j Settings 5.3 (placeholder) -- not available, for Neo4j Settings 5.4 (placeholder) -- not available, for Neo4j Settings 5.5 (placeholder) -- not available, for Neo4j Settings 5.6 (placeholder) -- not available, for Neo4j Settings 5.7 (placeholder) -- not available, for Neo4j Settings 5.8 (placeholder) -- not available, for Neo4j Settings 5.9 (placeholder) -- not available, selected: Neo4j Settings 4.4
+2023-06-23 07:43:23.424+0200 INFO  GDS compatibility: for Neo4j 4.4 -- available, for Neo4j 5.1 (placeholder) -- not available, for Neo4j 5.2.0 (placeholder) -- not available, for Neo4j 5.3 (placeholder) -- not available, for Neo4j 5.4 (placeholder) -- not available, for Neo4j 5.5 (placeholder) -- not available, for Neo4j 5.6 (placeholder) -- not available, for Neo4j 5.7 (placeholder) -- not available, for Neo4j 5.8 (placeholder) -- not available, for Neo4j 5.9 (placeholder) -- not available, selected: Neo4j 4.4
+2023-06-23 07:43:37.989+0200 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
+2023-06-23 07:43:38.834+0200 INFO  Remote interface available at http://localhost:7474/
+2023-06-23 07:43:38.837+0200 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2023-06-23 07:43:38.837+0200 INFO  name: system
+2023-06-23 07:43:38.838+0200 INFO  creationDate: 2023-06-23T07:43:23.831+02:00
+2023-06-23 07:43:38.838+0200 INFO  Started.
 ```
 
 **Enjoy!**
