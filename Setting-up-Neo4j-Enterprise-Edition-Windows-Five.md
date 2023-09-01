@@ -244,6 +244,10 @@ Starting Neo4j.
 2023-08-18 07:25:54.864+0000 INFO  Started.
 ```
 
+Don't worry about the following (possible) issues:
+
+--> The INFO org.eclipse.jetty.server messages ... they are harmless and will be gone in 5.12.0.
+
 **Enjoy!**
 
 Note that a CTRL-C will stop the database and that you **obviously** only have to repeat this final step to start the database again!

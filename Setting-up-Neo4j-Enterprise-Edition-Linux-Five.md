@@ -193,6 +193,7 @@ Starting Neo4j.
 
 Don't worry about the following (possible) issues:
 
+--> The INFO org.eclipse.jetty.server messages ... they are harmless and will be gone in 5.12.0.
 --> An ulimit **WARNING**. That's a production concern, not something to worry about for this setup.
 
 **Enjoy!**
