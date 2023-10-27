@@ -1,10 +1,10 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **5.12.0**
+**Version**: this document is current for version **5.13.0**
 
-**Last Update**: 2023/09/25 - Neo4j 5.12.0, GDS 2.4.6, Java 17.0.8.1
+**Last Update**: 2023/10/27 - Neo4j 5.13.0, GDS 2.5.2, Java 17.0.8.1
 
-**Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.3.7](https://github.com/PowerShell/PowerShell/releases/download/v7.3.7/PowerShell-7.3.7-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 5 and up is usually fine).
+**Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.3.8](https://github.com/PowerShell/PowerShell/releases/download/v7.3.8/PowerShell-7.3.8-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 5 and up is usually fine).
 
 ## One - Location Location Location
 
@@ -14,7 +14,7 @@ This document will assume everything (software, installation, database) is going
 PS C:\Users\Your User> $PSVersionTable
 Name                           Value
 ----                           -----
-PSVersion                      7.3.7
+PSVersion                      7.3.8
 ...
 PS C:\Users\Your User> cd .\Documents\
 PS C:\Users\Your User\Documents> mkdir neo4j
@@ -73,8 +73,8 @@ In this step a subfolder **install** will be created and the following softwares
 What | Location
 ---- | --------
 Java JRE | [install/OpenJDK17U-jre_x64_windows_hotspot_17.0.8.1_1.zip](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.8.1%2B1/OpenJDK17U-jre_x64_windows_hotspot_17.0.8.1_1.zip)
-Neo4j Enterprise Server | [install/neo4j-enterprise-5.12.0-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-5.12.0-windows.zip)
-GDS library | [install/neo4j-graph-data-science-2.4.6.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.4.6.zip)
+Neo4j Enterprise Server | [install/neo4j-enterprise-5.13.0-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-5.13.0-windows.zip)
+GDS library | [install/neo4j-graph-data-science-2.5.2.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.5.2.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -83,9 +83,9 @@ PS C:\Users\Your User\Documents\neo4j> .\scripts\download.ps1
 Setting the versions ... Done!
 Downloading - there is no progress indicator! Please be patient!
 Creating 'install' folder ... Done!
-Downloading neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-5.12.0-windows.zip  ... Done!
+Downloading neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-5.13.0-windows.zip  ... Done!
 Downloading jre to: C:\Users\Your User\Documents\neo4j\install\OpenJDK17U-jre_x64_windows_hotspot_17.0.8.1_1.zip  ... Done!
-Downloading gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-2.4.6.zip  ... Done!
+Downloading gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-2.5.2.zip  ... Done!
 
 Downloading Complete
 ```
@@ -97,8 +97,8 @@ PS C:\Users\Your User\Documents\neo4j> dir .\install\
 
 ...    Length Name
 ...    ------ ----
-... 394376726 neo4j-enterprise-5.12.0-windows.zip
-...  54135521 neo4j-graph-data-science-2.4.6.zip
+... 392000309 neo4j-enterprise-5.13.0-windows.zip
+...  51651942 neo4j-graph-data-science-2.5.2.zip
 ...  43473032 OpenJDK17U-jre_x64_windows_hotspot_17.0.8.1_1.zip
 ```
 
@@ -126,8 +126,8 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 PS C:\Users\Your User\Documents\neo4j> .\scripts\move.ps1
 Moving the plugins...
 Setting the versions ... Done!
-Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.12.0\plugins  ... Done!
-Moving apoc-core to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.12.0\plugins  ... Done!
+Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.13.0\plugins  ... Done!
+Moving apoc-core to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.13.0\plugins  ... Done!
 
 Moving Complete
 ```
@@ -135,12 +135,12 @@ Moving Complete
 Do check that the sizes match with yours !
 
 ```
-PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-5.12.0\plugins\
+PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-5.13.0\plugins\
 
 ...   Length Name
 ...   ------ ----
-... 14547636 apoc-5.12.0-core.jar
-... 60370370 neo4j-graph-data-science-2.4.6.jar
+... 14564837 apoc-5.13.0-core.jar
+... 57963423 neo4j-graph-data-science-2.5.2.jar
 ...     2266 README.txt
 ```
 
@@ -152,7 +152,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 PS C:\Users\Your User\Documents\neo4j> .\scripts\settings.ps1
 Changing Settings...
 Setting the versions ... Done!
-Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.12.0\conf\neo4j.conf
+Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.13.0\conf\neo4j.conf
          * # Custom - Generic
          * server.config.strict_validation.enabled=false
          * # Custom - Metrics
@@ -179,7 +179,7 @@ Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.12.0\con
          * # Custom - Transaction Log
          * db.tx_log.rotation.retention_policy=1G size
 Done!
-Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.12.0\conf\apoc.conf
+Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.13.0\conf\apoc.conf
          * apoc.export.file.enabled=true
          * apoc.import.file.enabled=true
          * apoc.import.file.use_neo4j_config=true
@@ -206,33 +206,48 @@ Setting the versions ... Done!
 Setting Java Environment for this session ... Done!
 Importing Neo4j Modules ... Done!
 Directories in use:
-home:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.12.0
-config:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.12.0\conf
-logs:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.12.0\logs
-plugins:      C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.12.0\plugins
-import:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.12.0\import
-data:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.12.0\data
-certificates: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.12.0\certificates
-licenses:     C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.12.0\licenses
-run:          C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.12.0\run
+home:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.13.0
+config:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.13.0\conf
+logs:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.13.0\logs
+plugins:      C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.13.0\plugins
+import:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.13.0\import
+data:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.13.0\data
+certificates: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.13.0\certificates
+licenses:     C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.13.0\licenses
+run:          C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.13.0\run
 Starting Neo4j.
-2023-09-26 05:24:28.616+0000 INFO  Logging config in use: File 'C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.12.0\conf\user-logs.xml'
-2023-09-26 05:24:28.638+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
+2023-10-27 09:41:12.214+0000 INFO  Logging config in use: File 'C:\Users\tomge\Documents\neo4j\neo4j-enterprise-5.13.0\conf\user-logs.xml'
+2023-10-27 09:41:12.224+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
 
 
-2023-09-26 05:24:28.769+0000 INFO  Starting...
-2023-09-26 05:24:30.287+0000 INFO  ======== Neo4j 5.12.0 ========
-2023-09-26 05:24:30.304+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2023-09-26 05:24:30.560+0000 INFO  GDS compatibility: for Neo4j Settings 4.4 -- not available, for Neo4j Settings 5.1 -- not available, for Neo4j Settings 5.2.0 -- not available, for Neo4j Settings 5.3 -- not available, for Neo4j Settings 5.4 -- not available, for Neo4j Settings 5.5 -- not available, for Neo4j Settings 5.6 -- not available, for Neo4j Settings 5.7 -- not available, for Neo4j Settings 5.8 -- not available, for Neo4j Settings 5.9 -- not available, for Neo4j Settings 5.10 -- not available, for Neo4j Settings 5.11 -- not available, for Neo4j Settings 5.12 -- available, selected: Neo4j Settings 5.12
-2023-09-26 05:24:30.561+0000 INFO  GDS compatibility: for Neo4j 4.4 -- not available, for Neo4j 5.1 -- not available, for Neo4j 5.2.0 -- not available, for Neo4j 5.3 -- not available, for Neo4j 5.4 -- not available, for Neo4j 5.5 -- not available, for Neo4j 5.6 -- not available, for Neo4j 5.7 -- not available, for Neo4j 5.8 -- not available, for Neo4j 5.9 -- not available, for Neo4j 5.10 -- not available, for Neo4j 5.11 -- not available, for Neo4j 5.12 -- available, selected: Neo4j 5.12
-2023-09-26 05:24:42.405+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2023-09-26 05:24:42.407+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
-2023-09-26 05:24:43.149+0000 INFO  HTTP enabled on 0.0.0.0:7474.
-2023-09-26 05:24:43.150+0000 INFO  Remote interface available at http://localhost:7474/
-2023-09-26 05:24:43.153+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2023-09-26 05:24:43.153+0000 INFO  name: system
-2023-09-26 05:24:43.153+0000 INFO  creationDate: 2023-09-26T07:12:02.02+02:00
-2023-09-26 05:24:43.153+0000 INFO  Started.
+2023-10-27 09:41:12.332+0000 WARN  The 'db.tx_log.rotation.retention_policy' setting is overridden. Setting value changed from '2 days 2G' to '1G size'.
+2023-10-27 09:41:12.333+0000 INFO  Starting...
+2023-10-27 09:41:14.051+0000 INFO  ======== Neo4j 5.13.0 ========
+2023-10-27 09:41:14.081+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2023-10-27 09:41:14.152+0000 INFO  Progress tracking: enabled
+2023-10-27 09:41:14.152+0000 INFO  Memory usage guard: minimum estimate
+2023-10-27 09:41:14.155+0000 INFO  License file: null
+2023-10-27 09:41:14.157+0000 INFO  License state: unlicensed
+2023-10-27 09:41:14.157+0000 INFO  Arrow write back: disabled
+2023-10-27 09:41:14.160+0000 INFO  Register GraphDataScience...
+2023-10-27 09:41:14.185+0000 INFO  GraphDataScience registered.
+2023-10-27 09:41:14.185+0000 INFO  Register GraphDataScienceExtras...
+2023-10-27 09:41:14.186+0000 INFO  GraphDataScienceExtras registered.
+2023-10-27 09:41:14.186+0000 INFO  Register legacy Task Store/ Registry...
+2023-10-27 09:41:14.187+0000 INFO  Task Store/ Registry registered.
+2023-10-27 09:41:14.187+0000 INFO  Register legacy User Log Registry...
+2023-10-27 09:41:14.188+0000 INFO  User Log Registry registered.
+2023-10-27 09:41:14.453+0000 INFO  GDS compatibility: for Neo4j Settings 5.x -- available, for Neo4j Settings 4.4 -- not available, selected: Neo4j Settings 5.x
+2023-10-27 09:41:14.454+0000 INFO  GDS compatibility: for Neo4j 4.4 -- not available, for Neo4j 5.6 -- not available, for Neo4j 5.7 -- not available, for Neo4j 5.8 -- not available, for Neo4j 5.9 -- not available, for Neo4j 5.10 -- not available, for Neo4j 5.11 -- not available, for Neo4j 5.12 -- not available, for Neo4j 5.13 -- available, selected: Neo4j 5.13
+2023-10-27 09:41:16.775+0000 INFO  Default database 'neo4j' is created
+2023-10-27 09:41:27.304+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2023-10-27 09:41:27.305+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
+2023-10-27 09:41:28.140+0000 INFO  HTTP enabled on 0.0.0.0:7474.
+2023-10-27 09:41:28.141+0000 INFO  Remote interface available at http://localhost:7474/
+2023-10-27 09:41:28.144+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2023-10-27 09:41:28.144+0000 INFO  name: system
+2023-10-27 09:41:28.144+0000 INFO  creationDate: 2023-10-27T11:41:15.902+02:00
+2023-10-27 09:41:28.145+0000 INFO  Started.
 ```
 
 Don't worry about the following (possible) issues:
