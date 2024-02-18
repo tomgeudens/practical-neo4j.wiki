@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **5.16.0**
 
-**Last Update**: 2024/02/01 - Neo4j 5.16.0, GDS 2.5.7, Java 17.0.10
+**Last Update**: 2024/02/18 - GDS 2.6.0
 
 ## One - Location Location Location
 
@@ -51,7 +51,7 @@ What | Location
 ---- | --------
 Java JRE | [install/OpenJDK17U-jre_x64_linux_hotspot_17.0.10_7.tar.gz](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.9%2B9/OpenJDK17U-jre_x64_linux_hotspot_17.0.10_7.tar.gz)
 Neo4j Enterprise Server | [install/neo4j-enterprise-5.16.0-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-5.16.0-unix.tar.gz)
-GDS library | [install/neo4j-graph-data-science-2.5.7.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.5.7.zip)
+GDS library | [install/neo4j-graph-data-science-2.6.0.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.6.0.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -59,7 +59,7 @@ The instructions below will use a simple script to accomplish this. Note that th
 <user>@<machine>:~/neo4j$ sh -x scripts/download.sh
 <user>@<machine>:~/neo4j$ ls -l install/
 ... 368122601 ... neo4j-enterprise-5.16.0-unix.tar.gz
-...  52178487 ... neo4j-graph-data-science-2.5.7.zip
+...  50771709 ... neo4j-graph-data-science-2.6.0.zip
 ...  46282029 ... OpenJDK17U-jre_x64_linux_hotspot_17.0.10_7.tar.gz
 ```
 
@@ -73,7 +73,7 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
 + tar -xzf install/OpenJDK17U-jre_x64_linux_hotspot_17.0.10_7.tar.gz
 + tar -xzf install/neo4j-enterprise-5.16.0-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-2.5.7.zip -d install
++ unzip -q install/neo4j-graph-data-science-2.6.0.zip -d install
 
 <user>@<machine>:~/neo4j$ ls -l
 ... install
@@ -88,13 +88,13 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/move.sh
 + mv neo4j-enterprise-5.16.0/labs/apoc-5.16.1-core.jar neo4j-enterprise-5.16.0/plugins
-+ mv install/neo4j-graph-data-science-2.5.7.jar neo4j-enterprise-5.16.0/plugins
++ mv install/neo4j-graph-data-science-2.6.0.jar neo4j-enterprise-5.16.0/plugins
 ```
 And verify that things match up ...
 ```
 <user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-5.16.0/plugins/
 ... 13518134 ... apoc-5.16.1-core.jar
-... 58572840 ... neo4j-graph-data-science-2.5.7.jar
+... 57185027 ... neo4j-graph-data-science-2.6.0.jar
 ...     2217 ... README.txt
 ```
 
@@ -162,39 +162,39 @@ certificates: /home/<user>/neo4j-enterprise-5.16.0/certificates
 licenses:     /home/<user>/neo4j-enterprise-5.16.0/licenses
 run:          /home/<user>/neo4j-enterprise-5.16.0/run
 Starting Neo4j.
-2024-02-01 10:56:16.192+0000 INFO  Logging config in use: File '/neo4j/neo4j-enterprise-5.16.0/conf/user-logs.xml'
-2024-02-01 10:56:16.201+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
+2024-02-18 08:34:52.713+0000 INFO  Logging config in use: File '/home/<user>/neo4j-enterprise-5.16.0/conf/user-logs.xml'
+2024-02-18 08:34:52.728+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
 
-2024-02-01 10:56:16.239+0000 WARN  The 'db.tx_log.rotation.retention_policy' setting is overridden. Setting value changed from '2 days 2G' to '1G size'.
-2024-02-01 10:56:16.245+0000 INFO  Starting...
-2024-02-01 10:56:17.935+0000 INFO  ======== Neo4j 5.16.0 ========
-2024-02-01 10:56:17.952+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2024-02-01 10:56:17.980+0000 INFO  Progress tracking: enabled
-2024-02-01 10:56:17.980+0000 INFO  Memory usage guard: minimum estimate
-2024-02-01 10:56:17.982+0000 INFO  GDS license file: null
-2024-02-01 10:56:17.982+0000 INFO  GDS license state: unlicensed
-2024-02-01 10:56:17.982+0000 INFO  Arrow write back: disabled
-2024-02-01 10:56:17.985+0000 INFO  Register GraphDataScience...
-2024-02-01 10:56:17.995+0000 INFO  GraphDataScience registered.
-2024-02-01 10:56:17.996+0000 INFO  Register GraphDataScienceExtras...
-2024-02-01 10:56:17.996+0000 INFO  GraphDataScienceExtras registered.
-2024-02-01 10:56:17.996+0000 INFO  Register MetricsFacade...
-2024-02-01 10:56:17.997+0000 INFO  MetricsFacade registered.
-2024-02-01 10:56:17.998+0000 INFO  Register legacy Task Store/ Registry...
-2024-02-01 10:56:17.998+0000 INFO  Task Store/ Registry registered.
-2024-02-01 10:56:17.999+0000 INFO  Register legacy User Log Registry...
-2024-02-01 10:56:17.999+0000 INFO  User Log Registry registered.
-2024-02-01 10:56:18.160+0000 INFO  GDS compatibility: for Neo4j Settings 5.x -- available, for Neo4j Settings 4.4 -- not available, selected: Neo4j Settings 5.x
-2024-02-01 10:56:18.160+0000 INFO  GDS compatibility: for Neo4j 4.4 -- not available, for Neo4j 5.6 -- not available, for Neo4j 5.7 -- not available, for Neo4j 5.8 -- not available, for Neo4j 5.9 -- not available, for Neo4j 5.10 -- not available, for Neo4j 5.11 -- not available, for Neo4j 5.12 -- not available, for Neo4j 5.13 -- not available, for Neo4j 5.14 -- not available, for Neo4j 5.15 -- not available, for Neo4j 5.16 -- available, selected: Neo4j 5.16
-2024-02-01 10:56:20.375+0000 INFO  Default database 'neo4j' is created
-2024-02-01 10:56:30.344+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2024-02-01 10:56:30.346+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
-2024-02-01 10:56:30.949+0000 INFO  HTTP enabled on 0.0.0.0:7474.
-2024-02-01 10:56:30.949+0000 INFO  Remote interface available at http://localhost:7474/
-2024-02-01 10:56:30.951+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2024-02-01 10:56:30.952+0000 INFO  name: system
-2024-02-01 10:56:30.952+0000 INFO  creationDate: 2024-02-01T10:56:19.504Z
-2024-02-01 10:56:30.952+0000 INFO  Started.
+
+2024-02-18 08:34:52.796+0000 WARN  The 'db.tx_log.rotation.retention_policy' setting is overridden. Setting value changed from '2 days 2G' to '1G size'.
+2024-02-18 08:34:52.806+0000 INFO  Starting...
+2024-02-18 08:34:55.955+0000 INFO  ======== Neo4j 5.16.0 ========
+2024-02-18 08:34:55.988+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2024-02-18 08:34:56.041+0000 INFO  Progress tracking: enabled
+2024-02-18 08:34:56.042+0000 INFO  Memory usage guard: minimum estimate
+2024-02-18 08:34:56.047+0000 INFO  GDS license file: null
+2024-02-18 08:34:56.048+0000 INFO  GDS license state: unlicensed
+2024-02-18 08:34:56.056+0000 INFO  Register GraphDataScience...
+2024-02-18 08:34:56.077+0000 INFO  GraphDataScience registered.
+2024-02-18 08:34:56.077+0000 INFO  Register GraphDataScienceExtras...
+2024-02-18 08:34:56.078+0000 INFO  GraphDataScienceExtras registered.
+2024-02-18 08:34:56.079+0000 INFO  Register MetricsFacade...
+2024-02-18 08:34:56.080+0000 INFO  MetricsFacade registered.
+2024-02-18 08:34:56.081+0000 INFO  Register legacy Task Store/ Registry...
+2024-02-18 08:34:56.083+0000 INFO  Task Store/ Registry registered.
+2024-02-18 08:34:56.083+0000 INFO  Register legacy User Log Registry...
+2024-02-18 08:34:56.084+0000 INFO  User Log Registry registered.
+2024-02-18 08:34:56.395+0000 INFO  GDS compatibility: for Neo4j Settings 5.x -- available, for Neo4j Settings 4.4 -- not available, selected: Neo4j Settings 5.x
+2024-02-18 08:34:56.395+0000 INFO  GDS compatibility: for Neo4j 4.4 -- not available, for Neo4j 5.11 -- not available, for Neo4j 5.12 -- not available, for Neo4j 5.13 -- not available, for Neo4j 5.14 -- not available, for Neo4j 5.15 -- not available, for Neo4j 5.16 -- available, selected: Neo4j 5.16
+2024-02-18 08:34:59.916+0000 INFO  Default database 'neo4j' is created
+2024-02-18 08:35:17.506+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2024-02-18 08:35:17.508+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
+2024-02-18 08:35:18.547+0000 INFO  HTTP enabled on 0.0.0.0:7474.
+2024-02-18 08:35:18.548+0000 INFO  Remote interface available at http://localhost:7474/
+2024-02-18 08:35:18.552+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2024-02-18 08:35:18.552+0000 INFO  name: system
+2024-02-18 08:35:18.553+0000 INFO  creationDate: 2024-02-18T08:34:58.49Z
+2024-02-18 08:35:18.553+0000 INFO  Started.
 ```
 
 Don't worry about the following (possible) issues:
