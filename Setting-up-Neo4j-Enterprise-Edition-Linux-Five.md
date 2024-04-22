@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **5.19.0**
 
-**Last Update**: 2024/04/13 - Neo4j 5.19.0, GDS 2.6.5
+**Last Update**: 2024/04/22 - Java 17.0.11
 
 ## One - Location Location Location
 
@@ -49,7 +49,7 @@ In this step a subfolder **install** will be created and the following softwares
 
 What | Location
 ---- | --------
-Java JRE | [install/OpenJDK17U-jre_x64_linux_hotspot_17.0.10_7.tar.gz](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.9%2B9/OpenJDK17U-jre_x64_linux_hotspot_17.0.10_7.tar.gz)
+Java JRE | [install/OpenJDK17U-jre_x64_linux_hotspot_17.0.11_9.tar.gz](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.11%2B9/OpenJDK17U-jre_x64_linux_hotspot_17.0.11_9.tar.gz)
 Neo4j Enterprise Server | [install/neo4j-enterprise-5.19.0-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-5.19.0-unix.tar.gz)
 GDS library | [install/neo4j-graph-data-science-2.6.5.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.6.5.zip)
 
@@ -60,7 +60,7 @@ The instructions below will use a simple script to accomplish this. Note that th
 <user>@<machine>:~/neo4j$ ls -l install/
 ... 381137776 ... neo4j-enterprise-5.19.0-unix.tar.gz
 ...  51664569 ... neo4j-graph-data-science-2.6.5.zip
-...  46282029 ... OpenJDK17U-jre_x64_linux_hotspot_17.0.10_7.tar.gz
+...  46382823 ... OpenJDK17U-jre_x64_linux_hotspot_17.0.11_9.tar.gz
 ```
 
 Do check that the sizes match with yours !
@@ -71,13 +71,13 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
-+ tar -xzf install/OpenJDK17U-jre_x64_linux_hotspot_17.0.10_7.tar.gz
++ tar -xzf install/OpenJDK17U-jre_x64_linux_hotspot_17.0.11_9.tar.gz
 + tar -xzf install/neo4j-enterprise-5.19.0-unix.tar.gz
 + unzip -q install/neo4j-graph-data-science-2.6.5.zip -d install
 
 <user>@<machine>:~/neo4j$ ls -l
 ... install
-... jdk-17.0.10+7-jre
+... jdk-17.0.11+9-jre
 ... neo4j-enterprise-5.19.0
 ... scripts
 ```
@@ -149,7 +149,7 @@ We are going to be running the database in console mode. That means that the com
 ```
 <user>@<machine>:~/neo4j$ . ./scripts/environment.sh
 <user>@<machine>:~/neo4j$ echo $JAVA_HOME
-<yourlocation>/neo4j/jdk-17.0.10+7-jre
+<yourlocation>/neo4j/jdk-17.0.11+9-jre
 <user>@<machine>:~/neo4j$ neo4j-enterprise-5.19.0/bin/neo4j console
 Directories in use:
 home:         /home/<user>/neo4j-enterprise-5.19.0
