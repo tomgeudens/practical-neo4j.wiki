@@ -39,7 +39,7 @@ Do verify the sizes match up ...
 ...  587 ... download.sh
 ...  219 ... environment.sh
 ...  215 ... move.sh
-... 2919 ... settings.sh
+... 3104 ... settings.sh
 ...  248 ... unpack.sh
 ...  194 ... version.sh
 ```
@@ -93,7 +93,7 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 And verify that things match up ...
 ```
 <user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-5.20.0/plugins/
-...  2887492 ... apoc-5.19.0-core.jar
+...  2887492 ... apoc-5.20.0-core.jar
 ... 58520078 ... neo4j-graph-data-science-2.6.7.jar
 ...     2217 ... README.txt
 ```
@@ -108,7 +108,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 <user>@<machine>:~/neo4j$ sh -x scripts/settings.sh
 Changed password for user 'neo4j'. IMPORTANT: this change will only take effect if performed before the database is started for the first time.
 
-<user>@<machine>:~/neo4j$ tail -n 23 neo4j-enterprise-5.20.0/conf/neo4j.conf
+<user>@<machine>:~/neo4j$ tail -n 25 neo4j-enterprise-5.20.0/conf/neo4j.conf
 # Custom - Generic
 server.config.strict_validation.enabled=false
 # Custom - Metrics
@@ -132,6 +132,8 @@ dbms.memory.transaction.total.max=2000m
 db.memory.transaction.max=1g
 # Custom - Network Settings
 server.default_listen_address=0.0.0.0
+# no usage data collection please
+dbms.usage_report.enabled=false
 
 <user>@<machine>:~/neo4j$ cat neo4j-enterprise-5.20.0/conf/apoc.conf
 apoc.export.file.enabled=true
@@ -160,46 +162,45 @@ certificates: /home/<user>/neo4j-enterprise-5.20.0/certificates
 licenses:     /home/<user>/neo4j-enterprise-5.20.0/licenses
 run:          /home/<user>/neo4j-enterprise-5.20.0/run
 Starting Neo4j.
-2024-05-29 07:19:46.290+0000 INFO  Logging config in use: File '/home/<user>/neo4j-enterprise-5.20.0/conf/user-logs.xml'
-2024-05-29 07:19:46.301+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
+2024-05-29 08:31:44.375+0000 INFO  Logging config in use: File '/home/<user>/neo4j-enterprise-5.20.0/conf/user-logs.xml'
+2024-05-29 08:31:44.384+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
 
 
-2024-05-29 07:19:46.353+0000 INFO  Starting...
-2024-05-29 07:19:47.311+0000 INFO  Resolved endpoints with LIST{endpoints:'[localhost:5000]'} to '[localhost:5000]'
-2024-05-29 07:19:48.117+0000 INFO  ======== Neo4j 5.20.0 ========
-2024-05-29 07:19:48.135+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2024-05-29 07:19:48.161+0000 INFO  Progress tracking: enabled
-2024-05-29 07:19:48.162+0000 INFO  Memory usage guard: minimum estimate
-2024-05-29 07:19:48.164+0000 INFO  GDS license file: null
-2024-05-29 07:19:48.165+0000 INFO  GDS license state: unlicensed
-2024-05-29 07:19:48.169+0000 INFO  Register GraphDataScience...
-2024-05-29 07:19:48.180+0000 INFO  GraphDataScience registered.
-2024-05-29 07:19:48.180+0000 INFO  Register GraphDataScienceExtras...
-2024-05-29 07:19:48.180+0000 INFO  GraphDataScienceExtras registered.
-2024-05-29 07:19:48.181+0000 INFO  Register MetricsFacade...
-2024-05-29 07:19:48.181+0000 INFO  MetricsFacade registered.
-2024-05-29 07:19:48.182+0000 INFO  Register legacy Task Store/ Registry...
-2024-05-29 07:19:48.183+0000 INFO  Task Store/ Registry registered.
-2024-05-29 07:19:48.183+0000 INFO  Register legacy User Log Registry...
-2024-05-29 07:19:48.184+0000 INFO  User Log Registry registered.
-2024-05-29 07:19:48.285+0000 INFO  GDS compatibility: for Neo4j Settings 5.x -- available, for Neo4j Settings 4.4 -- not available, selected: Neo4j Settings 5.x
-2024-05-29 07:19:48.285+0000 INFO  GDS compatibility: for Neo4j 4.4 -- not available, for Neo4j 5.11 -- not available, for Neo4j 5.12 -- not available, for Neo4j 5.13 -- not available, for Neo4j 5.14 -- not available, for Neo4j 5.15 -- not available, for Neo4j 5.16 -- not available, for Neo4j 5.17 -- not available, for Neo4j 5.18 -- not available, for Neo4j 5.19 -- not available, for Neo4j 5.20 -- available, selected: Neo4j 5.20
-2024-05-29 07:19:48.531+0000 INFO  Resolved endpoints with LIST{endpoints:'[localhost:5000]'} to '[localhost:5000]'
-2024-05-29 07:19:50.294+0000 INFO  Default database 'neo4j' is created
-2024-05-29 07:19:58.501+0000 INFO  Notify listeners for DB 'system' with new enrichment mode: OFF
-2024-05-29 07:19:58.502+0000 INFO  Notify listeners for DB 'neo4j' with new enrichment mode: OFF
-2024-05-29 07:19:58.536+0000 INFO  Anonymous Usage Data is being sent to Neo4j, see https://neo4j.com/docs/usage_data/
-2024-05-29 07:19:58.542+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2024-05-29 07:19:58.545+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
-2024-05-29 07:19:58.573+0000 INFO  Notify listeners for DB 'neo4j' with new enrichment mode: OFF
-2024-05-29 07:19:58.616+0000 INFO  Notify listeners for DB 'neo4j' with new enrichment mode: OFF
-2024-05-29 07:19:58.618+0000 INFO  Notify listeners for DB 'neo4j' with new enrichment mode: OFF
-2024-05-29 07:19:59.173+0000 INFO  HTTP enabled on 0.0.0.0:7474.
-2024-05-29 07:19:59.174+0000 INFO  Remote interface available at http://localhost:7474/
-2024-05-29 07:19:59.177+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2024-05-29 07:19:59.177+0000 INFO  name: system
-2024-05-29 07:19:59.177+0000 INFO  creationDate: 2024-05-29T09:19:49.529+02:00
-2024-05-29 07:19:59.177+0000 INFO  Started.
+2024-05-29 08:31:44.426+0000 INFO  Starting...
+2024-05-29 08:31:45.414+0000 INFO  Resolved endpoints with LIST{endpoints:'[localhost:5000]'} to '[localhost:5000]'
+2024-05-29 08:31:46.304+0000 INFO  ======== Neo4j 5.20.0 ========
+2024-05-29 08:31:46.321+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2024-05-29 08:31:46.347+0000 INFO  Progress tracking: enabled
+2024-05-29 08:31:46.348+0000 INFO  Memory usage guard: minimum estimate
+2024-05-29 08:31:46.351+0000 INFO  GDS license file: null
+2024-05-29 08:31:46.352+0000 INFO  GDS license state: unlicensed
+2024-05-29 08:31:46.355+0000 INFO  Register GraphDataScience...
+2024-05-29 08:31:46.364+0000 INFO  GraphDataScience registered.
+2024-05-29 08:31:46.364+0000 INFO  Register GraphDataScienceExtras...
+2024-05-29 08:31:46.365+0000 INFO  GraphDataScienceExtras registered.
+2024-05-29 08:31:46.365+0000 INFO  Register MetricsFacade...
+2024-05-29 08:31:46.366+0000 INFO  MetricsFacade registered.
+2024-05-29 08:31:46.366+0000 INFO  Register legacy Task Store/ Registry...
+2024-05-29 08:31:46.367+0000 INFO  Task Store/ Registry registered.
+2024-05-29 08:31:46.368+0000 INFO  Register legacy User Log Registry...
+2024-05-29 08:31:46.368+0000 INFO  User Log Registry registered.
+2024-05-29 08:31:46.484+0000 INFO  GDS compatibility: for Neo4j Settings 5.x -- available, for Neo4j Settings 4.4 -- not available, selected: Neo4j Settings 5.x
+2024-05-29 08:31:46.484+0000 INFO  GDS compatibility: for Neo4j 4.4 -- not available, for Neo4j 5.11 -- not available, for Neo4j 5.12 -- not available, for Neo4j 5.13 -- not available, for Neo4j 5.14 -- not available, for Neo4j 5.15 -- not available, for Neo4j 5.16 -- not available, for Neo4j 5.17 -- not available, for Neo4j 5.18 -- not available, for Neo4j 5.19 -- not available, for Neo4j 5.20 -- available, selected: Neo4j 5.20
+2024-05-29 08:31:46.734+0000 INFO  Resolved endpoints with LIST{endpoints:'[localhost:5000]'} to '[localhost:5000]'
+2024-05-29 08:31:48.568+0000 INFO  Default database 'neo4j' is created
+2024-05-29 08:31:56.867+0000 INFO  Notify listeners for DB 'system' with new enrichment mode: OFF
+2024-05-29 08:31:56.868+0000 INFO  Notify listeners for DB 'neo4j' with new enrichment mode: OFF
+2024-05-29 08:31:56.908+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2024-05-29 08:31:56.910+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
+2024-05-29 08:31:56.939+0000 INFO  Notify listeners for DB 'neo4j' with new enrichment mode: OFF
+2024-05-29 08:31:56.984+0000 INFO  Notify listeners for DB 'neo4j' with new enrichment mode: OFF
+2024-05-29 08:31:56.987+0000 INFO  Notify listeners for DB 'neo4j' with new enrichment mode: OFF
+2024-05-29 08:31:57.538+0000 INFO  HTTP enabled on 0.0.0.0:7474.
+2024-05-29 08:31:57.539+0000 INFO  Remote interface available at http://localhost:7474/
+2024-05-29 08:31:57.542+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2024-05-29 08:31:57.542+0000 INFO  name: system
+2024-05-29 08:31:57.542+0000 INFO  creationDate: 2024-05-29T10:31:47.774+02:00
+2024-05-29 08:31:57.542+0000 INFO  Started.
 ```
 
 Don't worry about the following (possible) issues:

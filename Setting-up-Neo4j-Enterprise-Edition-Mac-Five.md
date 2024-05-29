@@ -1,8 +1,8 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **5.19.0**
+**Version**: this document is current for version **5.20.0**
 
-**Last Update**: 2024/05/20 - Neo4j 5.19.0, GDS 2.6.5, Java 17.0.11
+**Last Update**: 2024/05/29 - Neo4j 5.20.0, GDS 2.6.7
 
 **Important** : All of the below is executed in the Terminal app !
 
@@ -41,7 +41,7 @@ Do verify the sizes match up ...
 ...  592 ... download.sh
 ...  233 ... environment.sh
 ...  215 ... move.sh
-... 2842 ... settings.sh
+... 3118 ... settings.sh
 ...  246 ... unpack.sh
 ...  194 ... version.sh
 ```
@@ -52,8 +52,8 @@ In this step a subfolder **install** will be created and the following softwares
 What | Location
 ---- | --------
 Java JRE | [install/OpenJDK17U-jre_x64_mac_hotspot_17.0.11_9.tar.gz](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.11%2B9/OpenJDK17U-jre_x64_mac_hotspot_17.0.11_9.tar.gz)
-Neo4j Enterprise Server | [install/neo4j-enterprise-5.19.0-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-5.19.0-unix.tar.gz)
-GDS library | [install/neo4j-graph-data-science-2.6.5.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.6.5.zip)
+Neo4j Enterprise Server | [install/neo4j-enterprise-5.20.0-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-5.20.0-unix.tar.gz)
+GDS library | [install/neo4j-graph-data-science-2.6.7.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.6.7.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -61,8 +61,8 @@ The instructions below will use a simple script to accomplish this. Note that th
 <machine>:neo4j <user>$ sh -x scripts/download.sh
 <machine>:neo4j <user>$ ls -l install/
 ...   37809734 ... OpenJDK17U-jre_x64_mac_hotspot_17.0.11_9.tar.gz
-...  381137776 ... neo4j-enterprise-5.19.0-unix.tar.gz
-...   51664569 ... neo4j-graph-data-science-2.6.5.zip
+...  374718725 ... neo4j-enterprise-5.20.0-unix.tar.gz
+...   51828976 ... neo4j-graph-data-science-2.6.7.zip
 ```
 
 Do check that the sizes match with yours !
@@ -74,13 +74,13 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 ```
 <machine>:neo4j <user>$ sh -x scripts/unpack.sh
 + tar -xzf install/OpenJDK17U-jre_x64_mac_hotspot_17.0.11_9.tar.gz
-+ tar -xzf install/neo4j-enterprise-5.19.0-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-2.6.5.zip -d install
++ tar -xzf install/neo4j-enterprise-5.20.0-unix.tar.gz
++ unzip -q install/neo4j-graph-data-science-2.6.7.zip -d install
 
 <machine>:neo4j <user>$ ls -l
 ... install
 ... jdk-17.0.9+9-jre
-... neo4j-enterprise-5.19.0
+... neo4j-enterprise-5.20.0
 ... scripts
 ```
 
@@ -89,15 +89,15 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 
 ```
 <machine>:neo4j <user>$ sh -x scripts/move.sh
-+ mv neo4j-enterprise-5.19.0/labs/apoc-5.19.0-core.jar neo4j-enterprise-5.19.0/plugins
-+ mv install/neo4j-graph-data-science-2.6.5.jar neo4j-enterprise-5.19.0/plugins
++ mv neo4j-enterprise-5.20.0/labs/apoc-5.20.0-core.jar neo4j-enterprise-5.20.0/plugins
++ mv install/neo4j-graph-data-science-2.6.7.jar neo4j-enterprise-5.20.0/plugins
 ```
 And verify that things match up ...
 ```
-<machine>:neo4j <user>$ ls -l neo4j-enterprise-5.19.0/plugins/
+<machine>:neo4j <user>$ ls -l neo4j-enterprise-5.20.0/plugins/
 ...      2217 ... README.txt
-...   2885876 ... apoc-5.19.0-core.jar
-...  58314528 ... neo4j-graph-data-science-2.6.5.jar
+...   2887492 ... apoc-5.20.0-core.jar
+...  58520078 ... neo4j-graph-data-science-2.6.7.jar
 ```
 
 With that done, it’s time for some basic customization ...
@@ -109,7 +109,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 <machine>:neo4j <user>$ sh -x scripts/settings.sh
 Changed password for user 'neo4j'. IMPORTANT: this change will only take effect if performed before the database is started for the first time.
 
-<machine>:neo4j <user>$ tail -n 25 neo4j-enterprise-5.19.0/conf/neo4j.conf
+<machine>:neo4j <user>$ tail -n 25 neo4j-enterprise-5.20.0/conf/neo4j.conf
 # Custom - Generic
 server.config.strict_validation.enabled=false
 # Custom - Metrics
@@ -133,10 +133,10 @@ dbms.memory.transaction.total.max=2000m
 db.memory.transaction.max=1g
 # Custom - Network Settings
 server.default_listen_address=0.0.0.0
-# Custom - Transaction Log
-db.tx_log.rotation.retention_policy=1G size
+# no usage data collection please
+dbms.usage_report.enabled=false
 
-<machine>:neo4j <user>$ cat neo4j-enterprise-5.19.0/conf/apoc.conf 
+<machine>:neo4j <user>$ cat neo4j-enterprise-5.20.0/conf/apoc.conf 
 apoc.export.file.enabled=true
 apoc.import.file.enabled=true
 apoc.import.file.use_neo4j_config=true
@@ -151,68 +151,57 @@ We are going to be running the database in console mode. That means that the com
 <machine>:neo4j <user>$ . ./scripts/environment.sh
 <machine>:neo4j <user>$ echo $JAVA_HOME
 <yourlocation>/neo4j/jdk-17.0.11+9-jre/Contents/Home
-<machine>:neo4j <user>$ neo4j-enterprise-5.19.0/bin/neo4j console
-Validating Neo4j configuration: <yourlocation>/neo4j/neo4j-enterprise-5.19.0/conf/neo4j.conf
-1 issue found.
-Warning: The 'db.tx_log.rotation.retention_policy' setting is overridden. Setting value changed from '2 days 2G' to '1G size'.
-
-Validating user Log4j configuration: <yourlocation>/neo4j/neo4j-enterprise-5.19.0/conf/user-logs.xml
-No issues found.
-
-Validating server Log4j configuration: <yourlocation>/neo4j/neo4j-enterprise-5.19.0/conf/server-logs.xml
-No issues found.
-
-Configuration file validation successful (with warnings).
+<machine>:neo4j <user>$ neo4j-enterprise-5.20.0/bin/neo4j console
 Directories in use:
-home:         <yourlocation>/neo4j/neo4j-enterprise-5.19.0
-config:       <yourlocation>/neo4j/neo4j-enterprise-5.19.0/conf
-logs:         <yourlocation>/neo4j/neo4j-enterprise-5.19.0/logs
-plugins:      <yourlocation>/neo4j/neo4j-enterprise-5.19.0/plugins
-import:       <yourlocation>/neo4j/neo4j-enterprise-5.19.0/import
-data:         <yourlocation>/neo4j/neo4j-enterprise-5.19.0/data
-certificates: <yourlocation>/neo4j/neo4j-enterprise-5.19.0/certificates
-licenses:     <yourlocation>/neo4j/neo4j-enterprise-5.19.0/licenses
-run:          <yourlocation>/neo4j/neo4j-enterprise-5.19.0/run
+home:         <yourlocation>/neo4j/neo4j-enterprise-5.20.0
+config:       <yourlocation>/neo4j/neo4j-enterprise-5.20.0/conf
+logs:         <yourlocation>/neo4j/neo4j-enterprise-5.20.0/logs
+plugins:      <yourlocation>/neo4j/neo4j-enterprise-5.20.0/plugins
+import:       <yourlocation>/neo4j/neo4j-enterprise-5.20.0/import
+data:         <yourlocation>/neo4j/neo4j-enterprise-5.20.0/data
+certificates: <yourlocation>/neo4j/neo4j-enterprise-5.20.0/certificates
+licenses:     <yourlocation>/neo4j/neo4j-enterprise-5.20.0/licenses
+run:          <yourlocation>/neo4j/neo4j-enterprise-5.20.0/run
 Starting Neo4j.
-2024-05-20 07:01:22.892+0000 INFO  Logging config in use: File '<yourlocation>/neo4j/neo4j-enterprise-5.19.0/conf/user-logs.xml'
-2024-05-20 07:01:22.907+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
+2024-05-29 08:01:39.636+0000 INFO  Logging config in use: File '<yourlocation>/neo4j/neo4j-enterprise-5.20.0/conf/user-logs.xml'
+2024-05-29 08:01:39.648+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
 
-2024-05-20 07:01:22.984+0000 WARN  The 'db.tx_log.rotation.retention_policy' setting is overridden. Setting value changed from '2 days 2G' to '1G size'.
-2024-05-20 07:01:22.987+0000 INFO  Starting...
-2024-05-20 07:01:23.919+0000 INFO  Resolved endpoints with LIST{endpoints:'[localhost:5000]'} to '[localhost:5000]'
-2024-05-20 07:01:25.699+0000 INFO  ======== Neo4j 5.19.0 ========
-2024-05-20 07:01:25.724+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2024-05-20 07:01:25.763+0000 INFO  Progress tracking: enabled
-2024-05-20 07:01:25.763+0000 INFO  Memory usage guard: minimum estimate
-2024-05-20 07:01:25.768+0000 INFO  GDS license file: null
-2024-05-20 07:01:25.769+0000 INFO  GDS license state: unlicensed
-2024-05-20 07:01:25.779+0000 INFO  Register GraphDataScience...
-2024-05-20 07:01:25.799+0000 INFO  GraphDataScience registered.
-2024-05-20 07:01:25.800+0000 INFO  Register GraphDataScienceExtras...
-2024-05-20 07:01:25.800+0000 INFO  GraphDataScienceExtras registered.
-2024-05-20 07:01:25.800+0000 INFO  Register MetricsFacade...
-2024-05-20 07:01:25.801+0000 INFO  MetricsFacade registered.
-2024-05-20 07:01:25.801+0000 INFO  Register legacy Task Store/ Registry...
-2024-05-20 07:01:25.802+0000 INFO  Task Store/ Registry registered.
-2024-05-20 07:01:25.802+0000 INFO  Register legacy User Log Registry...
-2024-05-20 07:01:25.802+0000 INFO  User Log Registry registered.
-2024-05-20 07:01:25.948+0000 INFO  GDS compatibility: for Neo4j Settings 5.x -- available, for Neo4j Settings 4.4 -- not available, selected: Neo4j Settings 5.x
-2024-05-20 07:01:25.948+0000 INFO  GDS compatibility: for Neo4j 4.4 -- not available, for Neo4j 5.11 -- not available, for Neo4j 5.12 -- not available, for Neo4j 5.13 -- not available, for Neo4j 5.14 -- not available, for Neo4j 5.15 -- not available, for Neo4j 5.16 -- not available, for Neo4j 5.17 -- not available, for Neo4j 5.18 -- not available, for Neo4j 5.19 -- available, selected: Neo4j 5.19
-2024-05-20 07:01:26.129+0000 INFO  Resolved endpoints with LIST{endpoints:'[localhost:5000]'} to '[localhost:5000]'
-2024-05-20 07:01:29.031+0000 INFO  Default database 'neo4j' is created
-2024-05-20 07:01:42.320+0000 INFO  Notify listeners for DB 'system' with new enrichment mode: OFF
-2024-05-20 07:01:42.320+0000 INFO  Notify listeners for DB 'neo4j' with new enrichment mode: OFF
-2024-05-20 07:01:42.385+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2024-05-20 07:01:42.387+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
-2024-05-20 07:01:42.402+0000 INFO  Notify listeners for DB 'neo4j' with new enrichment mode: OFF
-2024-05-20 07:01:42.444+0000 INFO  Notify listeners for DB 'neo4j' with new enrichment mode: OFF
-2024-05-20 07:01:42.447+0000 INFO  Notify listeners for DB 'neo4j' with new enrichment mode: OFF
-2024-05-20 07:01:43.870+0000 INFO  HTTP enabled on 0.0.0.0:7474.
-2024-05-20 07:01:43.870+0000 INFO  Remote interface available at http://localhost:7474/
-2024-05-20 07:01:43.875+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2024-05-20 07:01:43.875+0000 INFO  name: system
-2024-05-20 07:01:43.875+0000 INFO  creationDate: 2024-05-20T09:01:27.833+02:00
-2024-05-20 07:01:43.875+0000 INFO  Started.
+
+2024-05-29 08:01:39.721+0000 INFO  Starting...
+2024-05-29 08:01:41.101+0000 INFO  Resolved endpoints with LIST{endpoints:'[localhost:5000]'} to '[localhost:5000]'
+2024-05-29 08:01:42.440+0000 INFO  ======== Neo4j 5.20.0 ========
+2024-05-29 08:01:42.469+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2024-05-29 08:01:42.526+0000 INFO  Progress tracking: enabled
+2024-05-29 08:01:42.527+0000 INFO  Memory usage guard: minimum estimate
+2024-05-29 08:01:42.532+0000 INFO  GDS license file: null
+2024-05-29 08:01:42.533+0000 INFO  GDS license state: unlicensed
+2024-05-29 08:01:42.540+0000 INFO  Register GraphDataScience...
+2024-05-29 08:01:42.568+0000 INFO  GraphDataScience registered.
+2024-05-29 08:01:42.568+0000 INFO  Register GraphDataScienceExtras...
+2024-05-29 08:01:42.569+0000 INFO  GraphDataScienceExtras registered.
+2024-05-29 08:01:42.569+0000 INFO  Register MetricsFacade...
+2024-05-29 08:01:42.570+0000 INFO  MetricsFacade registered.
+2024-05-29 08:01:42.571+0000 INFO  Register legacy Task Store/ Registry...
+2024-05-29 08:01:42.572+0000 INFO  Task Store/ Registry registered.
+2024-05-29 08:01:42.572+0000 INFO  Register legacy User Log Registry...
+2024-05-29 08:01:42.572+0000 INFO  User Log Registry registered.
+2024-05-29 08:01:42.840+0000 INFO  GDS compatibility: for Neo4j Settings 5.x -- available, for Neo4j Settings 4.4 -- not available, selected: Neo4j Settings 5.x
+2024-05-29 08:01:42.841+0000 INFO  GDS compatibility: for Neo4j 4.4 -- not available, for Neo4j 5.11 -- not available, for Neo4j 5.12 -- not available, for Neo4j 5.13 -- not available, for Neo4j 5.14 -- not available, for Neo4j 5.15 -- not available, for Neo4j 5.16 -- not available, for Neo4j 5.17 -- not available, for Neo4j 5.18 -- not available, for Neo4j 5.19 -- not available, for Neo4j 5.20 -- available, selected: Neo4j 5.20
+2024-05-29 08:01:43.030+0000 INFO  Resolved endpoints with LIST{endpoints:'[localhost:5000]'} to '[localhost:5000]'
+2024-05-29 08:01:46.854+0000 INFO  Default database 'neo4j' is created
+2024-05-29 08:01:59.636+0000 INFO  Notify listeners for DB 'system' with new enrichment mode: OFF
+2024-05-29 08:01:59.637+0000 INFO  Notify listeners for DB 'neo4j' with new enrichment mode: OFF
+2024-05-29 08:01:59.683+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2024-05-29 08:01:59.685+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
+2024-05-29 08:01:59.726+0000 INFO  Notify listeners for DB 'neo4j' with new enrichment mode: OFF
+2024-05-29 08:01:59.770+0000 INFO  Notify listeners for DB 'neo4j' with new enrichment mode: OFF
+2024-05-29 08:01:59.773+0000 INFO  Notify listeners for DB 'neo4j' with new enrichment mode: OFF
+2024-05-29 08:02:00.585+0000 INFO  HTTP enabled on 0.0.0.0:7474.
+2024-05-29 08:02:00.586+0000 INFO  Remote interface available at http://localhost:7474/
+2024-05-29 08:02:00.592+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2024-05-29 08:02:00.592+0000 INFO  name: system
+2024-05-29 08:02:00.592+0000 INFO  creationDate: 2024-05-29T10:01:45.696+02:00
+2024-05-29 08:02:00.592+0000 INFO  Started.
 ```
 
 Don't worry about the following (possible) issues:
@@ -257,5 +246,5 @@ Whereas **Setup** and **Installation** are only executed once, this one is repea
 
 ```
 . ./scripts/environment.sh
-neo4j-enterprise-5.19.0/bin/neo4j console
+neo4j-enterprise-5.20.0/bin/neo4j console
 ```
