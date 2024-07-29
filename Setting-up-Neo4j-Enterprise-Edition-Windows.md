@@ -243,6 +243,8 @@ SLF4J(W): See https://www.slf4j.org/codes.html#ignoredBindings for an explanatio
 2024-07-29 17:03:44.855+0200 INFO  Started.
 ```
 
+The SLF4J(W) is a known warning that can be ignored.
+
 **Enjoy!**
 
 Note that a CTRL-C will stop the database and that you **obviously** only have to repeat this final step to start the database again!
