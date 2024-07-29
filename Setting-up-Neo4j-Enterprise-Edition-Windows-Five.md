@@ -1,10 +1,10 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **5.21.2**
+**Version**: this document is current for version **5.22.0**
 
-**Last Update**: 2024/07/25 - Neo4j 5.21.2, Java 17.0.12
+**Last Update**: 2024/07/29 - Neo4j 5.22.0, Java 17.0.12
 
-**Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.4.3](https://github.com/PowerShell/PowerShell/releases/download/v7.4.3/PowerShell-7.4.3-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 5 and up is usually fine).
+**Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.4.4](https://github.com/PowerShell/PowerShell/releases/download/v7.4.4/PowerShell-7.4.4-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 5 and up is usually fine).
 
 ## One - Location Location Location
 
@@ -14,7 +14,7 @@ This document will assume everything (software, installation, database) is going
 PS C:\Users\Your User> $PSVersionTable
 Name                           Value
 ----                           -----
-PSVersion                      7.4.3
+PSVersion                      7.4.4
 ...
 PS C:\Users\Your User> cd .\Documents\
 PS C:\Users\Your User\Documents> mkdir neo4j
@@ -25,26 +25,26 @@ PS C:\Users\Your User\Documents\neo4j>
 ```
 
 Right, so setting the execution policy will allow you to excute scripts (this is sometimes blocked). And these are the scripts we are going to download and execute :
-* [version.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/version.ps1)
 * [download.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/download.ps1)
 * [functions.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/functions.ps1)
-* [unpack.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/unpack.ps1)
 * [move.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/move.ps1)
+* [set-environment-vars.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/set-environment-vars.ps1)
 * [settings.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/settings.ps1)
+* [shared-vars.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/shared-vars.ps1)
 * [start.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/start.ps1)
-* [environment.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/environment.ps1)
+* [unpack.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/unpack.ps1)
+* [version.ps1](https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/version.ps1)
 ```
 PS C:\Users\Your User\Documents\neo4j> $WebClient = New-Object System.Net.WebClient
-PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/version.ps1", (Get-Location).Path + "\scripts\version.ps1")
 PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/download.ps1", (Get-Location).Path + "\scripts\download.ps1")
 PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/functions.ps1", (Get-Location).Path + "\scripts\functions.ps1")
-PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/shared-vars.ps1", (Get-Location).Path + "\scripts\shared-vars.ps1")
-PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/set-environment-vars.ps1", (Get-Location).Path + "\scripts\set-environment-vars.ps1")
-PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/unpack.ps1", (Get-Location).Path + "\scripts\unpack.ps1")
 PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/move.ps1", (Get-Location).Path + "\scripts\move.ps1")
+PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/set-environment-vars.ps1", (Get-Location).Path + "\scripts\set-environment-vars.ps1")
 PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/settings.ps1", (Get-Location).Path + "\scripts\settings.ps1")
+PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/shared-vars.ps1", (Get-Location).Path + "\scripts\shared-vars.ps1")
 PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/start.ps1", (Get-Location).Path + "\scripts\start.ps1")
-PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/environment.ps1", (Get-Location).Path + "\scripts\environment.ps1")
+PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/unpack.ps1", (Get-Location).Path + "\scripts\unpack.ps1")
+PS C:\Users\Your User\Documents\neo4j> $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/version.ps1", (Get-Location).Path + "\scripts\version.ps1")
 ```
 
 Do verify the sizes match up ...
@@ -54,11 +54,10 @@ PS C:\Users\Your User\Documents\neo4j> dir .\scripts\
 ... Length Name
 ... ------ ----
 ...   1549 download.ps1
-...    346 environment.ps1
 ...   6414 functions.ps1
 ...   1337 move.ps1
 ...    365 set-environment-vars.ps1
-...   2603 settings.ps1
+...   2605 settings.ps1
 ...    312 shared-vars.ps1
 ...    431 start.ps1
 ...   1507 unpack.ps1
@@ -77,8 +76,8 @@ In this step a subfolder **install** will be created and the following softwares
 What | Location
 ---- | --------
 Java JRE | [install/OpenJDK17U-jre_x64_windows_hotspot_17.0.12_7.zip](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.12%2B7/OpenJDK17U-jre_x64_windows_hotspot_17.0.12_7.zip)
-Neo4j Enterprise Server | [install/neo4j-enterprise-5.21.2-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-5.21.2-windows.zip)
-GDS library | [install/neo4j-graph-data-science-2.7.0.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.7.0.zip)
+Neo4j Enterprise Server | [install/neo4j-enterprise-5.22.0-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-5.22.0-windows.zip)
+GDS library | [install/neo4j-graph-data-science-2.8.0.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.8.0.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -87,9 +86,9 @@ PS C:\Users\Your User\Documents\neo4j> .\scripts\download.ps1
 Setting the versions ... Done!
 Downloading - there is no progress indicator! Please be patient!
 Creating 'install' folder ... Done!
-Downloading neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-5.21.2-windows.zip  ... Done!
+Downloading neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-5.22.0-windows.zip  ... Done!
 Downloading jre to: C:\Users\Your User\Documents\neo4j\install\OpenJDK17U-jre_x64_windows_hotspot_17.0.12_7.zip  ... Done!
-Downloading gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-2.7.0.zip  ... Done!
+Downloading gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-2.8.0.zip  ... Done!
 
 Downloading Complete
 ```
@@ -101,8 +100,8 @@ PS C:\Users\Your User\Documents\neo4j> dir .\install\
 
 ...    Length Name
 ...    ------ ----
-... 409767507 neo4j-enterprise-5.21.2-windows.zip
-...  51647151 neo4j-graph-data-science-2.7.0.zip
+... 409420710 neo4j-enterprise-5.22.0-windows.zip
+...  52046375 neo4j-graph-data-science-2.8.0.zip
 ...  43308780 OpenJDK17U-jre_x64_windows_hotspot_17.0.12_7.zip
 ```
 
@@ -130,8 +129,8 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 PS C:\Users\Your User\Documents\neo4j> .\scripts\move.ps1
 Moving the plugins...
 Setting the versions ... Done!
-Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.21.2\plugins  ... Done!
-Moving apoc-core to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.21.2\plugins  ... Done!
+Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.22.0\plugins  ... Done!
+Moving apoc-core to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.22.0\plugins  ... Done!
 
 Moving Complete
 ```
@@ -139,12 +138,12 @@ Moving Complete
 Do check that the sizes match with yours !
 
 ```
-PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-5.21.2\plugins\
+PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-5.22.0\plugins\
 
 ...   Length Name
 ...   ------ ----
-...  2888126 apoc-5.21.2-core.jar
-... 58324713 neo4j-graph-data-science-2.7.0.jar
+...  2889049 apoc-5.22.0-core.jar
+... 58768376 neo4j-graph-data-science-2.8.0.jar
 ...     2266 README.txt
 ```
 
@@ -158,7 +157,7 @@ Changing Settings...
 Setting the versions ... Done!
 Setting the versions ... Done!
 Setting Java Environment for this session ... Done!
-Adding config to  C:\Users\tomge\Documents\neo4j\neo4j-enterprise-5.21.2\conf\neo4j.conf
+Adding config to  C:\Users\tomge\Documents\neo4j\neo4j-enterprise-5.22.0\conf\neo4j.conf
          * # Custom - Generic
          * server.config.strict_validation.enabled=false
          *
@@ -191,9 +190,9 @@ Adding config to  C:\Users\tomge\Documents\neo4j\neo4j-enterprise-5.21.2\conf\ne
          * dbms.usage_report.enabled=false
          *
          * # Custom - Transaction Log
-         * db.tx_log.rotation.retention_policy=1G size
+         * # db.tx_log.rotation.retention_policy=1G size
 Done!
-Adding config to  C:\Users\tomge\Documents\neo4j\neo4j-enterprise-5.21.2\conf\apoc.conf
+Adding config to  C:\Users\tomge\Documents\neo4j\neo4j-enterprise-5.22.0\conf\apoc.conf
          * apoc.export.file.enabled=true
          * apoc.import.file.enabled=true
          * apoc.import.file.use_neo4j_config=true
@@ -220,58 +219,59 @@ Setting Java Environment for this session ... Done!
 Importing Neo4j Modules ... Done!
 
 Directories in use:
-home:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.21.2
-config:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.21.2\conf
-logs:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.21.2\logs
-plugins:      C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.21.2\plugins
-import:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.21.2\import
-data:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.21.2\data
-certificates: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.21.2\certificates
-licenses:     C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.21.2\licenses
-run:          C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.21.2\run
+home:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.22.0
+config:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.22.0\conf
+logs:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.22.0\logs
+plugins:      C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.22.0\plugins
+import:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.22.0\import
+data:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.22.0\data
+certificates: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.22.0\certificates
+licenses:     C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.22.0\licenses
+run:          C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.22.0\run
 Starting Neo4j.
-2024-07-25 07:22:54.693+0000 INFO  Logging config in use: File 'C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.21.2\conf\user-logs.xml'
-2024-07-25 07:22:54.706+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
+2024-07-29 18:03:58.808+0000 INFO  Logging config in use: File 'C:\Users\Your User\Documents\neo4j\neo4j-enterprise-5.22.0\conf\user-logs.xml'
+2024-07-29 18:03:58.816+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
 
-2024-07-25 07:22:54.729+0000 INFO  Starting...
-2024-07-25 07:22:56.786+0000 INFO  ======== Neo4j 5.21.2 ========
-2024-07-25 07:22:56.802+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2024-07-25 07:22:56.837+0000 INFO  GDS license file: null
-2024-07-25 07:22:56.838+0000 INFO  GDS license state: unlicensed
-2024-07-25 07:22:56.839+0000 INFO  Prometheus: disabled
-2024-07-25 07:22:56.840+0000 INFO  Server metrics filter: [*]
-2024-07-25 07:22:56.843+0000 INFO  Progress tracking: enabled
-2024-07-25 07:22:56.844+0000 INFO  Memory usage guard: minimum estimate
-2024-07-25 07:22:56.845+0000 INFO  Building Graph Data Science extension...
-2024-07-25 07:22:56.847+0000 INFO  Register Graph Data Science...
-2024-07-25 07:22:56.848+0000 INFO  Graph Data Science registered.
-2024-07-25 07:22:56.848+0000 INFO  Register Metrics Facade...
-2024-07-25 07:22:56.848+0000 INFO  Metrics Facade registered.
-2024-07-25 07:22:56.848+0000 INFO  Register Model Catalog...
-2024-07-25 07:22:56.849+0000 INFO  Model Catalog registered.
-2024-07-25 07:22:56.849+0000 INFO  Register Task Registry Factory...
-2024-07-25 07:22:56.849+0000 INFO  Task Registry Factory registered.
-2024-07-25 07:22:56.849+0000 INFO  Register Task Store...
-2024-07-25 07:22:56.850+0000 INFO  Task Store registered.
-2024-07-25 07:22:56.850+0000 INFO  Register User Log Registry Factory...
-2024-07-25 07:22:56.850+0000 INFO  User Log Registry Factory registered.
-2024-07-25 07:22:56.850+0000 INFO  Graph Data Science extension built.
-2024-07-25 07:22:56.850+0000 INFO  Building Graph Data Science Extras extension...
-2024-07-25 07:22:56.851+0000 INFO  Register Graph Data Science Extras...
-2024-07-25 07:22:56.851+0000 INFO  Graph Data Science Extras registered.
-2024-07-25 07:22:56.851+0000 INFO  Graph Data Science Extras extension built.
-2024-07-25 07:22:57.006+0000 INFO  GDS compatibility: for Neo4j 5.15 -- not available, for Neo4j 5.16 -- not available, for Neo4j 5.17 -- not available, for Neo4j 5.18 -- not available, for Neo4j 5.19 -- not available, for Neo4j 5.20 -- not available, for Neo4j 5.21 -- available, selected: Neo4j 5.21
-2024-07-25 07:22:57.293+0000 INFO  Resolved endpoints with LIST{endpoints:'[localhost:5000]'} to '[localhost:5000]'
-2024-07-25 07:22:57.985+0000 INFO  Resolved endpoints with LIST{endpoints:'[localhost:5000]'} to '[localhost:5000]'
-2024-07-25 07:22:59.151+0000 INFO  Default database 'neo4j' is created
-2024-07-25 07:23:07.160+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2024-07-25 07:23:07.161+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
-2024-07-25 07:23:07.787+0000 INFO  HTTP enabled on 0.0.0.0:7474.
-2024-07-25 07:23:07.788+0000 INFO  Remote interface available at http://localhost:7474/
-2024-07-25 07:23:07.790+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2024-07-25 07:23:07.790+0000 INFO  name: system
-2024-07-25 07:23:07.790+0000 INFO  creationDate: 2024-07-25T09:22:58.425+02:00
-2024-07-25 07:23:07.790+0000 INFO  Started.
+
+2024-07-29 18:03:58.834+0000 INFO  Starting...
+2024-07-29 18:04:00.747+0000 INFO  ======== Neo4j 5.22.0 ========
+2024-07-29 18:04:00.762+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2024-07-29 18:04:00.802+0000 INFO  GDS license file: null
+2024-07-29 18:04:00.803+0000 INFO  GDS license state: unlicensed
+2024-07-29 18:04:00.804+0000 INFO  Prometheus: disabled
+2024-07-29 18:04:00.804+0000 INFO  Server metrics filter: [*]
+2024-07-29 18:04:00.808+0000 INFO  Progress tracking: enabled
+2024-07-29 18:04:00.808+0000 INFO  Memory usage guard: minimum estimate
+2024-07-29 18:04:00.810+0000 INFO  Building Graph Data Science extension...
+2024-07-29 18:04:00.812+0000 INFO  Register Graph Data Science...
+2024-07-29 18:04:00.813+0000 INFO  Graph Data Science registered.
+2024-07-29 18:04:00.813+0000 INFO  Register Metrics Facade...
+2024-07-29 18:04:00.813+0000 INFO  Metrics Facade registered.
+2024-07-29 18:04:00.814+0000 INFO  Register Model Catalog...
+2024-07-29 18:04:00.814+0000 INFO  Model Catalog registered.
+2024-07-29 18:04:00.814+0000 INFO  Register Task Registry Factory...
+2024-07-29 18:04:00.815+0000 INFO  Task Registry Factory registered.
+2024-07-29 18:04:00.815+0000 INFO  Register Task Store...
+2024-07-29 18:04:00.815+0000 INFO  Task Store registered.
+2024-07-29 18:04:00.815+0000 INFO  Register User Log Registry Factory...
+2024-07-29 18:04:00.815+0000 INFO  User Log Registry Factory registered.
+2024-07-29 18:04:00.816+0000 INFO  Graph Data Science extension built.
+2024-07-29 18:04:00.816+0000 INFO  Building Graph Data Science Extras extension...
+2024-07-29 18:04:00.816+0000 INFO  Register Graph Data Science Extras...
+2024-07-29 18:04:00.816+0000 INFO  Graph Data Science Extras registered.
+2024-07-29 18:04:00.817+0000 INFO  Graph Data Science Extras extension built.
+2024-07-29 18:04:01.008+0000 INFO  GDS compatibility: for Neo4j 5.16 -- not available, for Neo4j 5.17 -- not available, for Neo4j 5.18 -- not available, for Neo4j 5.19 -- not available, for Neo4j 5.20 -- not available, for Neo4j 5.21 -- not available, for Neo4j 5.22 -- available, selected: Neo4j 5.22
+2024-07-29 18:04:01.295+0000 INFO  Resolved endpoints with LIST{endpoints:'[localhost:5000]'} to '[localhost:5000]'
+2024-07-29 18:04:02.123+0000 INFO  Resolved endpoints with LIST{endpoints:'[localhost:5000]'} to '[localhost:5000]'
+2024-07-29 18:04:03.203+0000 INFO  Default database 'neo4j' is created
+2024-07-29 18:04:11.666+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2024-07-29 18:04:11.668+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
+2024-07-29 18:04:12.236+0000 INFO  HTTP enabled on 0.0.0.0:7474.
+2024-07-29 18:04:12.237+0000 INFO  Remote interface available at http://localhost:7474/
+2024-07-29 18:04:12.243+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2024-07-29 18:04:12.244+0000 INFO  name: system
+2024-07-29 18:04:12.244+0000 INFO  creationDate: 2024-07-29T20:04:02.535+02:00
+2024-07-29 18:04:12.244+0000 INFO  Started.
 ```
 
 Don't worry about the following (possible) issues:
@@ -296,14 +296,15 @@ mkdir .\neo4j\scripts
 cd .\neo4j\
 Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy ByPass
 $WebClient = New-Object System.Net.WebClient
-$WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/version.ps1", (Get-Location).Path + "\scripts\version.ps1")
 $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/download.ps1", (Get-Location).Path + "\scripts\download.ps1")
 $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/functions.ps1", (Get-Location).Path + "\scripts\functions.ps1")
-$WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/unpack.ps1", (Get-Location).Path + "\scripts\unpack.ps1")
 $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/move.ps1", (Get-Location).Path + "\scripts\move.ps1")
+$WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/set-environment-vars.ps1", (Get-Location).Path + "\scripts\set-environment-vars.ps1")
 $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/settings.ps1", (Get-Location).Path + "\scripts\settings.ps1")
+$WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/shared-vars.ps1", (Get-Location).Path + "\scripts\shared-vars.ps1")
 $WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/start.ps1", (Get-Location).Path + "\scripts\start.ps1")
-$WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/environment.ps1", (Get-Location).Path + "\scripts\environment.ps1")
+$WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/unpack.ps1", (Get-Location).Path + "\scripts\unpack.ps1")
+$WebClient.DownloadFile("https://raw.githubusercontent.com/tomgeudens/practical-neo4j/master/scripts/fiveohandbeyond/windows/version.ps1", (Get-Location).Path + "\scripts\version.ps1")
 ```
 
 **Installation**
