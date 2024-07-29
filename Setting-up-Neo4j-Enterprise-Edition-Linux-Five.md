@@ -207,9 +207,6 @@ Starting Neo4j.
 2024-07-29 15:23:26.533+0000 INFO  Started.
 ```
 
-Don't worry about the following (possible) issues:
-
---> An ulimit **WARNING**. That's a production concern, not something to worry about for this setup.
 
 **Enjoy!**
 
