@@ -1,8 +1,8 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **3.5.25**
+**Version**: this document is current for version **3.5.35**
 
-**Last Update**: 2020/12/30 - First version of this document
+**Last Update**: 2024/07/29 - Update for Neo4j Server 3.5.35, jre 8.0.283, GDS 1.1.7
 
 **Important** : All of the below is executed in the Terminal app !
 
@@ -50,22 +50,22 @@ In this step a subfolder **install** will be created and the following softwares
 
 What | Location
 ---- | --------
-Java JRE | [install/zulu8.50.0.51-ca-jre8.0.275-macosx_x64.zip](https://cdn.azul.com/zulu/bin/zulu8.50.0.51-ca-jre8.0.275-macosx_x64.zip)
-Neo4j Enterprise Server | [install/neo4j-enterprise-3.5.25-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-3.5.25-unix.tar.gz)
-APOC library | [install/apoc-3.5.0.15-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.15/apoc-3.5.0.15-all.jar)
-APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-3.5.0.15.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.15/apoc-mongodb-dependencies-3.5.0.15.jar)
-GDS library | [install/neo4j-graph-data-science-1.1.6-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.1.6-standalone.zip)
+Java JRE | [install/zulu8.72.0.17-ca-jre8.0.382-macosx_x64.zip](https://cdn.azul.com/zulu/bin/zulu8.72.0.17-ca-jre8.0.382-macosx_x64.zip)
+Neo4j Enterprise Server | [install/neo4j-enterprise-3.5.35-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-3.5.35-unix.tar.gz)
+APOC library | [install/apoc-3.5.0.17-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.17/apoc-3.5.0.17-all.jar)
+APOC MongoDB dependencies | [install/apoc-mongodb-dependencies-3.5.0.17.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/3.5.0.17/apoc-mongodb-dependencies-3.5.0.17.jar)
+GDS library | [install/neo4j-graph-data-science-1.1.7-standalone.zip](https://s3-eu-west-1.amazonaws.com/com.neo4j.graphalgorithms.dist/graph-data-science/neo4j-graph-data-science-1.1.7-standalone.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
 ```
 <machine>:neo4j <user>$ sh -x scripts/download.sh
 <machine>:neo4j <user>$ ls -l install/
-...  15950737 ... apoc-3.5.0.15-all.jar
-...   1483697 ... apoc-mongodb-dependencies-3.5.0.15.jar
-... 170205057 ... neo4j-enterprise-3.5.25-unix.tar.gz
-...   4539271 ... neo4j-graph-data-science-1.1.6-standalone.zip
-...  42814418 ... zulu8.50.0.51-ca-jre8.0.275-macosx_x64.zip
+...  16066055 ... apoc-3.5.0.17-all.jar
+...   1483697 ... apoc-mongodb-dependencies-3.5.0.17.jar
+... 172839221 ... neo4j-enterprise-3.5.35-unix.tar.gz
+...   4547144 ... neo4j-graph-data-science-1.1.7-standalone.zip
+...  41434533 ... zulu8.72.0.17-ca-jre8.0.382-macosx_x64.zip
 ```
 
 Do check that the sizes match with yours !
@@ -76,15 +76,15 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 
 ```
 <machine>:neo4j <user>$ sh -x scripts/unpack.sh
-+ unzip -q install/zulu8.50.0.51-ca-jre8.0.275-macosx_x64.zip
-+ tar -xzf install/neo4j-enterprise-3.5.25-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-1.1.6-standalone.zip -d install
++ unzip -q install/zulu8.72.0.17-ca-jre8.0.382-macosx_x64.zip
++ tar -xzf install/neo4j-enterprise-3.5.35-unix.tar.gz
++ unzip -q install/neo4j-graph-data-science-1.1.7-standalone.zip -d install
 
 <machine>:neo4j <user>$ ls -l
 ... install
-... neo4j-enterprise-3.5.25
+... neo4j-enterprise-3.5.35
 ... scripts
-... zulu8.50.0.51-ca-jre8.0.275-macosx_x64
+... zulu8.72.0.17-ca-jre8.0.382-macosx_x64
 ```
 
 ## Four - Move plugins in place
@@ -92,17 +92,17 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 
 ```
 <machine>:neo4j <user>$ sh -x scripts/move.sh
-+ mv install/apoc-3.5.0.15-all.jar neo4j-enterprise-3.5.25/plugins
-+ mv install/apoc-mongodb-dependencies-3.5.0.15.jar neo4j-enterprise-3.5.25/plugins
-+ mv install/neo4j-graph-data-science-1.1.6-standalone.jar neo4j-enterprise-3.5.25/plugins
++ mv install/apoc-3.5.0.17-all.jar neo4j-enterprise-3.5.35/plugins
++ mv install/apoc-mongodb-dependencies-3.5.0.17.jar neo4j-enterprise-3.5.35/plugins
++ mv install/neo4j-graph-data-science-1.1.7-standalone.jar neo4j-enterprise-3.5.35/plugins
 ```
 And verify that things match up ...
 ```
-<machine>:neo4j <user>$ ls -l neo4j-enterprise-3.5.25/plugins
+<machine>:neo4j <user>$ ls -l neo4j-enterprise-3.5.35/plugins
 ...      2207 ... README.txt
-...  15950737 ... apoc-3.5.0.15-all.jar
-...   1483697 ... apoc-mongodb-dependencies-3.5.0.15.jar
-...   5013719 ... neo4j-graph-data-science-1.1.6-standalone.jar
+...  16066055 ... apoc-3.5.0.17-all.jar
+...   1483697 ... apoc-mongodb-dependencies-3.5.0.17.jar
+...   5021124 ... neo4j-graph-data-science-1.1.7-standalone.jar
 ```
 
 With that done, it’s time for some basic customization ...
@@ -114,7 +114,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 <machine>:neo4j <user>$ sh -x scripts/settings.sh
 Changed password for user 'neo4j'.
 
-<machine>:neo4j <user>$ cat neo4j-enterprise-3.5.25/conf/neo4j.conf | tail -n 10
+<machine>:neo4j <user>$ cat neo4j-enterprise-3.5.35/conf/neo4j.conf | tail -n 10
 metrics.enabled=false
 dbms.security.procedures.unrestricted=apoc.*,gds.*
 dbms.connectors.default_listen_address=0.0.0.0
@@ -135,17 +135,17 @@ We are going to be running the database in console mode. That means that the com
 ```
 <machine>:neo4j <user>$ . ./scripts/environment.sh
 <machine>:neo4j <user>$ echo $JAVA_HOME
-<yourlocation>/neo4j/zulu8.50.0.51-ca-jre8.0.275-macosx_x64
-<machine>:neo4j <user>$ neo4j-enterprise-3.5.25/bin/neo4j console
+<yourlocation>/neo4j/zulu8.72.0.17-ca-jre8.0.382-macosx_x64
+<machine>:neo4j <user>$ neo4j-enterprise-3.5.35/bin/neo4j console
 Starting Neo4j.
-2020-12-30 10:10:39.510+0000 INFO  ======== Neo4j 3.5.25 ========
-2020-12-30 10:10:39.529+0000 INFO  Starting...
-2020-12-30 10:10:42.191+0000 INFO  Initiating metrics...
-2020-12-30 10:10:42.192+0000 WARN  Exporting tool have been configured to report values to but no metrics were enabled. Disabling kernel metrics extension.
-2020-12-30 10:11:08.827+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2020-12-30 10:11:14.694+0000 INFO  Started.
-2020-12-30 10:11:15.086+0000 INFO  Mounted REST API at: /db/manage
-2020-12-30 10:11:17.529+0000 INFO  Remote interface available at http://localhost:7474/
+2024-07-29 18:29:09.952+0000 INFO  ======== Neo4j 3.5.35 ========
+2024-07-29 18:29:09.964+0000 INFO  Starting...
+2024-07-29 18:29:11.570+0000 INFO  Initiating metrics...
+2024-07-29 18:29:11.571+0000 WARN  Exporting tool have been configured to report values to but no metrics were enabled. Disabling kernel metrics extension.
+2024-07-29 18:29:19.806+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2024-07-29 18:29:21.450+0000 INFO  Started.
+2024-07-29 18:29:21.550+0000 INFO  Mounted REST API at: /db/manage
+2024-07-29 18:29:22.308+0000 INFO  Remote interface available at http://localhost:7474/
 ```
 
 **Enjoy!**
@@ -186,5 +186,5 @@ Whereas **Setup** and **Installation** are only executed once, this one is repea
 
 ```
 . ./scripts/environment.sh
-neo4j-enterprise-3.5.25/bin/neo4j console
+neo4j-enterprise-3.5.35/bin/neo4j console
 ```
