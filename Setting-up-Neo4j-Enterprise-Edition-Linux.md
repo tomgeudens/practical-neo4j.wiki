@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **4.4.36**, that is the LTS version
 
-**Last Update**: 2024/07/29 - Neo4j 4.4.36, GDS 2.6.5, Java 11.0.24
+**Last Update**: 2024/07/29 - Neo4j 4.4.36, GDS 2.6.7, Java 11.0.24
 
 ## One - Location Location Location
 
@@ -51,7 +51,7 @@ What | Location
 ---- | --------
 Java JRE | [install/zulu11.74.15-ca-jre11.0.24-linux_x64.tar.gz](https://cdn.azul.com/zulu/bin/zulu11.74.15-ca-jre11.0.24-linux_x64.tar.gz)
 Neo4j Enterprise Server | [install/neo4j-enterprise-4.4.36-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.4.36-unix.tar.gz)
-GDS library | [install/neo4j-graph-data-science-2.6.5.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.6.5.zip)
+GDS library | [install/neo4j-graph-data-science-2.6.7.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.6.7.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -59,7 +59,7 @@ The instructions below will use a simple script to accomplish this. Note that th
 <user>@<machine>:~/neo4j$ sh -x scripts/download.sh
 <user>@<machine>:~/neo4j$ ls -l install/
 ... 223602911 ... neo4j-enterprise-4.4.36-unix.tar.gz
-...  51664569 ... neo4j-graph-data-science-2.6.5.zip
+...  51828976 ... neo4j-graph-data-science-2.6.7.zip
 ...  43404835 ... zulu11.74.15-ca-jre11.0.24-linux_x64.tar.gz
 ```
 
@@ -73,7 +73,7 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
 + tar -xzf install/zulu11.74.15-ca-jre11.0.24-linux_x64.tar.gz
 + tar -xzf install/neo4j-enterprise-4.4.36-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-2.6.5.zip -d install
++ unzip -q install/neo4j-graph-data-science-2.6.7.zip -d install
 
 <user>@<machine>:~/neo4j$ ls -l
 ... install
@@ -88,13 +88,13 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/move.sh
 + mv neo4j-enterprise-4.4.36/labs/apoc-4.4.0.30-core.jar neo4j-enterprise-4.4.36/plugins
-+ mv install/neo4j-graph-data-science-2.6.5.jar neo4j-enterprise-4.4.36/plugins
++ mv install/neo4j-graph-data-science-2.6.7.jar neo4j-enterprise-4.4.36/plugins
 ```
 And verify that things match up ...
 ```
 <user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-4.4.36/plugins/
 ... 16563583 ... apoc-4.4.0.30-core.jar
-... 58314528 ... neo4j-graph-data-science-2.6.5.jar
+... 58520078 ... neo4j-graph-data-science-2.6.7.jar
 ...     2217 ... README.txt
 ```
 
@@ -156,37 +156,37 @@ certificates: /neo4j/neo4j-enterprise-4.4.36/certificates
 licenses:     /neo4j/neo4j-enterprise-4.4.36/licenses
 run:          /neo4j/neo4j-enterprise-4.4.36/run
 Starting Neo4j.
-2024-07-29 16:25:40.684+0200 INFO  Starting...
-2024-07-29 16:25:40.844+0200 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2024-07-29 16:38:25.353+0200 INFO  Starting...
+2024-07-29 16:38:25.510+0200 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
 SLF4J(W): No SLF4J providers were found.
 SLF4J(W): Defaulting to no-operation (NOP) logger implementation
 SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
 SLF4J(W): Class path contains SLF4J bindings targeting slf4j-api versions 1.7.x or earlier.
 SLF4J(W): Ignoring binding found at [jar:file:/home/tomgeu/neo4j/neo4j-enterprise-4.4.36/lib/slf4j-nop-1.7.30.jar!/org/slf4j/impl/StaticLoggerBinder.class]
 SLF4J(W): See https://www.slf4j.org/codes.html#ignoredBindings for an explanation.
-2024-07-29 16:25:41.553+0200 INFO  ======== Neo4j 4.4.36 ========
-2024-07-29 16:25:41.573+0200 INFO  Progress tracking: enabled
-2024-07-29 16:25:41.574+0200 INFO  Memory usage guard: minimum estimate
-2024-07-29 16:25:41.575+0200 INFO  GDS license file: null
-2024-07-29 16:25:41.576+0200 INFO  GDS license state: unlicensed
-2024-07-29 16:25:41.578+0200 INFO  Register GraphDataScience...
-2024-07-29 16:25:41.585+0200 INFO  GraphDataScience registered.
-2024-07-29 16:25:41.585+0200 INFO  Register GraphDataScienceExtras...
-2024-07-29 16:25:41.585+0200 INFO  GraphDataScienceExtras registered.
-2024-07-29 16:25:41.585+0200 INFO  Register MetricsFacade...
-2024-07-29 16:25:41.585+0200 INFO  MetricsFacade registered.
-2024-07-29 16:25:41.585+0200 INFO  Register legacy Task Store/ Registry...
-2024-07-29 16:25:41.586+0200 INFO  Task Store/ Registry registered.
-2024-07-29 16:25:41.586+0200 INFO  Register legacy User Log Registry...
-2024-07-29 16:25:41.586+0200 INFO  User Log Registry registered.
-2024-07-29 16:25:41.763+0200 INFO  GDS compatibility: for Neo4j Settings 5.x (placeholder) -- not available, for Neo4j Settings 4.4 -- available, selected: Neo4j Settings 4.4
-2024-07-29 16:25:41.763+0200 INFO  GDS compatibility: for Neo4j 4.4 -- available, for Neo4j 5.11 (placeholder) -- not available, for Neo4j 5.12 (placeholder) -- not available, for Neo4j 5.13 (placeholder) -- not available, for Neo4j 5.14 (placeholder) -- not available, for Neo4j 5.15 (placeholder) -- not available, for Neo4j 5.16 (placeholder) -- not available, for Neo4j 5.17 (placeholder) -- not available, for Neo4j RC (placeholder) -- not available, for Neo4j 5.19 (placeholder) -- not available, selected: Neo4j 4.4
-2024-07-29 16:25:49.243+0200 INFO  Bolt enabled on [0:0:0:0:0:0:0:0%0]:7687.
-2024-07-29 16:25:49.736+0200 INFO  Remote interface available at http://localhost:7474/
-2024-07-29 16:25:49.738+0200 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2024-07-29 16:25:49.738+0200 INFO  name: system
-2024-07-29 16:25:49.738+0200 INFO  creationDate: 2024-07-29T16:25:42.036+02:00
-2024-07-29 16:25:49.738+0200 INFO  Started.
+2024-07-29 16:38:26.287+0200 INFO  ======== Neo4j 4.4.36 ========
+2024-07-29 16:38:26.308+0200 INFO  Progress tracking: enabled
+2024-07-29 16:38:26.308+0200 INFO  Memory usage guard: minimum estimate
+2024-07-29 16:38:26.310+0200 INFO  GDS license file: null
+2024-07-29 16:38:26.310+0200 INFO  GDS license state: unlicensed
+2024-07-29 16:38:26.313+0200 INFO  Register GraphDataScience...
+2024-07-29 16:38:26.319+0200 INFO  GraphDataScience registered.
+2024-07-29 16:38:26.319+0200 INFO  Register GraphDataScienceExtras...
+2024-07-29 16:38:26.320+0200 INFO  GraphDataScienceExtras registered.
+2024-07-29 16:38:26.320+0200 INFO  Register MetricsFacade...
+2024-07-29 16:38:26.320+0200 INFO  MetricsFacade registered.
+2024-07-29 16:38:26.320+0200 INFO  Register legacy Task Store/ Registry...
+2024-07-29 16:38:26.320+0200 INFO  Task Store/ Registry registered.
+2024-07-29 16:38:26.320+0200 INFO  Register legacy User Log Registry...
+2024-07-29 16:38:26.320+0200 INFO  User Log Registry registered.
+2024-07-29 16:38:26.490+0200 INFO  GDS compatibility: for Neo4j Settings 5.x (placeholder) -- not available, for Neo4j Settings 4.4 -- available, selected: Neo4j Settings 4.4
+2024-07-29 16:38:26.490+0200 INFO  GDS compatibility: for Neo4j 4.4 -- available, for Neo4j 5.11 (placeholder) -- not available, for Neo4j 5.12 (placeholder) -- not available, for Neo4j 5.13 (placeholder) -- not available, for Neo4j 5.14 (placeholder) -- not available, for Neo4j 5.15 (placeholder) -- not available, for Neo4j 5.16 (placeholder) -- not available, for Neo4j 5.17 (placeholder) -- not available, for Neo4j RC (placeholder) -- not available, for Neo4j 5.19 (placeholder) -- not available, for Neo4j 5.20 (placeholder) -- not available, selected: Neo4j 4.4
+2024-07-29 16:38:34.171+0200 INFO  Bolt enabled on [0:0:0:0:0:0:0:0%0]:7687.
+2024-07-29 16:38:34.630+0200 INFO  Remote interface available at http://localhost:7474/
+2024-07-29 16:38:34.632+0200 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2024-07-29 16:38:34.632+0200 INFO  name: system
+2024-07-29 16:38:34.632+0200 INFO  creationDate: 2024-07-29T16:38:26.78+02:00
+2024-07-29 16:38:34.632+0200 INFO  Started.
 ```
 
 The SLF4J(W) is a known warning that can be ignored.
