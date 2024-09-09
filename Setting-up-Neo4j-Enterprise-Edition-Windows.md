@@ -1,8 +1,8 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for version **4.4.36**, that is the LTS version
+**Version**: this document is current for version **4.4.37**, that is the LTS version
 
-**Last Update**: 2024/07/29 - Neo4j 4.4.36, GDS 2.6.7, Java 11.0.24
+**Last Update**: 2024/09/09 - Neo4j 4.4.37, GDS 2.6.8
 
 **Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.4.4](https://github.com/PowerShell/PowerShell/releases/download/v7.4.4/PowerShell-7.4.4-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 5 and up is usually fine).
 
@@ -14,7 +14,7 @@ This document will assume everything (software, installation, database) is going
 PS C:\Users\Your User> $PSVersionTable
 Name                           Value
 ----                           -----
-PSVersion                      7.4.4
+PSVersion                      7.4.5
 ...
 PS C:\Users\Your User> cd .\Documents\
 PS C:\Users\Your User\Documents> mkdir neo4j
@@ -73,8 +73,8 @@ In this step a subfolder **install** will be created and the following softwares
 What | Location
 ---- | --------
 Java JRE | [install/zulu11.74.15-ca-jre11.0.24-win_x64.zip](https://cdn.azul.com/zulu/bin/zulu11.74.15-ca-jre11.0.24-win_x64.zip)
-Neo4j Enterprise Server | [install/neo4j-enterprise-4.4.36-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.4.36-windows.zip)
-GDS library | [install/neo4j-graph-data-science-2.6.7.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.6.7.zip)
+Neo4j Enterprise Server | [install/neo4j-enterprise-4.4.37-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-4.4.37-windows.zip)
+GDS library | [install/neo4j-graph-data-science-2.6.8.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.6.8.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -83,9 +83,9 @@ PS C:\Users\Your User\Documents\neo4j> .\scripts\download.ps1
 Setting the versions ... Done!
 Downloading - there is no progress indicator! Please be patient!
 Creating 'install' folder ... Done!
-Downloading neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-4.4.36-windows.zip  ... Done!
+Downloading neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-4.4.37-windows.zip  ... Done!
 Downloading jre to: C:\Users\Your User\Documents\neo4j\install\zulu11.74.15-ca-jre11.0.24-win_x64.zip  ... Done!
-Downloading gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-2.6.7.zip  ... Done!
+Downloading gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-2.6.8.zip  ... Done!
 
 Downloading Complete
 ```
@@ -97,8 +97,8 @@ PS C:\Users\Your User\Documents\neo4j> dir .\install\
 
 ...    Length Name
 ...    ------ ----
-... 224084536 neo4j-enterprise-4.4.36-windows.zip
-...  51828976 neo4j-graph-data-science-2.6.7.zip
+... 227453274 neo4j-enterprise-4.4.37-windows.zip
+...  51829203 neo4j-graph-data-science-2.6.8.zip
 ...  40401417 zulu11.74.15-ca-jre11.0.24-win_x64.zip
 ```
 
@@ -126,8 +126,8 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 PS C:\Users\Your User\Documents\neo4j> .\scripts\move.ps1
 Moving the plugins...
 Setting the versions ... Done!
-Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.36\plugins  ... Done!
-Moving apoc-core to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.36\plugins  ... Done!
+Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.37\plugins  ... Done!
+Moving apoc-core to: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.37\plugins  ... Done!
 
 Moving Complete
 ```
@@ -135,12 +135,12 @@ Moving Complete
 Do check that the sizes match with yours !
 
 ```
-PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-4.4.36\plugins\
+PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-enterprise-4.4.37\plugins\
 
 ...   Length Name
 ...   ------ ----
-... 16563583 apoc-4.4.0.30-core.jar
-... 58520078 neo4j-graph-data-science-2.6.7.jar
+... 16563670 apoc-4.4.0.31-core.jar
+... 58520104 neo4j-graph-data-science-2.6.8.jar
 ...     2266 README.txt
 ```
 
@@ -152,7 +152,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 PS C:\Users\Your User\Documents\neo4j> .\scripts\settings.ps1
 Changing Settings...
 Setting the versions ... Done!
-Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.36\conf\neo4j.conf
+Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.37\conf\neo4j.conf
          * metrics.enabled=true
          * metrics.namespaces.enabled=true
          * metrics.filter=*
@@ -172,7 +172,7 @@ Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.36\con
          * #dbms.logs.user.stdout_enabled=false
          * browser.remote_content_hostname_whitelist=*
 Done!
-Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.36\conf\apoc.conf
+Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.37\conf\apoc.conf
          * apoc.export.file.enabled=true
          * apoc.import.file.enabled=true
          * apoc.import.file.use_neo4j_config=true
@@ -200,47 +200,47 @@ Setting the versions ... Done!
 Setting Java Environment for this session ... Done!
 Importing Neo4j Modules ... Done!
 Directories in use:
-home:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.36
-config:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.36\conf
-logs:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.36\logs
-plugins:      C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.36\plugins
-import:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.36\import
-data:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.36\data
-certificates: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.36\certificates
-licenses:     C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.36\licenses
-run:          C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.36\run
+home:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.37
+config:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.37\conf
+logs:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.37\logs
+plugins:      C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.37\plugins
+import:       C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.37\import
+data:         C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.37\data
+certificates: C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.37\certificates
+licenses:     C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.37\licenses
+run:          C:\Users\Your User\Documents\neo4j\neo4j-enterprise-4.4.37\run
 Starting Neo4j.
-2024-07-29 17:03:31.455+0200 INFO  Starting...
-2024-07-29 17:03:32.203+0200 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2024-09-09 11:52:29.985+0200 INFO  Starting...
+2024-09-09 11:52:30.732+0200 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
 SLF4J(W): No SLF4J providers were found.
 SLF4J(W): Defaulting to no-operation (NOP) logger implementation
 SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
 SLF4J(W): Class path contains SLF4J bindings targeting slf4j-api versions 1.7.x or earlier.
-SLF4J(W): Ignoring binding found at [jar:file:/C:/Users/tomge/Documents/neo4j/neo4j-enterprise-4.4.36/lib/slf4j-nop-1.7.30.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J(W): Ignoring binding found at [jar:file:/C:/Users/Your User/Documents/neo4j/neo4j-enterprise-4.4.37/lib/slf4j-nop-1.7.30.jar!/org/slf4j/impl/StaticLoggerBinder.class]
 SLF4J(W): See https://www.slf4j.org/codes.html#ignoredBindings for an explanation.
-2024-07-29 17:03:33.116+0200 INFO  ======== Neo4j 4.4.36 ========
-2024-07-29 17:03:33.144+0200 INFO  Progress tracking: enabled
-2024-07-29 17:03:33.144+0200 INFO  Memory usage guard: minimum estimate
-2024-07-29 17:03:33.147+0200 INFO  GDS license file: null
-2024-07-29 17:03:33.147+0200 INFO  GDS license state: unlicensed
-2024-07-29 17:03:33.151+0200 INFO  Register GraphDataScience...
-2024-07-29 17:03:33.161+0200 INFO  GraphDataScience registered.
-2024-07-29 17:03:33.161+0200 INFO  Register GraphDataScienceExtras...
-2024-07-29 17:03:33.161+0200 INFO  GraphDataScienceExtras registered.
-2024-07-29 17:03:33.161+0200 INFO  Register MetricsFacade...
-2024-07-29 17:03:33.162+0200 INFO  MetricsFacade registered.
-2024-07-29 17:03:33.162+0200 INFO  Register legacy Task Store/ Registry...
-2024-07-29 17:03:33.163+0200 INFO  Task Store/ Registry registered.
-2024-07-29 17:03:33.163+0200 INFO  Register legacy User Log Registry...
-2024-07-29 17:03:33.163+0200 INFO  User Log Registry registered.
-2024-07-29 17:03:33.379+0200 INFO  GDS compatibility: for Neo4j Settings 5.x (placeholder) -- not available, for Neo4j Settings 4.4 -- available, selected: Neo4j Settings 4.4
-2024-07-29 17:03:33.379+0200 INFO  GDS compatibility: for Neo4j 4.4 -- available, for Neo4j 5.11 (placeholder) -- not available, for Neo4j 5.12 (placeholder) -- not available, for Neo4j 5.13 (placeholder) -- not available, for Neo4j 5.14 (placeholder) -- not available, for Neo4j 5.15 (placeholder) -- not available, for Neo4j 5.16 (placeholder) -- not available, for Neo4j 5.17 (placeholder) -- not available, for Neo4j RC (placeholder) -- not available, for Neo4j 5.19 (placeholder) -- not available, for Neo4j 5.20 (placeholder) -- not available, selected: Neo4j 4.4
-2024-07-29 17:03:44.074+0200 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
-2024-07-29 17:03:44.850+0200 INFO  Remote interface available at http://localhost:7474/
-2024-07-29 17:03:44.855+0200 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2024-07-29 17:03:44.855+0200 INFO  name: system
-2024-07-29 17:03:44.855+0200 INFO  creationDate: 2024-07-29T17:03:33.702+02:00
-2024-07-29 17:03:44.855+0200 INFO  Started.
+2024-09-09 11:52:31.706+0200 INFO  ======== Neo4j 4.4.37 ========
+2024-09-09 11:52:31.737+0200 INFO  Progress tracking: enabled
+2024-09-09 11:52:31.737+0200 INFO  Memory usage guard: minimum estimate
+2024-09-09 11:52:31.740+0200 INFO  GDS license file: null
+2024-09-09 11:52:31.740+0200 INFO  GDS license state: unlicensed
+2024-09-09 11:52:31.743+0200 INFO  Register GraphDataScience...
+2024-09-09 11:52:31.752+0200 INFO  GraphDataScience registered.
+2024-09-09 11:52:31.752+0200 INFO  Register GraphDataScienceExtras...
+2024-09-09 11:52:31.753+0200 INFO  GraphDataScienceExtras registered.
+2024-09-09 11:52:31.753+0200 INFO  Register MetricsFacade...
+2024-09-09 11:52:31.753+0200 INFO  MetricsFacade registered.
+2024-09-09 11:52:31.753+0200 INFO  Register legacy Task Store/ Registry...
+2024-09-09 11:52:31.753+0200 INFO  Task Store/ Registry registered.
+2024-09-09 11:52:31.753+0200 INFO  Register legacy User Log Registry...
+2024-09-09 11:52:31.754+0200 INFO  User Log Registry registered.
+2024-09-09 11:52:31.975+0200 INFO  GDS compatibility: for Neo4j Settings 5.x (placeholder) -- not available, for Neo4j Settings 4.4 -- available, selected: Neo4j Settings 4.4
+2024-09-09 11:52:31.975+0200 INFO  GDS compatibility: for Neo4j 4.4 -- available, for Neo4j 5.11 (placeholder) -- not available, for Neo4j 5.12 (placeholder) -- not available, for Neo4j 5.13 (placeholder) -- not available, for Neo4j 5.14 (placeholder) -- not available, for Neo4j 5.15 (placeholder) -- not available, for Neo4j 5.16 (placeholder) -- not available, for Neo4j 5.17 (placeholder) -- not available, for Neo4j RC (placeholder) -- not available, for Neo4j 5.19 (placeholder) -- not available, for Neo4j 5.20 (placeholder) -- not available, selected: Neo4j 4.4
+2024-09-09 11:52:43.773+0200 INFO  Bolt enabled on [0:0:0:0:0:0:0:0]:7687.
+2024-09-09 11:52:44.415+0200 INFO  Remote interface available at http://localhost:7474/
+2024-09-09 11:52:44.418+0200 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2024-09-09 11:52:44.418+0200 INFO  name: system
+2024-09-09 11:52:44.418+0200 INFO  creationDate: 2024-09-09T11:52:32.292+02:00
+2024-09-09 11:52:44.418+0200 INFO  Started.
 ```
 
 The SLF4J(W) is a known warning that can be ignored.
