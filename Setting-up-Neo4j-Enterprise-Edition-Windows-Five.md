@@ -75,7 +75,7 @@ In this step a subfolder **install** will be created and the following softwares
 
 What | Location
 ---- | --------
-Java JRE | [install/OpenJDK17U-jre_x64_windows_hotspot_17.0.12_7.zip](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.12%2B7/OpenJDK17U-jre_x64_windows_hotspot_17.0.12_7.zip)
+Java JRE | [install/OpenJDK17U-jre_x64_windows_hotspot_17.0.13_11.zip](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.13%2B11/OpenJDK17U-jre_x64_windows_hotspot_17.0.13_11.zip)
 Neo4j Enterprise Server | [install/neo4j-enterprise-5.26.0-windows.zip](https://neo4j.com/artifact.php?name=neo4j-enterprise-5.26.0-windows.zip)
 GDS library | [install/neo4j-graph-data-science-2.13.2.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.13.2.zip)
 
@@ -87,7 +87,7 @@ Setting the versions ... Done!
 Downloading - there is no progress indicator! Please be patient!
 Creating 'install' folder ... Done!
 Downloading neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-enterprise-5.26.0-windows.zip  ... Done!
-Downloading jre to: C:\Users\Your User\Documents\neo4j\install\OpenJDK17U-jre_x64_windows_hotspot_17.0.12_7.zip  ... Done!
+Downloading jre to: C:\Users\Your User\Documents\neo4j\install\OpenJDK17U-jre_x64_windows_hotspot_17.0.13_11.zip  ... Done!
 Downloading gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-2.13.2.zip  ... Done!
 
 Downloading Complete
