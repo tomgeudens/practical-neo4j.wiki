@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **5.26.1**
 
-**Last Update**: 2025/01/17 - Neo4j 5.26.1
+**Last Update**: 2025/01/17 - Neo4j 5.26.1 - THIS DOCUMENT IS CURRENTLY FROZEN (UNTIL I HAVE ACCESS TO A MAC AGAIN) 
 
 **Important** : All of the below is executed in the Terminal app !
 
