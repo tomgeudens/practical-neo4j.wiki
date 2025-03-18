@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **5.26.4**
 
-**Last Update**: 2025/03/17 - Neo4j 5.26.4
+**Last Update**: 2025/03/18 - Neo4j 5.26.4, GDS 2.13.3
 
 ## One - Location Location Location
 
@@ -51,7 +51,7 @@ What | Location
 ---- | --------
 Java JRE | [install/OpenJDK17U-jre_x64_linux_hotspot_17.0.14_7.tar.gz](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.14%2B7/OpenJDK17U-jre_x64_linux_hotspot_17.0.14_7.tar.gz)
 Neo4j Enterprise Server | [install/neo4j-enterprise-5.26.4-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-5.26.4-unix.tar.gz)
-GDS library | [install/neo4j-graph-data-science-2.13.2.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.13.2.zip)
+GDS library | [install/neo4j-graph-data-science-2.13.3.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.13.3.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -59,7 +59,7 @@ The instructions below will use a simple script to accomplish this. Note that th
 <user>@<machine>:~/neo4j$ sh -x scripts/download.sh
 <user>@<machine>:~/neo4j$ ls -l install/
 ... 447797486 ... neo4j-enterprise-5.26.4-unix.tar.gz
-...  56479054 ... neo4j-graph-data-science-2.13.2.zip
+...  56594489 ... neo4j-graph-data-science-2.13.3.zip
 ...  46092700 ... OpenJDK17U-jre_x64_linux_hotspot_17.0.14_7.tar.gz
 ```
 
@@ -73,7 +73,7 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
 + tar -xzf install/OpenJDK17U-jre_x64_linux_hotspot_17.0.14_7.tar.gz
 + tar -xzf install/neo4j-enterprise-5.26.4-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-2.13.2.zip -d install
++ unzip -q install/neo4j-graph-data-science-2.13.3.zip -d install
 
 <user>@<machine>:~/neo4j$ ls -l
 ... install
@@ -88,13 +88,13 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/move.sh
 + mv neo4j-enterprise-5.26.4/labs/apoc-5.26.4-core.jar neo4j-enterprise-5.26.4/plugins
-+ mv install/neo4j-graph-data-science-2.13.2.jar neo4j-enterprise-5.26.4/plugins
++ mv install/neo4j-graph-data-science-2.13.3.jar neo4j-enterprise-5.26.4/plugins
 ```
 And verify that things match up ...
 ```
 <user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-5.26.4/plugins/
 ...  2965510 ... apoc-5.26.4-core.jar
-... 63936757 ... neo4j-graph-data-science-2.13.2.jar
+... 64058873 ... neo4j-graph-data-science-2.13.3.jar
 ...     2217 ... README.txt
 ```
 
