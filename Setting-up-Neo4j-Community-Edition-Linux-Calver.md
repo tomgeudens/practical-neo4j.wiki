@@ -10,7 +10,7 @@
 *  ||----||  
    ^^    ^^   
 ```
-**Last Update**: 2025/06/26 - Neo4j 2025.06.0, GDS 2.19.0
+**Last Update**: 2025/07/04 - Neo4j 2025.06.0, GDS 2.19.0
 
 ## One - Location Location Location
 
