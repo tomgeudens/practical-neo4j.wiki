@@ -1,6 +1,6 @@
 **Disclaimer**: This document aims at getting a Neo4j database up-and-running in the context of a training or experiment. It is **not** fit for production installation purposes. It also assumes a single user single machine developer installation and is in that respect similar to a Neo4j Desktop installation (which also provides the Enterprise Edition). For that purpose the Neo4j Enterprise Edition software requires no further licensing. For any other purpose ... **it does** !
 
-**Version**: this document is current for calendar version **2025.06.0** (enterprise edition)
+**Version**: this document is current for calendar version **2025.07.1** (enterprise edition)
 
 ```
          (__) 
@@ -10,7 +10,7 @@
 *  ||----||  
    ^^    ^^   
 ```
-**Last Update**: 2025/07/04 - Neo4j 2025.06.0, GDS 2.19.0
+**Last Update**: 2025/08/27 - Neo4j 2025.07.1, GDS 2.20.0, Java 21.0.8
 
 ## One - Location Location Location
 
@@ -57,18 +57,18 @@ In this step a subfolder **install** will be created and the following softwares
 
 What | Location
 ---- | --------
-Java JRE | [install/OpenJDK21U-jre_x64_linux_hotspot_21.0.7_6.tar.gz](https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.7%2B6/OpenJDK21U-jre_x64_linux_hotspot_21.0.7_6.tar.gz)
-Neo4j Enterprise Server | [install/neo4j-enterprise-2025.06.0-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-2025.06.0-unix.tar.gz)
-GDS library | [install/neo4j-graph-data-science-2.19.0.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.19.0.zip)
+Java JRE | [install/OpenJDK21U-jre_x64_linux_hotspot_21.0.8_9.tar.gz](https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.8%2B9/OpenJDK21U-jre_x64_linux_hotspot_21.0.8_9.tar.gz)
+Neo4j Enterprise Server | [install/neo4j-enterprise-2025.07.1-unix.tar.gz](https://neo4j.com/artifact.php?name=neo4j-enterprise-2025.07.1-unix.tar.gz)
+GDS library | [install/neo4j-graph-data-science-2.20.0.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2.20.0.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/download.sh
 <user>@<machine>:~/neo4j$ ls -l install/
-... 332578326 ... neo4j-enterprise-2025.06.0-unix.tar.gz
-...  56942397 ... neo4j-graph-data-science-2.19.0.zip
-...  51863597 ... OpenJDK21U-jre_x64_linux_hotspot_21.0.7_6.tar.gz
+... 340951279 ... neo4j-enterprise-2025.07.1-unix.tar.gz
+...  56942397 ... neo4j-graph-data-science-2.20.0.zip
+...  51942501 ... OpenJDK21U-jre_x64_linux_hotspot_21.0.8_9.tar.gz
 ```
 
 Do check that the sizes match with yours !
@@ -79,14 +79,14 @@ In this step, everything that is compressed will be unpacked. Typically that's t
 
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/unpack.sh
-+ tar -xzf install/OpenJDK21U-jre_x64_linux_hotspot_21.0.7_6.tar.gz
-+ tar -xzf install/neo4j-enterprise-2025.06.0-unix.tar.gz
-+ unzip -q install/neo4j-graph-data-science-2.19.0.zip -d install
++ tar -xzf install/OpenJDK21U-jre_x64_linux_hotspot_21.0.8_9.tar.gz
++ tar -xzf install/neo4j-enterprise-2025.07.1-unix.tar.gz
++ unzip -q install/neo4j-graph-data-science-2.20.0.zip -d install
 
 <user>@<machine>:~/neo4j$ ls -l
 ... install
-... jdk-21.0.7+6-jre
-... neo4j-enterprise-2025.06.0
+... jdk-21.0.8+9-jre
+... neo4j-enterprise-2025.07.1
 ... scripts
 ```
 
@@ -95,15 +95,15 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/move.sh
-+ mv neo4j-enterprise-2025.06.0/labs/apoc-2025.06.0-core.jar neo4j-enterprise-2025.06.0/plugins
-+ mv install/neo4j-graph-data-science-2.19.0.jar neo4j-enterprise-2025.06.0/plugins
++ mv neo4j-enterprise-2025.07.1/labs/apoc-2025.07.1-core.jar neo4j-enterprise-2025.07.1/plugins
++ mv install/neo4j-graph-data-science-2.20.0.jar neo4j-enterprise-2025.07.1/plugins
 ```
 And verify that things match up ...
 ```
-<user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-2025.06.0/plugins/
+<user>@<machine>:~/neo4j$ ls -l neo4j-enterprise-2025.07.1/plugins/
 ...     2217 ... README.txt
-...  2986701 ... apoc-2025.06.0-core.jar
-... 64425549 ... neo4j-graph-data-science-2.19.0.jar
+...  3115479 ... apoc-2025.07.1-core.jar
+... 64470569 ... neo4j-graph-data-science-2.20.0.jar
 
 ```
 
@@ -116,7 +116,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 <user>@<machine>:~/neo4j$ sh -x scripts/settings.sh
 Changed password for user 'neo4j'. IMPORTANT: this change will only take effect if performed before the database is started for the first time.
 
-<user>@<machine>:~/neo4j$ tail -n 25 neo4j-enterprise-2025.06.0/conf/neo4j.conf
+<user>@<machine>:~/neo4j$ tail -n 25 neo4j-enterprise-2025.07.1/conf/neo4j.conf
 # Custom - Generic
 server.config.strict_validation.enabled=false
 # Custom - Metrics
@@ -143,7 +143,7 @@ server.default_listen_address=0.0.0.0
 # no usage data collection please
 dbms.usage_report.enabled=false
 
-<user>@<machine>:~/neo4j$ cat neo4j-enterprise-2025.06.0/conf/apoc.conf
+<user>@<machine>:~/neo4j$ cat neo4j-enterprise-2025.07.1/conf/apoc.conf
 apoc.export.file.enabled=true
 apoc.import.file.enabled=true
 apoc.import.file.use_neo4j_config=true
@@ -157,64 +157,65 @@ We are going to be running the database in console mode. That means that the com
 ```
 <user>@<machine>:~/neo4j$ . ./scripts/environment.sh
 <user>@<machine>:~/neo4j$ echo $JAVA_HOME
-<yourlocation>/neo4j/jdk-21.0.7+6-jre
-<user>@<machine>:~/neo4j$ neo4j-enterprise-2025.06.0/bin/neo4j console
+<yourlocation>/neo4j/jdk-21.0.8+9-jre
+<user>@<machine>:~/neo4j$ neo4j-enterprise-2025.07.1/bin/neo4j console
 Directories in use:
-home:         /home/<user>/neo4j/neo4j-enterprise-2025.06.0
-config:       /home/<user>/neo4j/neo4j-enterprise-2025.06.0/conf
-logs:         /home/<user>/neo4j/neo4j-enterprise-2025.06.0/logs
-plugins:      /home/<user>/neo4j/neo4j-enterprise-2025.06.0/plugins
-import:       /home/<user>/neo4j/neo4j-enterprise-2025.06.0/import
-data:         /home/<user>/neo4j/neo4j-enterprise-2025.06.0/data
-certificates: /home/<user>/neo4j/neo4j-enterprise-2025.06.0/certificates
-licenses:     /home/<user>/neo4j/neo4j-enterprise-2025.06.0/licenses
-run:          /home/<user>/neo4j/neo4j-enterprise-2025.06.0/run
+home:         /home/<user>/neo4j/neo4j-enterprise-2025.07.1
+config:       /home/<user>/neo4j/neo4j-enterprise-2025.07.1/conf
+logs:         /home/<user>/neo4j/neo4j-enterprise-2025.07.1/logs
+plugins:      /home/<user>/neo4j/neo4j-enterprise-2025.07.1/plugins
+import:       /home/<user>/neo4j/neo4j-enterprise-2025.07.1/import
+data:         /home/<user>/neo4j/neo4j-enterprise-2025.07.1/data
+certificates: /home/<user>/neo4j/neo4j-enterprise-2025.07.1/certificates
+licenses:     /home/<user>/neo4j/neo4j-enterprise-2025.07.1/licenses
+run:          /home/<user>/neo4j/neo4j-enterprise-2025.07.1/run
 Starting Neo4j.
-2025-07-04 08:31:42.381+0000 INFO  Logging config in use: File '/home/<user>/neo4j/neo4j-enterprise-2025.06.0/conf/user-logs.xml'
-2025-07-04 08:31:42.388+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
+2025-08-27 14:32:22.299+0000 INFO  Logging config in use: File '/home/<user>/neo4j/neo4j-enterprise-2025.07.1/conf/user-logs.xml'
+2025-08-27 14:32:22.306+0000 INFO  The license agreement was accepted with environment variable NEO4J_ACCEPT_LICENSE_AGREEMENT=yes when the Software was started.
 
 
-2025-07-04 08:31:42.514+0000 INFO  Starting...
-2025-07-04 08:31:44.231+0000 INFO  ======== Neo4j 2025.06.0 ========
-2025-07-04 08:31:44.266+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2025-07-04 08:31:44.291+0000 INFO  Prometheus: disabled GDS Metrics Server: disabled
-2025-07-04 08:31:44.291+0000 WARN  GDS metrics disabled
-2025-07-04 08:31:44.294+0000 WARN  [gds] The configuration gds.model.store_location is missing.
-2025-07-04 08:31:44.296+0000 INFO  Progress tracking: enabled
-2025-07-04 08:31:44.297+0000 INFO  Memory usage guard: minimum estimate
-2025-07-04 08:31:44.299+0000 INFO  Register GDS Memory Facade...
-2025-07-04 08:31:44.300+0000 INFO  GDS Memory Facade registered.
-2025-07-04 08:31:44.303+0000 INFO  Building Graph Data Science extension...
-2025-07-04 08:31:44.305+0000 INFO  Register Graph Data Science...
-2025-07-04 08:31:44.305+0000 INFO  Graph Data Science registered.
-2025-07-04 08:31:44.306+0000 INFO  Register Metrics...
-2025-07-04 08:31:44.306+0000 INFO  Metrics registered.
-2025-07-04 08:31:44.306+0000 INFO  Register Task Registry Factory...
-2025-07-04 08:31:44.307+0000 INFO  Task Registry Factory registered.
-2025-07-04 08:31:44.308+0000 INFO  Register Task Store...
-2025-07-04 08:31:44.308+0000 INFO  Task Store registered.
-2025-07-04 08:31:44.308+0000 INFO  Register User Log Registry Factory...
-2025-07-04 08:31:44.309+0000 INFO  User Log Registry Factory registered.
-2025-07-04 08:31:44.309+0000 INFO  Register License State...
-2025-07-04 08:31:44.309+0000 INFO  License State registered.
-2025-07-04 08:31:44.309+0000 INFO  Register Model Catalog...
-2025-07-04 08:31:44.310+0000 INFO  Model Catalog registered.
-2025-07-04 08:31:44.310+0000 INFO  Graph Data Science extension built.
-2025-07-04 08:31:44.310+0000 INFO  Building Graph Data Science Extras extension...
-2025-07-04 08:31:44.311+0000 INFO  Register Graph Data Science Extras...
-2025-07-04 08:31:44.311+0000 INFO  Graph Data Science Extras registered.
-2025-07-04 08:31:44.311+0000 INFO  Graph Data Science Extras extension built.
-2025-07-04 08:31:44.515+0000 INFO  Resolved endpoints with LIST{endpoints:'[localhost:6000]'} to '[localhost:6000]'
-2025-07-04 08:31:44.566+0000 INFO  Resolved endpoints with LIST{endpoints:'[localhost:6000]'} to '[localhost:6000]'
-2025-07-04 08:31:45.778+0000 INFO  Default database 'neo4j' is created
-2025-07-04 08:31:47.630+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2025-07-04 08:31:47.654+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
-2025-07-04 08:31:48.261+0000 INFO  HTTP enabled on 0.0.0.0:7474.
-2025-07-04 08:31:48.261+0000 INFO  Remote interface available at http://localhost:7474/
-2025-07-04 08:31:48.262+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2025-07-04 08:31:48.263+0000 INFO  name: system
-2025-07-04 08:31:48.263+0000 INFO  creationDate: 2025-07-04T10:31:45.035+02:00
-2025-07-04 08:31:48.263+0000 INFO  Started.
+2025-08-27 14:32:22.451+0000 INFO  Starting...
+2025-08-27 14:32:24.138+0000 INFO  ======== Neo4j 2025.07.1 ========
+2025-08-27 14:32:24.175+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2025-08-27 14:32:24.199+0000 INFO  Prometheus: disabled GDS Metrics Server: disabled
+2025-08-27 14:32:24.199+0000 WARN  GDS metrics disabled
+2025-08-27 14:32:24.202+0000 WARN  [gds] The configuration gds.model.store_location is missing.
+2025-08-27 14:32:24.204+0000 INFO  Progress tracking: enabled
+2025-08-27 14:32:24.205+0000 INFO  Memory usage guard: minimum estimate
+2025-08-27 14:32:24.207+0000 INFO  Register GDS Memory Facade...
+2025-08-27 14:32:24.208+0000 INFO  GDS Memory Facade registered.
+2025-08-27 14:32:24.211+0000 INFO  Building Graph Data Science extension...
+2025-08-27 14:32:24.213+0000 INFO  Register Graph Data Science...
+2025-08-27 14:32:24.213+0000 INFO  Graph Data Science registered.
+2025-08-27 14:32:24.213+0000 INFO  Register Metrics...
+2025-08-27 14:32:24.214+0000 INFO  Metrics registered.
+2025-08-27 14:32:24.214+0000 INFO  Register Task Registry Factory...
+2025-08-27 14:32:24.215+0000 INFO  Task Registry Factory registered.
+2025-08-27 14:32:24.215+0000 INFO  Register Task Store...
+2025-08-27 14:32:24.216+0000 INFO  Task Store registered.
+2025-08-27 14:32:24.216+0000 INFO  Register User Log Registry Factory...
+2025-08-27 14:32:24.216+0000 INFO  User Log Registry Factory registered.
+2025-08-27 14:32:24.217+0000 INFO  Register License State...
+2025-08-27 14:32:24.217+0000 INFO  License State registered.
+2025-08-27 14:32:24.217+0000 INFO  Register Model Catalog...
+2025-08-27 14:32:24.218+0000 INFO  Model Catalog registered.
+2025-08-27 14:32:24.218+0000 INFO  Graph Data Science extension built.
+2025-08-27 14:32:24.219+0000 INFO  Building Graph Data Science Extras extension...
+2025-08-27 14:32:24.219+0000 INFO  Register Graph Data Science Extras...
+2025-08-27 14:32:24.219+0000 INFO  Graph Data Science Extras registered.
+2025-08-27 14:32:24.220+0000 INFO  Graph Data Science Extras extension built.
+2025-08-27 14:32:24.428+0000 INFO  Resolved endpoints with LIST{endpoints:'[localhost:6000]'} to '[localhost:6000]'
+2025-08-27 14:32:24.486+0000 INFO  Resolved endpoints with LIST{endpoints:'[localhost:6000]'} to '[localhost:6000]'
+2025-08-27 14:32:25.836+0000 INFO  Default database 'neo4j' is created
+2025-08-27 14:32:27.624+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2025-08-27 14:32:27.646+0000 INFO  Bolt (Routing) enabled on 0.0.0.0:7688.
+2025-08-27 14:32:28.255+0000 INFO  HTTP enabled on 0.0.0.0:7474.
+2025-08-27 14:32:28.255+0000 INFO  Remote interface available at http://localhost:7474/
+2025-08-27 14:32:28.256+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2025-08-27 14:32:28.256+0000 INFO  name: system
+2025-08-27 14:32:28.257+0000 INFO  creationDate: 2025-08-27T16:32:25.033+02:00
+2025-08-27 14:32:28.257+0000 INFO  Started.
+
 ```
 
 **Enjoy!**
@@ -255,5 +256,5 @@ Whereas **Setup** and **Installation** are only executed once, this one is repea
 
 ```
 . ./scripts/environment.sh
-neo4j-enterprise-2025.06.0/bin/neo4j console
+neo4j-enterprise-2025.07.1/bin/neo4j console
 ```
