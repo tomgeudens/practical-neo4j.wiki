@@ -104,7 +104,7 @@ PS C:\Users\Your User\Documents\neo4j> dir .\install\
 ...    Length Name
 ...    ------ ----
 ... 205215980 neo4j-community-2025.10.1-windows.zip
-...  57077610 neo4j-graph-data-science-2.23.0.zip
+...  ________ neo4j-graph-data-science-2.23.0.zip
 ...  48957446 OpenJDK21U-jre_x64_windows_hotspot_21.0.9_10.zip
 ```
 
