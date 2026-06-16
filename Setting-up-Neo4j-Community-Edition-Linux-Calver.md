@@ -47,7 +47,7 @@ Do verify the sizes match up ...
 ...  597 ... download.sh
 ...  224 ... environment.sh
 ...  230 ... move.sh
-... 2708 ... settings.sh
+... 2809 ... settings.sh
 ...  253 ... unpack.sh
 ...  236 ... version.sh
 ```
@@ -116,7 +116,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 <user>@<machine>:~/neo4j$ sh -x scripts/settings.sh
 Changed password for user 'neo4j'. IMPORTANT: this change will only take effect if performed before the database is started for the first time.
 
-<user>@<machine>:~/neo4j$ tail -n 19 neo4j-community-2026.05.0/conf/neo4j.conf
+<user>@<machine>:~/neo4j$ tail -n 20 neo4j-community-2026.05.0/conf/neo4j.conf
 # Custom - Generic
 server.config.strict_validation.enabled=false
 # Custom - Miscellaneous
@@ -136,6 +136,7 @@ server.http.x_forward.enabled=false
 dbms.usage_report.enabled=false
 # no fleet manager please
 dbms.fleet_manager.enabled=false
+server.fleet_discovery.enabled=false
 
 <user>@<machine>:~/neo4j$ cat neo4j-community-2026.05.0/conf/apoc.conf
 apoc.export.file.enabled=true
@@ -164,49 +165,48 @@ certificates: /home/<user>/neo4j/neo4j-community-2026.05.0/certificates
 licenses:     /home/<user>/neo4j/neo4j-community-2026.05.0/licenses
 run:          /home/<user>/neo4j/neo4j-community-2026.05.0/run
 Starting Neo4j.
-2026-06-16 15:21:54.029+0000 INFO  Logging config in use: File '<yourlocation>/neo4j/neo4j-community-2026.05.0/conf/user-logs.xml'
-2026-06-16 15:21:54.041+0000 INFO  Starting...
-2026-06-16 15:21:54.692+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2026-06-16 15:21:55.580+0000 INFO  ======== Neo4j 2026.05.0 ========
-2026-06-16 15:21:55.709+0000 INFO  Prometheus: disabled GDS Metrics Server: disabled
-2026-06-16 15:21:55.709+0000 WARN  GDS metrics disabled
-2026-06-16 15:21:55.712+0000 WARN  [gds] The configuration gds.model.store_location is missing.
-2026-06-16 15:21:55.715+0000 INFO  Progress tracking: enabled
-2026-06-16 15:21:55.715+0000 INFO  Memory usage guard: minimum estimate
-2026-06-16 15:21:55.719+0000 INFO  Register GDS Memory Facade...
-2026-06-16 15:21:55.720+0000 INFO  GDS Memory Facade registered.
-2026-06-16 15:21:55.728+0000 INFO  Building Graph Data Science extension...
-2026-06-16 15:21:55.729+0000 INFO  Register Graph Data Science...
-2026-06-16 15:21:55.730+0000 INFO  Graph Data Science registered.
-2026-06-16 15:21:55.730+0000 INFO  Register Metrics...
-2026-06-16 15:21:55.731+0000 INFO  Metrics registered.
-2026-06-16 15:21:55.731+0000 INFO  Register Task Registry Factory...
-2026-06-16 15:21:55.731+0000 INFO  Task Registry Factory registered.
-2026-06-16 15:21:55.732+0000 INFO  Register Task Store...
-2026-06-16 15:21:55.732+0000 INFO  Task Store registered.
-2026-06-16 15:21:55.732+0000 INFO  Register User Log Registry...
-2026-06-16 15:21:55.733+0000 INFO  User Log Registry registered.
-2026-06-16 15:21:55.733+0000 INFO  Register Username...
-2026-06-16 15:21:55.733+0000 INFO  Username registered.
-2026-06-16 15:21:55.734+0000 INFO  Register License State...
-2026-06-16 15:21:55.734+0000 INFO  License State registered.
-2026-06-16 15:21:55.734+0000 INFO  Register Model Catalog...
-2026-06-16 15:21:55.735+0000 INFO  Model Catalog registered.
-2026-06-16 15:21:55.735+0000 INFO  Graph Data Science extension built.
-2026-06-16 15:21:55.735+0000 INFO  Building Graph Data Science Extras extension...
-2026-06-16 15:21:55.736+0000 INFO  Register Graph Data Science Extras...
-2026-06-16 15:21:55.736+0000 INFO  Graph Data Science Extras registered.
-2026-06-16 15:21:55.736+0000 INFO  Graph Data Science Extras extension built.
-2026-06-16 15:21:56.162+0000 INFO  [system/00000000] Bootstrapping task store for new database 'DatabaseId{databaseName=system}'
-2026-06-16 15:21:59.406+0000 INFO  [neo4j/cccccccc] Bootstrapping task store for new database 'DatabaseId{databaseName=neo4j}'
-2026-06-16 15:21:59.769+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2026-06-16 15:21:59.779+0000 INFO  Fleet discovery broadcasts have been enabled for 1 network: 10.0.47.255
-2026-06-16 15:22:00.867+0000 INFO  HTTP enabled on 0.0.0.0:7474.
-2026-06-16 15:22:00.868+0000 INFO  Remote interface available at http://localhost:7474/
-2026-06-16 15:22:00.870+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2026-06-16 15:22:00.870+0000 INFO  name: system
-2026-06-16 15:22:00.871+0000 INFO  creationDate: 2026-06-16T15:21:56.455Z
-2026-06-16 15:22:00.871+0000 INFO  Started.
+2026-06-16 18:38:46.620+0000 INFO  Logging config in use: File '/neo4j/deployment/neo4j-community-2026.05.0/conf/user-logs.xml'
+2026-06-16 18:38:46.632+0000 INFO  Starting...
+2026-06-16 18:38:47.303+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2026-06-16 18:38:48.211+0000 INFO  ======== Neo4j 2026.05.0 ========
+2026-06-16 18:38:48.343+0000 INFO  Prometheus: disabled GDS Metrics Server: disabled
+2026-06-16 18:38:48.344+0000 WARN  GDS metrics disabled
+2026-06-16 18:38:48.346+0000 WARN  [gds] The configuration gds.model.store_location is missing.
+2026-06-16 18:38:48.350+0000 INFO  Progress tracking: enabled
+2026-06-16 18:38:48.351+0000 INFO  Memory usage guard: minimum estimate
+2026-06-16 18:38:48.355+0000 INFO  Register GDS Memory Facade...
+2026-06-16 18:38:48.356+0000 INFO  GDS Memory Facade registered.
+2026-06-16 18:38:48.365+0000 INFO  Building Graph Data Science extension...
+2026-06-16 18:38:48.367+0000 INFO  Register Graph Data Science...
+2026-06-16 18:38:48.368+0000 INFO  Graph Data Science registered.
+2026-06-16 18:38:48.368+0000 INFO  Register Metrics...
+2026-06-16 18:38:48.369+0000 INFO  Metrics registered.
+2026-06-16 18:38:48.369+0000 INFO  Register Task Registry Factory...
+2026-06-16 18:38:48.370+0000 INFO  Task Registry Factory registered.
+2026-06-16 18:38:48.370+0000 INFO  Register Task Store...
+2026-06-16 18:38:48.370+0000 INFO  Task Store registered.
+2026-06-16 18:38:48.371+0000 INFO  Register User Log Registry...
+2026-06-16 18:38:48.371+0000 INFO  User Log Registry registered.
+2026-06-16 18:38:48.372+0000 INFO  Register Username...
+2026-06-16 18:38:48.372+0000 INFO  Username registered.
+2026-06-16 18:38:48.372+0000 INFO  Register License State...
+2026-06-16 18:38:48.372+0000 INFO  License State registered.
+2026-06-16 18:38:48.373+0000 INFO  Register Model Catalog...
+2026-06-16 18:38:48.373+0000 INFO  Model Catalog registered.
+2026-06-16 18:38:48.374+0000 INFO  Graph Data Science extension built.
+2026-06-16 18:38:48.374+0000 INFO  Building Graph Data Science Extras extension...
+2026-06-16 18:38:48.375+0000 INFO  Register Graph Data Science Extras...
+2026-06-16 18:38:48.375+0000 INFO  Graph Data Science Extras registered.
+2026-06-16 18:38:48.375+0000 INFO  Graph Data Science Extras extension built.
+2026-06-16 18:38:48.750+0000 INFO  [system/00000000] Bootstrapping task store for new database 'DatabaseId{databaseName=system}'
+2026-06-16 18:38:52.016+0000 INFO  [neo4j/cccccccc] Bootstrapping task store for new database 'DatabaseId{databaseName=neo4j}'
+2026-06-16 18:38:52.296+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2026-06-16 18:38:53.338+0000 INFO  HTTP enabled on 0.0.0.0:7474.
+2026-06-16 18:38:53.339+0000 INFO  Remote interface available at http://localhost:7474/
+2026-06-16 18:38:53.341+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2026-06-16 18:38:53.341+0000 INFO  name: system
+2026-06-16 18:38:53.341+0000 INFO  creationDate: 2026-06-16T18:38:49.078Z
+2026-06-16 18:38:53.341+0000 INFO  Started.
 ```
 
 **Enjoy!**
