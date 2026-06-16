@@ -1,6 +1,6 @@
 **Disclaimer**: Following the procedure in this document does not guarantee a setup fit for production. It applies a number of best practices, no more, no less. Please adapt the configuration according to your chosen infrastructure and requirements.
 
-**Version**: this document is current for calendar version **2026.04.0** (community edition)
+**Version**: this document is current for calendar version **2026.05.0** (community edition)
 
 ```
          (__) 
@@ -10,7 +10,7 @@
 *  ||----||  
    ^^    ^^   
 ```
-**Last Update**: 2026/05/02 - Neo4j 2026.04.0, GDS 2026.04.0, Java 21.0.11
+**Last Update**: 2026/06/16 - Neo4j 2026.05.0, GDS 2026.05.0
 
 **Important**: All of the below is executed in a regular (non-elevated) **powershell** window! If you or you organisation haven't jumped on the new open source [powershell](https://aka.ms/powershell) releases yet, it's about time. Seriously. The below has been tested with [version 7.6.1](https://github.com/PowerShell/PowerShell/releases/download/v7.6.1/PowerShell-7.6.1-win-x64.msi). It will work with the earlier proprietary versions too (that has not been tested but any powershell 5 and up is usually fine).
 
@@ -22,7 +22,7 @@ This document will assume everything (software, installation, database) is going
 PS C:\Users\Your User> $PSVersionTable
 Name                           Value
 ----                           -----
-PSVersion                      7.6.1
+PSVersion                      7.6.2
 ...
 PS C:\Users\Your User> cd .\Documents\
 PS C:\Users\Your User\Documents> mkdir neo4j
@@ -61,7 +61,7 @@ PS C:\Users\Your User\Documents\neo4j> dir .\scripts\
 ...   2819 download.ps1
 ...    396 environment.ps1
 ...   1367 move.ps1
-...   2248 settings.ps1
+...   2292 settings.ps1
 ...    396 start.ps1
 ...   1525 unpack.ps1
 ...    295 version.ps1
@@ -79,8 +79,8 @@ In this step a subfolder **install** will be created and the following softwares
 What | Location
 ---- | --------
 Java JRE | [install/OpenJDK17U-jre_x64_windows_hotspot_21.0.11_10.zip](https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.11%2B10/OpenJDK21U-jre_x64_windows_hotspot_21.0.11_10.zip)
-Neo4j Enterprise Server | [install/neo4j-community-2026.04.0-windows.zip](https://neo4j.com/artifact.php?name=neo4j-community-2026.04.0-windows.zip)
-GDS library | [install/neo4j-graph-data-science-2026.04.0.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2026.04.0.zip)
+Neo4j Enterprise Server | [install/neo4j-community-2026.05.0-windows.zip](https://neo4j.com/artifact.php?name=neo4j-community-2026.05.0-windows.zip)
+GDS library | [install/neo4j-graph-data-science-2026.05.0.zip](https://graphdatascience.ninja/neo4j-graph-data-science-2026.05.0.zip)
 
 The instructions below will use a simple script to accomplish this. Note that this is one of the scripts you downloaded earlier.
 
@@ -89,9 +89,9 @@ PS C:\Users\Your User\Documents\neo4j> .\scripts\download.ps1
 Setting the versions ... Done!
 Downloading - there is no progress indicator! Please be patient!
 Creating 'install' folder ... Done!
-Downloading neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-community-2026.04.0-windows.zip  ... Done!
+Downloading neo4j to: C:\Users\Your User\Documents\neo4j\install\neo4j-community-2026.05.0-windows.zip  ... Done!
 Downloading jre to: C:\Users\Your User\Documents\neo4j\install\OpenJDK21U-jre_x64_windows_hotspot_21.0.11_10.zip  ... Done!
-Downloading gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-2026.04.0.zip  ... Done!
+Downloading gds to: C:\Users\Your User\Documents\neo4j\install\neo4j-graph-data-science-2026.05.0.zip  ... Done!
 
 Downloading Complete
 ```
@@ -103,8 +103,8 @@ PS C:\Users\Your User\Documents\neo4j> dir .\install\
 
 ...    Length Name
 ...    ------ ----
-... 235343276 neo4j-community-2026.04.0-windows.zip
-...  58425266 neo4j-graph-data-science-2026.04.0.zip
+... 237950468 neo4j-community-2026.05.0-windows.zip
+...  58254547 neo4j-graph-data-science-2026.05.0.zip
 ...  49005708 OpenJDK21U-jre_x64_windows_hotspot_21.0.11_10.zip
 ```
 
@@ -132,8 +132,8 @@ With all the plugins now in jar form, it's time to move them into the plugins fo
 PS C:\Users\Your User\Documents\neo4j> .\scripts\move.ps1
 Setting the versions ... Done!
 Moving the plugins...
-Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-community-2026.04.0\plugins  ... Done!
-Moving apoc-core to: C:\Users\Your User\Documents\neo4j\neo4j-community-2026.04.0\plugins  ... Done!
+Moving gds to: C:\Users\Your User\Documents\neo4j\neo4j-community-2026.05.0\plugins  ... Done!
+Moving apoc-core to: C:\Users\Your User\Documents\neo4j\neo4j-community-2026.05.0\plugins  ... Done!
 
 Moving Complete
 ```
@@ -141,11 +141,11 @@ Moving Complete
 Do check that the sizes match with yours !
 
 ```
-PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-community-2026.04.0\plugins\
+PS C:\Users\Your User\Documents\neo4j> dir .\neo4j-community-2026.05.0\plugins\
 ...   Length Name
 ...   ------ ----
-...  3302866 apoc-2026.04.0-core.jar
-... 66833712 neo4j-graph-data-science-2026.04.0.jar
+...  3302990 apoc-2026.05.0-core.jar
+... 66665393 neo4j-graph-data-science-2026.05.0.jar
 ...     2266 README.txt
 ```
 
@@ -156,7 +156,7 @@ Most of the default settings of Neo4j are fine for the purposes of a training or
 ```
 PS C:\Users\Your User\Documents\neo4j> .\scripts\settings.ps1
 Setting the versions ... Done!
-Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-community-2026.04.0\conf\neo4j.conf
+Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-community-2026.05.0\conf\neo4j.conf
          * # Custom - Generic
          * server.config.strict_validation.enabled=false
          *
@@ -179,8 +179,9 @@ Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-community-2026.04.0\c
          * dbms.usage_report.enabled=false
          * # no fleet manager please
          * dbms.fleet_manager.enabled=false
+         * server.fleet_discovery.enabled=false
 Done!
-Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-community-2026.04.0\conf\apoc.conf
+Adding config to  C:\Users\Your User\Documents\neo4j\neo4j-community-2026.05.0\conf\apoc.conf
          * apoc.export.file.enabled=true
          * apoc.import.file.enabled=true
          * apoc.import.file.use_neo4j_config=true
@@ -205,58 +206,58 @@ Starting Neo4j!
 Setting the versions ... Done!
 Importing Neo4j Modules ... Done!
 Directories in use:
-home:         C:\Users\Your User\Documents\neo4j\neo4j-community-2026.04.0
-config:       C:\Users\Your User\Documents\neo4j\neo4j-community-2026.04.0\conf
-logs:         C:\Users\Your User\Documents\neo4j\neo4j-community-2026.04.0\logs
-plugins:      C:\Users\Your User\Documents\neo4j\neo4j-community-2026.04.0\plugins
-import:       C:\Users\Your User\Documents\neo4j\neo4j-community-2026.04.0\import
-data:         C:\Users\Your User\Documents\neo4j\neo4j-community-2026.04.0\data
-certificates: C:\Users\Your User\Documents\neo4j\neo4j-community-2026.04.0\certificates
-licenses:     C:\Users\Your User\Documents\neo4j\neo4j-community-2026.04.0\licenses
-run:          C:\Users\Your User\Documents\neo4j\neo4j-community-2026.04.0\run
+home:         C:\Users\Your User\Documents\neo4j\neo4j-community-2026.05.0
+config:       C:\Users\Your User\Documents\neo4j\neo4j-community-2026.05.0\conf
+logs:         C:\Users\Your User\Documents\neo4j\neo4j-community-2026.05.0\logs
+plugins:      C:\Users\Your User\Documents\neo4j\neo4j-community-2026.05.0\plugins
+import:       C:\Users\Your User\Documents\neo4j\neo4j-community-2026.05.0\import
+data:         C:\Users\Your User\Documents\neo4j\neo4j-community-2026.05.0\data
+certificates: C:\Users\Your User\Documents\neo4j\neo4j-community-2026.05.0\certificates
+licenses:     C:\Users\Your User\Documents\neo4j\neo4j-community-2026.05.0\licenses
+run:          C:\Users\Your User\Documents\neo4j\neo4j-community-2026.05.0\run
 Starting Neo4j.
-2026-05-02 11:16:09.091+0000 INFO  Logging config in use: File 'C:\Users\Your User\Documents\neo4j\neo4j-community-2026.04.0\conf\user-logs.xml'
-2026-05-02 11:16:09.101+0000 INFO  Starting...
-2026-05-02 11:16:10.139+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
-2026-05-02 11:16:11.512+0000 INFO  ======== Neo4j 2026.04.0 ========
-2026-05-02 11:16:11.836+0000 INFO  Prometheus: disabled GDS Metrics Server: disabled
-2026-05-02 11:16:11.836+0000 WARN  GDS metrics disabled
-2026-05-02 11:16:11.840+0000 WARN  [gds] The configuration gds.model.store_location is missing.
-2026-05-02 11:16:11.846+0000 INFO  Progress tracking: enabled
-2026-05-02 11:16:11.846+0000 INFO  Memory usage guard: minimum estimate
-2026-05-02 11:16:11.859+0000 INFO  Register GDS Memory Facade...
-2026-05-02 11:16:11.859+0000 INFO  GDS Memory Facade registered.
-2026-05-02 11:16:11.897+0000 INFO  Building Graph Data Science extension...
-2026-05-02 11:16:11.899+0000 INFO  Register Graph Data Science...
-2026-05-02 11:16:11.899+0000 INFO  Graph Data Science registered.
-2026-05-02 11:16:11.901+0000 INFO  Register Metrics...
-2026-05-02 11:16:11.901+0000 INFO  Metrics registered.
-2026-05-02 11:16:11.901+0000 INFO  Register Task Registry Factory...
-2026-05-02 11:16:11.901+0000 INFO  Task Registry Factory registered.
-2026-05-02 11:16:11.903+0000 INFO  Register Task Store...
-2026-05-02 11:16:11.903+0000 INFO  Task Store registered.
-2026-05-02 11:16:11.903+0000 INFO  Register User Log Registry...
-2026-05-02 11:16:11.905+0000 INFO  User Log Registry registered.
-2026-05-02 11:16:11.905+0000 INFO  Register Username...
-2026-05-02 11:16:11.905+0000 INFO  Username registered.
-2026-05-02 11:16:11.905+0000 INFO  Register License State...
-2026-05-02 11:16:11.907+0000 INFO  License State registered.
-2026-05-02 11:16:11.907+0000 INFO  Register Model Catalog...
-2026-05-02 11:16:11.907+0000 INFO  Model Catalog registered.
-2026-05-02 11:16:11.907+0000 INFO  Graph Data Science extension built.
-2026-05-02 11:16:11.909+0000 INFO  Building Graph Data Science Extras extension...
-2026-05-02 11:16:11.911+0000 INFO  Register Graph Data Science Extras...
-2026-05-02 11:16:11.911+0000 INFO  Graph Data Science Extras registered.
-2026-05-02 11:16:11.911+0000 INFO  Graph Data Science Extras extension built.
-2026-05-02 11:16:12.769+0000 INFO  [system/00000000] Bootstrapping task store for new database 'DatabaseId{databaseName=system}'
-2026-05-02 11:16:17.907+0000 INFO  [neo4j/cccccccc] Bootstrapping task store for new database 'DatabaseId{databaseName=neo4j}'
-2026-05-02 11:16:18.250+0000 INFO  Bolt enabled on 0.0.0.0:7687.
-2026-05-02 11:16:20.558+0000 INFO  HTTP enabled on 0.0.0.0:7474.
-2026-05-02 11:16:20.561+0000 INFO  Remote interface available at http://localhost:7474/
-2026-05-02 11:16:20.565+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-2026-05-02 11:16:20.567+0000 INFO  name: system
-2026-05-02 11:16:20.567+0000 INFO  creationDate: 2026-05-02T13:16:13.193+02:00
-2026-05-02 11:16:20.567+0000 INFO  Started.
+2026-06-16 18:09:45.608+0000 INFO  Logging config in use: File 'C:\Users\Your User\Documents\neo4j\neo4j-community-2026.05.0\conf\user-logs.xml'
+2026-06-16 18:09:45.620+0000 INFO  Starting...
+2026-06-16 18:09:46.664+0000 INFO  This instance is ServerId{xxxxxxxx} (xxxxxxxx-yyyy-zzzz-aaaa-bbbbbbbbbbbb)
+2026-06-16 18:09:47.824+0000 INFO  ======== Neo4j 2026.05.0 ========
+2026-06-16 18:09:48.086+0000 INFO  Prometheus: disabled GDS Metrics Server: disabled
+2026-06-16 18:09:48.086+0000 WARN  GDS metrics disabled
+2026-06-16 18:09:48.094+0000 WARN  [gds] The configuration gds.model.store_location is missing.
+2026-06-16 18:09:48.098+0000 INFO  Progress tracking: enabled
+2026-06-16 18:09:48.098+0000 INFO  Memory usage guard: minimum estimate
+2026-06-16 18:09:48.111+0000 INFO  Register GDS Memory Facade...
+2026-06-16 18:09:48.113+0000 INFO  GDS Memory Facade registered.
+2026-06-16 18:09:48.144+0000 INFO  Building Graph Data Science extension...
+2026-06-16 18:09:48.149+0000 INFO  Register Graph Data Science...
+2026-06-16 18:09:48.149+0000 INFO  Graph Data Science registered.
+2026-06-16 18:09:48.152+0000 INFO  Register Metrics...
+2026-06-16 18:09:48.152+0000 INFO  Metrics registered.
+2026-06-16 18:09:48.154+0000 INFO  Register Task Registry Factory...
+2026-06-16 18:09:48.154+0000 INFO  Task Registry Factory registered.
+2026-06-16 18:09:48.154+0000 INFO  Register Task Store...
+2026-06-16 18:09:48.156+0000 INFO  Task Store registered.
+2026-06-16 18:09:48.156+0000 INFO  Register User Log Registry...
+2026-06-16 18:09:48.156+0000 INFO  User Log Registry registered.
+2026-06-16 18:09:48.158+0000 INFO  Register Username...
+2026-06-16 18:09:48.160+0000 INFO  Username registered.
+2026-06-16 18:09:48.160+0000 INFO  Register License State...
+2026-06-16 18:09:48.160+0000 INFO  License State registered.
+2026-06-16 18:09:48.162+0000 INFO  Register Model Catalog...
+2026-06-16 18:09:48.162+0000 INFO  Model Catalog registered.
+2026-06-16 18:09:48.162+0000 INFO  Graph Data Science extension built.
+2026-06-16 18:09:48.164+0000 INFO  Building Graph Data Science Extras extension...
+2026-06-16 18:09:48.178+0000 INFO  Register Graph Data Science Extras...
+2026-06-16 18:09:48.178+0000 INFO  Graph Data Science Extras registered.
+2026-06-16 18:09:48.178+0000 INFO  Graph Data Science Extras extension built.
+2026-06-16 18:09:48.760+0000 INFO  [system/00000000] Bootstrapping task store for new database 'DatabaseId{databaseName=system}'
+2026-06-16 18:09:54.073+0000 INFO  [neo4j/cccccccc] Bootstrapping task store for new database 'DatabaseId{databaseName=neo4j}'
+2026-06-16 18:09:54.338+0000 INFO  Bolt enabled on 0.0.0.0:7687.
+2026-06-16 18:09:56.379+0000 INFO  HTTP enabled on 0.0.0.0:7474.
+2026-06-16 18:09:56.381+0000 INFO  Remote interface available at http://localhost:7474/
+2026-06-16 18:09:56.383+0000 INFO  id: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+2026-06-16 18:09:56.386+0000 INFO  name: system
+2026-06-16 18:09:56.386+0000 INFO  creationDate: 2026-06-16T20:09:49.204+02:00
+2026-06-16 18:09:56.386+0000 INFO  Started.
 ```
 
 Don't worry about the following (possible) issues:
