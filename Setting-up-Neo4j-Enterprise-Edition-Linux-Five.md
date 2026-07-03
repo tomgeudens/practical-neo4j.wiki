@@ -2,7 +2,7 @@
 
 **Version**: this document is current for version **5.26.28**
 
-**Last Update**: 2026/06/14 - Neo4j 5.26.28, GDS 2.13.11
+**Last Update**: 2026/07/03 - Neo4j 5.26.28, GDS 2.13.11
 
 ## One - Location Location Location
 
@@ -58,8 +58,8 @@ The instructions below will use a simple script to accomplish this. Note that th
 ```
 <user>@<machine>:~/neo4j$ sh -x scripts/download.sh
 <user>@<machine>:~/neo4j$ ls -l install/
-... 502139793 ... neo4j-enterprise-5.26.28-unix.tar.gz
-...  56821553 ... neo4j-graph-data-science-2.13.11.zip
+... 503655146 ... neo4j-enterprise-5.26.28-unix.tar.gz
+...  56825060 ... neo4j-graph-data-science-2.13.11.zip
 ...  46671975 ... OpenJDK17U-jre_x64_linux_hotspot_17.0.19_10.tar.gz
 ```
 
